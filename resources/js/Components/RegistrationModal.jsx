@@ -298,7 +298,7 @@ export default function RegistrationModal({
 
                 {/* Body Content */}
                 <div className="p-4 sm:p-6 md:p-8">
-                    {/* Gateway In Progress Notice */}
+                    {/* Currently Working On It Notice */}
                     <div className="mb-5 p-3.5 sm:p-4 bg-amber-50/90 border border-amber-300 rounded-2xl flex items-start space-x-3 text-amber-900 shadow-xs">
                         <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-amber-100 flex items-center justify-center shrink-0 mt-0.5">
                             <AlertCircle className="w-4 h-4 text-amber-700" />
@@ -308,7 +308,7 @@ export default function RegistrationModal({
                                 Currently we are working on it
                             </span>
                             <span className="text-amber-800/90 font-sans leading-relaxed mt-0.5 block">
-                                Online payment gateway integration is currently in progress. Registrations will open shortly. You may pre-register your details to reserve your category.
+                                Registrations will open shortly. We are currently working on it.
                             </span>
                         </div>
                     </div>
@@ -359,7 +359,7 @@ export default function RegistrationModal({
                                                         <span className="inline-flex items-center text-[10px] sm:text-xs font-bold text-[#3e7405] bg-[#3e7405]/10 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full whitespace-nowrap">
                                                             {tier.price > 0
                                                                 ? `₹${(tier.price / 100).toLocaleString()}`
-                                                                : "Pre-Registration"}
+                                                                : "Opening Soon"}
                                                         </span>
                                                     ) : (
                                                         <span className="text-sm sm:text-base font-heading font-extrabold text-[#164a08] whitespace-nowrap">
@@ -401,17 +401,22 @@ export default function RegistrationModal({
                                         {selectedTier?.name || "None"}
                                     </strong>
                                 </div>
-                                <button
-                                    type="button"
-                                    disabled={!selectedTier}
-                                    onClick={() => setStep(2)}
-                                    className="w-full sm:w-auto justify-center bg-[#164a08] text-white px-6 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-heading font-semibold tracking-wider hover:bg-[#0e3005] transition flex items-center space-x-2 disabled:opacity-50 shadow-md shrink-0 cursor-pointer"
-                                >
-                                    <span className="whitespace-nowrap">
-                                        CONTINUE TO DETAILS
+                                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                                    <span className="text-[11px] sm:text-xs text-amber-800 font-sans font-medium text-center sm:text-right">
+                                        Currently we are working on it
                                     </span>
-                                    <ArrowRight className="w-4 h-4 text-[#DFC479] shrink-0" />
-                                </button>
+                                    <button
+                                        type="button"
+                                        disabled={true}
+                                        className="w-full sm:w-auto justify-center bg-stone-300 text-stone-500 px-6 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-heading font-semibold tracking-wider flex items-center space-x-2 cursor-not-allowed opacity-70 shrink-0 select-none shadow-none"
+                                        title="Registrations are temporarily paused. Currently we are working on it."
+                                    >
+                                        <span className="whitespace-nowrap">
+                                            CONTINUE TO DETAILS
+                                        </span>
+                                        <ArrowRight className="w-4 h-4 text-stone-400 shrink-0" />
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     )}

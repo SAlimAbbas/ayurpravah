@@ -124,7 +124,7 @@ export default function RegisterExhibitor() {
                                     onSubmit={handleSubmit}
                                     className="space-y-4 sm:space-y-5"
                                 >
-                                    {/* Gateway In Progress Notice */}
+                                    {/* Notice */}
                                     <div className="p-4 sm:p-5 bg-amber-50/90 border border-amber-300 rounded-2xl flex items-start space-x-3.5 text-amber-900 shadow-xs mb-2">
                                         <div className="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center shrink-0 mt-0.5">
                                             <AlertCircle className="w-5 h-5 text-amber-700" />
@@ -134,7 +134,7 @@ export default function RegisterExhibitor() {
                                                 Currently we are working on it
                                             </span>
                                             <span className="text-amber-800/95 font-sans leading-relaxed mt-0.5 block">
-                                                Online payment gateway is currently in progress. Exhibitor registrations submitted now will be reserved with priority booth selection by the Trade Secretariat.
+                                                Exhibitor stall registrations will open shortly. Currently we are working on it.
                                             </span>
                                         </div>
                                     </div>
@@ -314,21 +314,16 @@ export default function RegisterExhibitor() {
                                         ></textarea>
                                     </div>
 
+                                    <div className="pt-2 text-[11px] sm:text-xs text-amber-800 font-sans font-medium text-center">
+                                        Stall registrations will open shortly — Currently we are working on it.
+                                    </div>
+
                                     <button
-                                        type="submit"
-                                        disabled={submitting}
-                                        className="w-full bg-[#164a08] text-white py-3.5 sm:py-4 rounded-full font-heading text-xs sm:text-sm font-bold tracking-wider hover:bg-[#0e3005] transition flex items-center justify-center space-x-2 shadow-md disabled:opacity-50 whitespace-nowrap cursor-pointer mt-4"
+                                        type="button"
+                                        disabled={true}
+                                        className="w-full bg-stone-300 text-stone-500 py-3.5 sm:py-4 rounded-full font-heading text-xs sm:text-sm font-bold tracking-wider flex items-center justify-center space-x-2 shadow-none cursor-not-allowed opacity-70 whitespace-nowrap mt-3 select-none"
                                     >
-                                        {submitting ? (
-                                            <Loader2 className="w-5 h-5 animate-spin text-[#DFC479]" />
-                                        ) : (
-                                            <>
-                                                <span>
-                                                    SUBMIT EXHIBITOR INQUIRY
-                                                </span>
-                                                <ArrowRight className="w-4 h-4 text-[#DFC479]" />
-                                            </>
-                                        )}
+                                        <span>CURRENTLY WORKING ON IT</span>
                                     </button>
                                 </form>
                             )}

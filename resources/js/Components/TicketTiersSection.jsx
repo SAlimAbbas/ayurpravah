@@ -24,7 +24,7 @@ export default function TicketTiersSection({ tiers = [], onSelectTier }) {
                     </p>
                     <div className="mt-4 inline-flex items-center space-x-2 bg-amber-50 text-amber-900 border border-amber-300 px-4 py-1.5 rounded-full text-xs font-sans font-semibold">
                         <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
-                        <span>Gateway integration in progress — Currently we are working on it</span>
+                        <span>Currently we are working on it</span>
                     </div>
                 </div>
 
@@ -69,14 +69,14 @@ export default function TicketTiersSection({ tiers = [], onSelectTier }) {
                                                 >
                                                     {tier.price > 0
                                                         ? `₹${(tier.price / 100).toLocaleString()}`
-                                                        : "Pre-Registration"}
+                                                        : "Opening Soon"}
                                                 </div>
                                                 <div
                                                     className={`text-xs font-sans mt-1 ${isFeatured ? "text-[#ECE7D6]/70" : "text-[#3e7405]"}`}
                                                 >
                                                     {tier.price > 0
                                                         ? "+ 18% GST Applicable"
-                                                        : "Early Interest & Notification"}
+                                                        : "Currently we are working on it"}
                                                 </div>
                                             </div>
                                         ) : (

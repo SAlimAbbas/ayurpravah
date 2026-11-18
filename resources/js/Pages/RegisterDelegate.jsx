@@ -235,7 +235,7 @@ export default function RegisterDelegate({ tiers = [] }) {
                                     Currently we are working on it
                                 </span>
                                 <span className="text-amber-800/95 font-sans leading-relaxed mt-0.5 block">
-                                    The payment gateway integration is currently in progress. Registrations will open shortly. You can submit your delegate details below to pre-register and lock in your category allotment.
+                                    Delegate registrations will open shortly. Currently we are working on it.
                                 </span>
                             </div>
                         </div>
@@ -305,7 +305,7 @@ export default function RegisterDelegate({ tiers = [] }) {
                                                             <div className="font-heading text-xs sm:text-sm font-bold text-[#164a08] whitespace-nowrap bg-stone-100 px-2.5 py-1 rounded-full shrink-0">
                                                                 {t.price > 0
                                                                     ? `₹${(t.price / 100).toLocaleString()}`
-                                                                    : "Pre-Reg"}
+                                                                    : "Opening Soon"}
                                                             </div>
                                                         </div>
                                                     </div>
@@ -496,24 +496,15 @@ export default function RegisterDelegate({ tiers = [] }) {
                                             </div>
 
                                             <div className="pt-2 text-[11px] sm:text-xs text-amber-800 font-sans font-medium text-center">
-                                                Notice: Currently we are working on it — Payment gateway checkout is under active integration. Submitting now will pre-register your pass.
+                                                Registrations will open shortly — Currently we are working on it.
                                             </div>
 
                                             <button
-                                                type="submit"
-                                                disabled={submitting}
-                                                className="w-full bg-[#164a08] text-white py-3.5 sm:py-4 rounded-full font-heading text-xs sm:text-sm font-bold tracking-wider hover:bg-[#0e3005] transition flex items-center justify-center space-x-2 shadow-md disabled:opacity-50 whitespace-nowrap cursor-pointer mt-3"
+                                                type="button"
+                                                disabled={true}
+                                                className="w-full bg-stone-300 text-stone-500 py-3.5 sm:py-4 rounded-full font-heading text-xs sm:text-sm font-bold tracking-wider flex items-center justify-center space-x-2 shadow-none cursor-not-allowed opacity-70 whitespace-nowrap mt-3 select-none"
                                             >
-                                                {submitting ? (
-                                                    <Loader2 className="w-5 h-5 animate-spin text-[#DFC479]" />
-                                                ) : (
-                                                    <>
-                                                        <span>
-                                                            CONFIRM & PRE-REGISTER
-                                                        </span>
-                                                        <ArrowRight className="w-4 h-4 text-[#DFC479]" />
-                                                    </>
-                                                )}
+                                                <span>CURRENTLY WORKING ON IT</span>
                                             </button>
                                         </form>
                                     </div>

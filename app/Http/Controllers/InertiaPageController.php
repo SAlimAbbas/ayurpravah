@@ -16,6 +16,7 @@ use App\Models\TeamMember;
 use App\Models\TeamSection;
 use App\Models\TicketTier;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Schema;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -90,6 +91,12 @@ class InertiaPageController extends Controller
      */
     public function ourTeam(): Response
     {
+        if (!Schema::hasTable('team_sections')) {
+            return Inertia::render('OurTeam', [
+                'sections' => [],
+            ]);
+        }
+
         $sections = TeamSection::with(['members' => function ($query) {
             $query->where('is_published', true)->orderBy('sort_order');
         }])
