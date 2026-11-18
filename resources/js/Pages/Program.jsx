@@ -151,7 +151,7 @@ export default function Program({ sessions = [], tracks = [], days = [] }) {
                                                             (sp) => (
                                                                 <Link
                                                                     key={sp.id}
-                                                                    href={`/speakers/${sp.slug}`}
+                                                                    href="/speakers"
                                                                     className="hover:underline font-semibold text-[#164a08]"
                                                                 >
                                                                     {sp.name}

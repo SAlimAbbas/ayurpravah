@@ -22,6 +22,10 @@ export default function TicketTiersSection({ tiers = [], onSelectTier }) {
                         hands-on masterclasses, deliberation sessions, expo
                         pavilion, and certified participation compendium.
                     </p>
+                    <div className="mt-4 inline-flex items-center space-x-2 bg-amber-50 text-amber-900 border border-amber-300 px-4 py-1.5 rounded-full text-xs font-sans font-semibold">
+                        <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                        <span>Gateway integration in progress — Currently we are working on it</span>
+                    </div>
                 </div>
 
                 {/* Tiers Grid */}

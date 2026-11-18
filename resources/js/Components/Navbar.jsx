@@ -95,6 +95,12 @@ export default function Navbar({ onOpenRegister }) {
             icon: Info,
         },
         {
+            title: "Our Organizing Team",
+            desc: "Chairpersons, executive directors, state coordinators & advisory council",
+            href: "/our-team",
+            icon: Users,
+        },
+        {
             title: "Yasharth Veda Foundation",
             desc: "Apex non-profit research & traditional medicine body",
             href: "/about#yasharth",
@@ -108,7 +114,7 @@ export default function Navbar({ onOpenRegister }) {
         },
         {
             title: "Venue & City Guide",
-            desc: "Yashobhoomi IICC, New Delhi travel & accessibility",
+            desc: "IIT Delhi (Hauz Khas) travel & accessibility",
             href: "/venue",
             icon: Building2,
         },
@@ -142,7 +148,8 @@ export default function Navbar({ onOpenRegister }) {
         },
     ];
 
-    const isAboutActive = isActive("/about") || isActive("/venue");
+    const isAboutActive =
+        isActive("/about") || isActive("/venue") || isActive("/our-team");
     const isMoreActive =
         isActive("/partners") ||
         isActive("/accommodation") ||
@@ -554,6 +561,17 @@ export default function Navbar({ onOpenRegister }) {
                                 }`}
                             >
                                 <span>About Ecosystem & Organisers</span>
+                            </Link>
+                            <Link
+                                href="/our-team"
+                                onClick={() => setMobileOpen(false)}
+                                className={`flex items-center justify-between py-2.5 px-3 rounded-xl text-sm font-sans font-semibold transition ${
+                                    isActive("/our-team")
+                                        ? "text-[#164a08] bg-[#164a08]/10 font-bold"
+                                        : "text-[#503323] hover:bg-stone-50"
+                                }`}
+                            >
+                                <span>Our Organizing Team</span>
                             </Link>
                             <Link
                                 href="/partners"

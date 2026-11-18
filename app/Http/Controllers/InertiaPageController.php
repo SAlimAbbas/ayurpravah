@@ -13,6 +13,7 @@ use App\Models\Setting;
 use App\Models\Speaker;
 use App\Models\Sponsor;
 use App\Models\TeamMember;
+use App\Models\TeamSection;
 use App\Models\TicketTier;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -85,6 +86,23 @@ class InertiaPageController extends Controller
     }
 
     /**
+     * Our Team page (Dynamically configured sections & members)
+     */
+    public function ourTeam(): Response
+    {
+        $sections = TeamSection::with(['members' => function ($query) {
+            $query->where('is_published', true)->orderBy('sort_order');
+        }])
+        ->where('is_active', true)
+        ->orderBy('sort_order')
+        ->get();
+
+        return Inertia::render('OurTeam', [
+            'sections' => $sections,
+        ]);
+    }
+
+    /**
      * AyurPravah Core Concept & Convergence
      */
     public function ayurpravah(): Response
@@ -147,28 +165,6 @@ class InertiaPageController extends Controller
         return Inertia::render('Speakers', [
             'speakers' => $speakers,
             'categories' => $categories,
-        ]);
-    }
-
-    /**
-     * Single Speaker Detail
-     */
-    public function speakerDetail(string $slug): Response
-    {
-        $speaker = Speaker::with(['sessions.conclave'])
-            ->where('slug', $slug)
-            ->where('is_published', true)
-            ->firstOrFail();
-
-        $otherSpeakers = Speaker::where('id', '!=', $speaker->id)
-            ->where('is_published', true)
-            ->orderBy('sort_order')
-            ->take(4)
-            ->get();
-
-        return Inertia::render('SpeakerDetail', [
-            'speaker' => $speaker,
-            'otherSpeakers' => $otherSpeakers,
         ]);
     }
 

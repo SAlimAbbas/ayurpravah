@@ -124,6 +124,21 @@ export default function RegisterExhibitor() {
                                     onSubmit={handleSubmit}
                                     className="space-y-4 sm:space-y-5"
                                 >
+                                    {/* Gateway In Progress Notice */}
+                                    <div className="p-4 sm:p-5 bg-amber-50/90 border border-amber-300 rounded-2xl flex items-start space-x-3.5 text-amber-900 shadow-xs mb-2">
+                                        <div className="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center shrink-0 mt-0.5">
+                                            <AlertCircle className="w-5 h-5 text-amber-700" />
+                                        </div>
+                                        <div className="text-xs sm:text-sm">
+                                            <span className="font-heading font-bold text-amber-900 uppercase tracking-wider block">
+                                                Currently we are working on it
+                                            </span>
+                                            <span className="text-amber-800/95 font-sans leading-relaxed mt-0.5 block">
+                                                Online payment gateway is currently in progress. Exhibitor registrations submitted now will be reserved with priority booth selection by the Trade Secretariat.
+                                            </span>
+                                        </div>
+                                    </div>
+
                                     {errorMsg && (
                                         <div className="p-3.5 sm:p-4 bg-red-50 text-red-700 text-xs sm:text-sm rounded-xl sm:rounded-2xl flex items-center space-x-2">
                                             <AlertCircle className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />

@@ -298,6 +298,21 @@ export default function RegistrationModal({
 
                 {/* Body Content */}
                 <div className="p-4 sm:p-6 md:p-8">
+                    {/* Gateway In Progress Notice */}
+                    <div className="mb-5 p-3.5 sm:p-4 bg-amber-50/90 border border-amber-300 rounded-2xl flex items-start space-x-3 text-amber-900 shadow-xs">
+                        <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-amber-100 flex items-center justify-center shrink-0 mt-0.5">
+                            <AlertCircle className="w-4 h-4 text-amber-700" />
+                        </div>
+                        <div className="text-xs sm:text-sm">
+                            <span className="font-heading font-bold text-amber-900 uppercase tracking-wider block">
+                                Currently we are working on it
+                            </span>
+                            <span className="text-amber-800/90 font-sans leading-relaxed mt-0.5 block">
+                                Online payment gateway integration is currently in progress. Registrations will open shortly. You may pre-register your details to reserve your category.
+                            </span>
+                        </div>
+                    </div>
+
                     {errorMsg && (
                         <div className="mb-4 p-3.5 bg-red-50 border border-red-200 rounded-xl flex items-center space-x-2 text-xs sm:text-sm text-red-700">
                             <AlertCircle className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
@@ -630,7 +645,11 @@ export default function RegistrationModal({
                                 )}
                             </div>
 
-                            <div className="pt-3 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-2.5 sm:gap-3">
+                            <div className="pt-2 text-[11px] sm:text-xs text-amber-800 font-sans font-medium text-center">
+                                Notice: Currently we are working on it — Online payment checkout will open shortly.
+                            </div>
+
+                            <div className="pt-2 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-2.5 sm:gap-3">
                                 <button
                                     type="button"
                                     onClick={() => setStep(1)}
@@ -653,7 +672,7 @@ export default function RegistrationModal({
                                     ) : (
                                         <>
                                             <span className="whitespace-nowrap">
-                                                COMPLETE REGISTRATION
+                                                SUBMIT PRE-REGISTRATION
                                             </span>
                                             <ArrowRight className="w-4 h-4 text-[#DFC479] shrink-0" />
                                         </>

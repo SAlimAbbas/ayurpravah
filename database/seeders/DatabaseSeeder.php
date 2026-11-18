@@ -23,6 +23,7 @@ class DatabaseSeeder extends Seeder
             SponsorSeeder::class,
             TicketTierSeeder::class,
             ContentSeeder::class,
+            TeamSeeder::class,
             DemoUsersSeeder::class,
         ]);
     }

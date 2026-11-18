@@ -225,6 +225,21 @@ export default function RegisterDelegate({ tiers = [] }) {
                     </div>
 
                     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                        {/* Gateway in progress notice */}
+                        <div className="mb-8 p-4 sm:p-5 bg-amber-50/90 border border-amber-300 rounded-3xl flex items-start space-x-3.5 text-amber-900 shadow-xs">
+                            <div className="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center shrink-0 mt-0.5">
+                                <AlertCircle className="w-5 h-5 text-amber-700" />
+                            </div>
+                            <div className="text-xs sm:text-sm">
+                                <span className="font-heading font-bold text-amber-900 uppercase tracking-wider block text-sm">
+                                    Currently we are working on it
+                                </span>
+                                <span className="text-amber-800/95 font-sans leading-relaxed mt-0.5 block">
+                                    The payment gateway integration is currently in progress. Registrations will open shortly. You can submit your delegate details below to pre-register and lock in your category allotment.
+                                </span>
+                            </div>
+                        </div>
+
                         {confirmedResult ? (
                             <div className="bg-white rounded-3xl p-8 sm:p-12 border border-stone-200/80 shadow-lg text-center max-w-xl mx-auto space-y-5">
                                 <div className="w-16 h-16 bg-green-100 text-green-700 rounded-full flex items-center justify-center mx-auto">
@@ -480,17 +495,21 @@ export default function RegisterDelegate({ tiers = [] }) {
                                                 </div>
                                             </div>
 
+                                            <div className="pt-2 text-[11px] sm:text-xs text-amber-800 font-sans font-medium text-center">
+                                                Notice: Currently we are working on it — Payment gateway checkout is under active integration. Submitting now will pre-register your pass.
+                                            </div>
+
                                             <button
                                                 type="submit"
                                                 disabled={submitting}
-                                                className="w-full bg-[#164a08] text-white py-3.5 sm:py-4 rounded-full font-heading text-xs sm:text-sm font-bold tracking-wider hover:bg-[#0e3005] transition flex items-center justify-center space-x-2 shadow-md disabled:opacity-50 whitespace-nowrap cursor-pointer mt-4"
+                                                className="w-full bg-[#164a08] text-white py-3.5 sm:py-4 rounded-full font-heading text-xs sm:text-sm font-bold tracking-wider hover:bg-[#0e3005] transition flex items-center justify-center space-x-2 shadow-md disabled:opacity-50 whitespace-nowrap cursor-pointer mt-3"
                                             >
                                                 {submitting ? (
                                                     <Loader2 className="w-5 h-5 animate-spin text-[#DFC479]" />
                                                 ) : (
                                                     <>
                                                         <span>
-                                                            CONFIRM & PROCEED
+                                                            CONFIRM & PRE-REGISTER
                                                         </span>
                                                         <ArrowRight className="w-4 h-4 text-[#DFC479]" />
                                                     </>

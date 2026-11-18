@@ -155,6 +155,14 @@ export default function Footer() {
                             </li>
                             <li>
                                 <Link
+                                    href="/our-team"
+                                    className="hover:text-white transition font-medium text-[#DFC479]"
+                                >
+                                    Our Organizing Team
+                                </Link>
+                            </li>
+                            <li>
+                                <Link
                                     href="/about"
                                     className="hover:text-white transition"
                                 >

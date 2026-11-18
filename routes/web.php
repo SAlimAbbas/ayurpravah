@@ -16,11 +16,12 @@ use Illuminate\Support\Facades\Route;
 // Core Public Pages (Inertia + React)
 Route::get('/', [InertiaPageController::class, 'home'])->name('home');
 Route::get('/about', [InertiaPageController::class, 'about'])->name('about');
+Route::get('/our-team', [InertiaPageController::class, 'ourTeam'])->name('our-team');
 Route::get('/ayurpravah', [InertiaPageController::class, 'ayurpravah'])->name('ayurpravah');
 Route::get('/conclaves', [InertiaPageController::class, 'conclaves'])->name('conclaves');
 Route::get('/conclaves/{slug}', [InertiaPageController::class, 'conclaveDetail'])->name('conclaves.detail');
 Route::get('/speakers', [InertiaPageController::class, 'speakers'])->name('speakers');
-Route::get('/speakers/{slug}', [InertiaPageController::class, 'speakerDetail'])->name('speakers.detail');
+Route::get('/speakers/{slug}', fn() => redirect()->route('speakers', status: 301));
 Route::get('/program', [InertiaPageController::class, 'program'])->name('program');
 Route::get('/expo', [InertiaPageController::class, 'expo'])->name('expo');
 Route::get('/partners', [InertiaPageController::class, 'partners'])->name('partners');

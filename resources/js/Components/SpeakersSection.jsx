@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { User, MessageSquare, ArrowRight } from "lucide-react";
-import SpeakerModal from "./SpeakerModal";
 import { Link } from "@inertiajs/react";
 
 const SpeakerAvatar = ({ speaker }) => {
@@ -57,8 +56,6 @@ const SpeakerAvatar = ({ speaker }) => {
 };
 
 export default function SpeakersSection({ speakers = [] }) {
-    const [selectedSpeaker, setSelectedSpeaker] = useState(null);
-    const [modalOpen, setModalOpen] = useState(false);
     const [activeCategory, setActiveCategory] = useState("ALL");
 
     const categories = [
@@ -70,11 +67,6 @@ export default function SpeakersSection({ speakers = [] }) {
         activeCategory === "ALL"
             ? speakers
             : speakers.filter((s) => s.category === activeCategory);
-
-    const handleOpenModal = (speaker) => {
-        setSelectedSpeaker(speaker);
-        setModalOpen(true);
-    };
 
     return (
         <section
@@ -148,33 +140,17 @@ export default function SpeakersSection({ speakers = [] }) {
                                 </div>
 
                                 {speaker.talk_topic && (
-                                    <div className="mt-5 bg-white p-4 rounded-2xl border border-black/5 text-left">
-                                        <div className="text-sm font-heading font-bold text-[#164a08] uppercase tracking-wider flex items-center space-x-1.5">
-                                            <MessageSquare className="w-3.5 h-3.5 text-[#164a08]" />
-                                            <span>Topic</span>
-                                        </div>
-                                        <p className="text-base font-sans text-[#164a08] font-medium mt-1 line-clamp-2">
-                                            "{speaker.talk_topic}"
-                                        </p>
+                                    <div className="mt-4 bg-[#F7F5EC] border border-[#164a08]/10 rounded-2xl p-3 text-xs font-sans text-[#164a08] font-medium leading-relaxed line-clamp-3 text-center">
+                                        "{speaker.talk_topic}"
                                     </div>
                                 )}
                             </div>
 
-                            <div className="mt-6 pt-4 border-t border-black/5 flex items-center justify-between text-sm font-heading font-semibold text-[#164a08]">
-                                <button
-                                    onClick={() => handleOpenModal(speaker)}
-                                    className="hover:underline cursor-pointer"
-                                >
-                                    Quick Bio
-                                </button>
-                                <Link
-                                    href={`/speakers/${speaker.slug}`}
-                                    className="inline-flex items-center space-x-1.5 bg-[#164a08] text-white px-5 py-2.5 rounded-full text-sm hover:bg-[#0e3005] transition"
-                                >
-                                    <span>Profile</span>
-                                    <ArrowRight className="w-4 h-4" />
-                                </Link>
-                            </div>
+                            {speaker.country && speaker.country !== "TBC" && (
+                                <div className="pt-3 mt-3 border-t border-stone-100 text-[10px] font-mono font-bold tracking-wider text-[#3e7405] uppercase text-center">
+                                    {speaker.country}
+                                </div>
+                            )}
                         </div>
                     ))}
                 </div>
@@ -190,13 +166,6 @@ export default function SpeakersSection({ speakers = [] }) {
                     </Link>
                 </div>
             </div>
-
-            {/* Interactive Speaker Profile Modal */}
-            <SpeakerModal
-                speaker={selectedSpeaker}
-                isOpen={modalOpen}
-                onClose={() => setModalOpen(false)}
-            />
         </section>
     );
 }
