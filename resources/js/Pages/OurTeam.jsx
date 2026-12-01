@@ -250,29 +250,13 @@ const StateFilterableSection = ({ section }) => {
 };
 
 export default function OurTeam({ sections = [] }) {
-    const totalMembers = useMemo(
-        () =>
-            sections.reduce(
-                (acc, sec) => acc + (sec.members ? sec.members.length : 0),
-                0,
-            ),
-        [sections],
-    );
-
-    const scrollToSection = (id) => {
-        const el = document.getElementById(`section-${id}`);
-        if (el) {
-            el.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-    };
-
     return (
         <AppLayout
             title="Our Organizing Team & Committees — AYURPRAVAH 2027"
             description="Organizers, Executive Directors, National & International Advisors, Committees, and State Coordinators for AYURPRAVAH 2027."
         >
             {() => (
-                <div className="space-y-10 sm:space-y-14 pb-24">
+                <div className="space-y-12 sm:space-y-16 pb-24">
                     {/* Hero Header Banner */}
                     <div className="relative bg-[#164a08] text-white pt-12 pb-14 sm:pt-16 sm:pb-18 border-b border-[#DFC479]/30 overflow-hidden">
                         <div className="absolute inset-0 z-0 pointer-events-none opacity-20">
@@ -296,29 +280,6 @@ export default function OurTeam({ sections = [] }) {
                             </p>
                         </div>
                     </div>
-
-                    {/* Quick Section Jump Directory */}
-                    {sections.length > 1 && (
-                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                            <div className="bg-white rounded-3xl p-4 sm:p-5 border border-[#164a08]/12 shadow-xs">
-                                <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
-                                    {sections.map((sec) => (
-                                        <button
-                                            key={sec.id}
-                                            type="button"
-                                            onClick={() =>
-                                                scrollToSection(sec.id)
-                                            }
-                                            className="px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-sans font-semibold bg-[#F7F5EC] text-[#164a08] hover:bg-[#164a08] hover:text-white border border-[#164a08]/10 transition cursor-pointer"
-                                        >
-                                            {sec.title} (
-                                            {sec.members?.length || 0})
-                                        </button>
-                                    ))}
-                                </div>
-                            </div>
-                        </div>
-                    )}
 
                     {/* Dynamic Sections Rendered From Database */}
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16 sm:space-y-20">

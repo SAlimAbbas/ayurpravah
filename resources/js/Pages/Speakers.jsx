@@ -3,8 +3,6 @@ import AppLayout from "../Layouts/AppLayout";
 import {
     Search,
     RotateCcw,
-    ChevronLeft,
-    ChevronRight,
     Award,
     Layers,
     Users,
@@ -69,8 +67,6 @@ export default function Speakers({ speakers = [], categories = [] }) {
     const [searchTerm, setSearchTerm] = useState("");
     const [activeSearch, setActiveSearch] = useState("");
     const [activeCategory, setActiveCategory] = useState("ALL");
-    const [currentPage, setCurrentPage] = useState(1);
-    const pageSize = 12;
 
     const allCategories = useMemo(() => {
         const cats = categories.filter(Boolean);
@@ -85,14 +81,12 @@ export default function Speakers({ speakers = [], categories = [] }) {
     const handleSearchSubmit = (e) => {
         e.preventDefault();
         setActiveSearch(searchTerm.trim());
-        setCurrentPage(1);
     };
 
     const handleReset = () => {
         setSearchTerm("");
         setActiveSearch("");
         setActiveCategory("ALL");
-        setCurrentPage(1);
     };
 
     const filteredSpeakers = useMemo(() => {
@@ -113,21 +107,6 @@ export default function Speakers({ speakers = [], categories = [] }) {
             return matchesCategory && matchesSearch;
         });
     }, [speakers, activeCategory, activeSearch]);
-
-    const totalPages = Math.ceil(filteredSpeakers.length / pageSize) || 1;
-    const paginatedSpeakers = useMemo(() => {
-        const start = (currentPage - 1) * pageSize;
-        return filteredSpeakers.slice(start, start + pageSize);
-    }, [filteredSpeakers, currentPage, pageSize]);
-
-    const handlePageChange = (page) => {
-        if (page < 1 || page > totalPages) return;
-        setCurrentPage(page);
-        const el = document.getElementById("speakers-directory");
-        if (el) {
-            el.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-    };
 
     return (
         <AppLayout
@@ -237,7 +216,6 @@ export default function Speakers({ speakers = [], categories = [] }) {
                                     onChange={(e) => {
                                         setSearchTerm(e.target.value);
                                         setActiveSearch(e.target.value.trim());
-                                        setCurrentPage(1);
                                     }}
                                     className="w-full text-xs sm:text-sm font-sans pl-11 pr-4 py-3 rounded-full border border-stone-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#164a08]/30 shadow-xs"
                                 />
@@ -269,7 +247,6 @@ export default function Speakers({ speakers = [], categories = [] }) {
                                         type="button"
                                         onClick={() => {
                                             setActiveCategory(cat);
-                                            setCurrentPage(1);
                                         }}
                                         className={`px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-xs sm:text-sm font-sans font-semibold transition-all duration-200 cursor-pointer whitespace-nowrap ${
                                             activeCategory === cat
@@ -298,7 +275,7 @@ export default function Speakers({ speakers = [], categories = [] }) {
 
                         {/* 4-Column Self-Contained Speaker Cards Grid */}
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-7">
-                            {paginatedSpeakers.map((speaker) => {
+                            {filteredSpeakers.map((speaker) => {
                                 const showInstitution =
                                     speaker.institution &&
                                     speaker.designation &&
@@ -381,82 +358,6 @@ export default function Speakers({ speakers = [], categories = [] }) {
                                     className="text-xs text-[#164a08] font-bold underline cursor-pointer"
                                 >
                                     Reset Filters & View All
-                                </button>
-                            </div>
-                        )}
-
-                        {/* Pagination Bar */}
-                        {totalPages > 1 && (
-                            <div className="pt-8 flex items-center justify-center gap-2 flex-wrap">
-                                <button
-                                    type="button"
-                                    onClick={() =>
-                                        handlePageChange(currentPage - 1)
-                                    }
-                                    disabled={currentPage === 1}
-                                    className="p-2 sm:px-3 sm:py-2 rounded-full border border-stone-300 text-xs sm:text-sm font-heading font-semibold hover:bg-stone-50 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer flex items-center gap-1"
-                                >
-                                    <ChevronLeft className="w-4 h-4" />
-                                    <span className="hidden sm:inline">
-                                        Prev
-                                    </span>
-                                </button>
-
-                                {Array.from(
-                                    { length: totalPages },
-                                    (_, idx) => idx + 1,
-                                ).map((pg) => {
-                                    if (
-                                        pg === 1 ||
-                                        pg === totalPages ||
-                                        (pg >= currentPage - 1 &&
-                                            pg <= currentPage + 1)
-                                    ) {
-                                        return (
-                                            <button
-                                                key={pg}
-                                                type="button"
-                                                onClick={() =>
-                                                    handlePageChange(pg)
-                                                }
-                                                className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full text-xs sm:text-sm font-heading font-bold transition-all cursor-pointer ${
-                                                    currentPage === pg
-                                                        ? "bg-[#164a08] text-white shadow-md"
-                                                        : "bg-white text-stone-700 border border-stone-200 hover:bg-[#164a08]/10"
-                                                }`}
-                                            >
-                                                {pg}
-                                            </button>
-                                        );
-                                    } else if (
-                                        (pg === currentPage - 2 && pg > 1) ||
-                                        (pg === currentPage + 2 &&
-                                            pg < totalPages)
-                                    ) {
-                                        return (
-                                            <span
-                                                key={pg}
-                                                className="px-1 text-stone-400 font-mono text-sm"
-                                            >
-                                                ...
-                                            </span>
-                                        );
-                                    }
-                                    return null;
-                                })}
-
-                                <button
-                                    type="button"
-                                    onClick={() =>
-                                        handlePageChange(currentPage + 1)
-                                    }
-                                    disabled={currentPage === totalPages}
-                                    className="p-2 sm:px-3 sm:py-2 rounded-full border border-stone-300 text-xs sm:text-sm font-heading font-semibold hover:bg-stone-50 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer flex items-center gap-1"
-                                >
-                                    <span className="hidden sm:inline">
-                                        Next
-                                    </span>
-                                    <ChevronRight className="w-4 h-4" />
                                 </button>
                             </div>
                         )}
