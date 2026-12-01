@@ -28,25 +28,9 @@ class MembersRelationManager extends RelationManager
                 Forms\Components\TextInput::make('organization')
                     ->label('Organization / Affiliation')
                     ->maxLength(255),
-                Forms\Components\Select::make('state_region')
+                Forms\Components\TextInput::make('state_region')
                     ->label('State / Region')
-                    ->options([
-                        'International' => 'International',
-                        'National' => 'National',
-                        'Delhi NCR' => 'Delhi NCR',
-                        'Uttar Pradesh' => 'Uttar Pradesh',
-                        'Maharashtra' => 'Maharashtra',
-                        'Gujarat' => 'Gujarat',
-                        'Kerala' => 'Kerala',
-                        'Karnataka' => 'Karnataka',
-                        'Rajasthan' => 'Rajasthan',
-                        'Madhya Pradesh' => 'Madhya Pradesh',
-                        'Punjab & Haryana' => 'Punjab & Haryana',
-                        'Uttarakhand' => 'Uttarakhand',
-                        'Bihar & Jharkhand' => 'Bihar & Jharkhand',
-                        'West Bengal & North East' => 'West Bengal & North East',
-                    ])
-                    ->searchable(),
+                    ->maxLength(100),
                 Forms\Components\FileUpload::make('photo')
                     ->label('Photo')
                     ->image()

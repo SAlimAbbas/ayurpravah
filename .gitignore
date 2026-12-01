@@ -15,6 +15,10 @@ deploy-config.sh.*
 deploy.sh
 deploy.ps1
 
+# Temporary attached reference data (must not be pushed to repo)
+Ayurpravah_speakers_and_teams_all_persons/
+/Ayurpravah_speakers_and_teams_all_persons
+
 # Sensitive project documentation & specifications
 *.md
 **/*.md

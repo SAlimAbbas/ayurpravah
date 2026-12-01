@@ -45,7 +45,17 @@ class Speaker extends Model
             return $this->photo;
         }
 
-        return asset('storage/' . ltrim($this->photo, '/'));
+        $clean = ltrim($this->photo, '/');
+
+        if (str_starts_with($clean, 'storage/') || str_starts_with($clean, 'images/')) {
+            return '/' . $clean;
+        }
+
+        if (file_exists(public_path('images/' . $clean))) {
+            return '/images/' . $clean;
+        }
+
+        return '/storage/' . $clean;
     }
 
     public function sessions(): BelongsToMany

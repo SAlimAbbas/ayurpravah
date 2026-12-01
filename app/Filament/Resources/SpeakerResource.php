@@ -34,6 +34,13 @@ class SpeakerResource extends Resource
                             ->maxLength(255),
                         Forms\Components\Select::make('category')
                             ->options([
+                                'Guest of Honour' => 'Guest of Honour',
+                                'Evidence Based Ayurveda' => 'Evidence Based Ayurveda',
+                                'Decoding Samhita' => 'Decoding Samhita',
+                                'Beyond BAMS' => 'Beyond BAMS',
+                                'Jyotish & Ayurveda' => 'Jyotish & Ayurveda',
+                                'Ayurvedic Rheumatology' => 'Ayurvedic Rheumatology',
+                                'Next-Gen Vaidyas' => 'Next-Gen Vaidyas',
                                 'Keynote' => 'Keynote Speaker',
                                 'Ayurveda Experts' => 'Ayurveda Expert',
                                 'Healthcare Leaders' => 'Healthcare Leader',
@@ -41,7 +48,8 @@ class SpeakerResource extends Resource
                                 'Industry Leaders' => 'Industry Leader',
                                 'International' => 'International Dignitary',
                             ])
-                            ->default('Ayurveda Experts')
+                            ->searchable()
+                            ->default('Evidence Based Ayurveda')
                             ->required(),
                         Forms\Components\TextInput::make('talk_topic')
                             ->label('Talk / Session Topic')
@@ -51,9 +59,10 @@ class SpeakerResource extends Resource
                             ->placeholder('e.g. Director, National Institute of Ayurveda')
                             ->maxLength(255),
                         Forms\Components\TextInput::make('institution')
-                            ->placeholder('e.g. Ministry of AYUSH / Harvard Medical School')
+                            ->placeholder('e.g. Ministry of AYUSH / IIT Delhi')
                             ->maxLength(255),
                         Forms\Components\TextInput::make('country')
+                            ->label('State / Country / Location')
                             ->default('India')
                             ->maxLength(100),
                         Forms\Components\FileUpload::make('photo')

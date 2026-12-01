@@ -19,7 +19,7 @@ class DatabaseSeeder extends Seeder
             RolesAndPermissionsSeeder::class,
             SettingsSeeder::class,
             ConclaveSeeder::class,
-            SpeakerPlaceholderSeeder::class,
+            SpeakerSeeder::class,
             SponsorSeeder::class,
             TicketTierSeeder::class,
             ContentSeeder::class,

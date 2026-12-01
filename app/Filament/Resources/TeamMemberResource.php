@@ -43,27 +43,35 @@ class TeamMemberResource extends Resource
                             ->label('Affiliation / Medical College / Hospital')
                             ->placeholder('e.g. Ministry of Ayush, All India Institute of Ayurveda')
                             ->maxLength(255),
-                        Forms\Components\Select::make('state_region')
+                        Forms\Components\TextInput::make('state_region')
                             ->label('State / Region (For State-wise Directory)')
-                            ->options([
-                                'International' => 'International (Global Coordinators)',
-                                'National' => 'National Secretariat',
-                                'Delhi NCR' => 'Delhi NCR',
-                                'Uttar Pradesh' => 'Uttar Pradesh',
-                                'Maharashtra' => 'Maharashtra',
-                                'Gujarat' => 'Gujarat',
-                                'Kerala' => 'Kerala',
-                                'Karnataka' => 'Karnataka',
-                                'Rajasthan' => 'Rajasthan',
-                                'Madhya Pradesh' => 'Madhya Pradesh',
-                                'Punjab & Haryana' => 'Punjab & Haryana',
-                                'Uttarakhand' => 'Uttarakhand',
-                                'Bihar & Jharkhand' => 'Bihar & Jharkhand',
-                                'West Bengal & North East' => 'West Bengal & North East',
-                                'Tamil Nadu & AP' => 'Tamil Nadu & Andhra Pradesh',
+                            ->datalist([
+                                'UTTAR PRADESH',
+                                'UTTARAKHAND',
+                                'DELHI & NCR',
+                                'HARYANA',
+                                'PUNJAB',
+                                'HIMACHAL PRADESH',
+                                'JAMMU & KASHMIR',
+                                'RAJASTHAN',
+                                'MAHARASHTRA',
+                                'MADHYA PRADESH',
+                                'GUJARAT',
+                                'GOA',
+                                'CHHATTISGARH',
+                                'BIHAR',
+                                'WEST BENGAL',
+                                'SIKKIM',
+                                'ASSAM',
+                                'MEGHALAYA',
+                                'ODISHA',
+                                'KARNATAKA',
+                                'ANDHRA PRADESH & TELANGANA',
+                                'SOUTH INDIA',
+                                'KERALA',
                             ])
-                            ->searchable()
-                            ->placeholder('Select state/region if applicable'),
+                            ->maxLength(100)
+                            ->placeholder('e.g. UTTAR PRADESH, DELHI & NCR, MAHARASHTRA'),
                         Forms\Components\FileUpload::make('photo')
                             ->label('Member Photo / Circular Avatar')
                             ->image()
@@ -132,18 +140,12 @@ class TeamMemberResource extends Resource
                     ->options(fn () => TeamSection::pluck('title', 'id')),
                 Tables\Filters\SelectFilter::make('state_region')
                     ->label('Filter by Region / State')
-                    ->options([
-                        'International' => 'International',
-                        'National' => 'National',
-                        'Delhi NCR' => 'Delhi NCR',
-                        'Uttar Pradesh' => 'Uttar Pradesh',
-                        'Maharashtra' => 'Maharashtra',
-                        'Gujarat' => 'Gujarat',
-                        'Kerala' => 'Kerala',
-                        'Karnataka' => 'Karnataka',
-                        'Rajasthan' => 'Rajasthan',
-                        'Madhya Pradesh' => 'Madhya Pradesh',
-                    ]),
+                    ->options(fn () => TeamMember::whereNotNull('state_region')
+                        ->where('state_region', '!=', '')
+                        ->distinct()
+                        ->orderBy('state_region')
+                        ->pluck('state_region', 'state_region')
+                        ->toArray()),
             ])
             ->actions([
                 Tables\Actions\EditAction::make(),

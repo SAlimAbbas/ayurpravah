@@ -81,7 +81,9 @@ class SettingsSeeder extends Seeder
         ];
 
         foreach ($settings as $key => $val) {
-            Setting::set($key, $val);
+            if (!Setting::where('key', $key)->exists()) {
+                Setting::set($key, $val);
+            }
         }
 
         // Hero Slide

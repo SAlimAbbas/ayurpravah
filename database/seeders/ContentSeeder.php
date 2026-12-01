@@ -282,34 +282,5 @@ class ContentSeeder extends Seeder
                 $session->speakers()->sync($sampleSpeakers);
             }
         }
-
-        // 4. Team Members
-        $team = [
-            [
-                'name' => 'Patron & Advisory Board',
-                'role' => 'AYURPRAVAH Governing Council',
-                'bio' => 'Distinguished scholars, institutional directors, and healthcare leaders providing continuous scientific steering and institutional oversight.',
-                'sort_order' => 1,
-            ],
-            [
-                'name' => 'Organising Committee',
-                'role' => 'Yasharth Veda Foundation & AyurWings',
-                'bio' => 'Interdisciplinary team of clinicians, researchers, technologists, and conference directors orchestrating the 21 chapters of AYURPRAVAH 2027.',
-                'sort_order' => 2,
-            ],
-            [
-                'name' => 'Scientific Review Committee',
-                'role' => 'Academic & Research Peer Panel',
-                'bio' => 'Senior professors and clinical trial principal investigators managing blind peer-review of all oral and poster abstract submissions.',
-                'sort_order' => 3,
-            ],
-        ];
-
-        foreach ($team as $member) {
-            TeamMember::updateOrCreate(
-                ['name' => $member['name']],
-                $member
-            );
-        }
     }
 }

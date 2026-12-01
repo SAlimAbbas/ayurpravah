@@ -4,6 +4,7 @@ import Hero from "../Components/Hero";
 import InteractiveCoverflowShowcase from "../Components/InteractiveCoverflowShowcase";
 import EcosystemSection from "../Components/EcosystemSection";
 import ConclavesSection from "../Components/ConclavesSection";
+import GuestsOfHonourSection from "../Components/GuestsOfHonourSection";
 import SpeakersSection from "../Components/SpeakersSection";
 import ProgramPreviewSection from "../Components/ProgramPreviewSection";
 import ExpoShowcaseSection from "../Components/ExpoShowcaseSection";
@@ -16,6 +17,7 @@ import FaqSection from "../Components/FaqSection";
 
 export default function Home({
     conclaves = [],
+    guestsOfHonour = [],
     speakers = [],
     tiers = [],
     sponsors = {},
@@ -42,7 +44,10 @@ export default function Home({
                     {/* Chapter 3: 13 Thematic Conclaves */}
                     <ConclavesSection conclaves={conclaves} />
 
-                    {/* Chapter 4: Thought Leaders & Speakers */}
+                    {/* Chapter 4: Guests of Honour & Distinguished Dignitaries */}
+                    <GuestsOfHonourSection guests={guestsOfHonour} />
+
+                    {/* Chapter 5: Keynote & Conference Speakers */}
                     <SpeakersSection speakers={speakers} />
 
                     {/* Chapter 5: Program & Schedule Preview */}

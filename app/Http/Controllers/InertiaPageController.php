@@ -31,9 +31,14 @@ class InertiaPageController extends Controller
             ->orderBy('sort_order')
             ->get();
 
-        $speakers = Speaker::where('is_published', true)
+        $guestsOfHonour = Speaker::where('is_published', true)
+            ->where('category', 'Guest of Honour')
             ->orderBy('sort_order')
-            ->take(8)
+            ->get();
+
+        $speakers = Speaker::where('is_published', true)
+            ->where('category', '!=', 'Guest of Honour')
+            ->orderBy('sort_order')
             ->get();
 
         $tiers = TicketTier::orderBy('sort_order')->get();
@@ -63,6 +68,7 @@ class InertiaPageController extends Controller
 
         return Inertia::render('Home', [
             'conclaves' => $conclaves,
+            'guestsOfHonour' => $guestsOfHonour,
             'speakers' => $speakers,
             'tiers' => $tiers,
             'sponsors' => $sponsors,
@@ -163,11 +169,20 @@ class InertiaPageController extends Controller
             ->orderBy('sort_order')
             ->get();
 
-        $categories = Speaker::where('is_published', true)
-            ->distinct()
-            ->pluck('category')
-            ->filter()
-            ->values();
+        $preferredOrder = [
+            'Evidence Based Ayurveda',
+            'Decoding Samhita',
+            'Beyond BAMS',
+            'Jyotish & Ayurveda',
+            'Ayurvedic Rheumatology',
+            'Next-Gen Vaidyas',
+            'Guest of Honour',
+        ];
+
+        $dbCategories = $speakers->pluck('category')->filter()->unique()->values()->all();
+        $ordered = array_values(array_intersect($preferredOrder, $dbCategories));
+        $extra = array_values(array_diff($dbCategories, $preferredOrder));
+        $categories = array_merge($ordered, $extra);
 
         return Inertia::render('Speakers', [
             'speakers' => $speakers,
