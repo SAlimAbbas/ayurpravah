@@ -1,13 +1,6 @@
 import React, { useState, useMemo } from "react";
 import AppLayout from "../Layouts/AppLayout";
-import {
-    Search,
-    RotateCcw,
-    Award,
-    Layers,
-    Users,
-    MapPin,
-} from "lucide-react";
+import { Search, RotateCcw, Award, Layers, Users, MapPin } from "lucide-react";
 
 const SpeakerAvatar = ({ speaker }) => {
     const [imgError, setImgError] = useState(false);
@@ -117,29 +110,23 @@ export default function Speakers({ speakers = [], categories = [] }) {
                 <div className="space-y-12 sm:space-y-16 pb-24">
                     {/* Top Banner Card */}
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12">
-                        <div className="bg-[#F7F5EC] border border-[#164a08]/15 rounded-3xl p-6 sm:p-10 shadow-sm relative overflow-hidden">
-                            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                                {/* Left Side: Venue Image */}
-                                <div className="lg:col-span-5 relative">
-                                    <div className="relative aspect-[16/11] rounded-2xl overflow-hidden border border-[#164a08]/10 shadow-md">
+                        <div className="bg-[#F7F5EC] border border-[#164a08]/15 rounded-3xl p-4 sm:p-6 lg:p-8 shadow-sm relative overflow-hidden">
+                            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+                                {/* Left Side: Prominent 16:9 Auditorium Stage Image */}
+                                <div className="lg:col-span-7 relative">
+                                    <div className="relative aspect-video w-full rounded-2xl overflow-hidden border border-[#164a08]/15 shadow-md bg-[#164a08]">
                                         <img
-                                            src="/images/hero-bg.jpg"
-                                            alt="IIT Delhi Conference Assembly"
+                                            src="/images/speakers-auditorium.jpg"
+                                            alt="AYURPRAVAH Auditorium Keynote Address"
                                             className="w-full h-full object-cover object-center"
                                         />
-                                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                                        <div className="absolute bottom-3 left-4 text-white">
-                                            <span className="text-xs font-sans font-semibold tracking-wide bg-[#164a08]/90 px-3 py-1 rounded-full">
-                                                IIT Delhi, Hauz Khas
-                                            </span>
-                                        </div>
                                     </div>
                                 </div>
 
                                 {/* Right Side: Heading & Real DB Metrics */}
-                                <div className="lg:col-span-7 space-y-6">
+                                <div className="lg:col-span-5 space-y-5">
                                     <div className="space-y-2">
-                                        <h1 className="font-heading text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[#164a08] leading-tight">
+                                        <h1 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#164a08] leading-tight">
                                             Speakers &{" "}
                                             <span className="text-[#3e7405]">
                                                 Guests of Honour
@@ -155,10 +142,10 @@ export default function Speakers({ speakers = [], categories = [] }) {
                                     </div>
 
                                     {/* 3 Live Metric Cards */}
-                                    <div className="grid grid-cols-3 gap-3 sm:gap-4 pt-1">
-                                        <div className="bg-white rounded-2xl p-3 sm:p-4 border border-black/5 text-center shadow-xs">
-                                            <div className="w-10 h-10 sm:w-12 sm:h-12 mx-auto rounded-full bg-[#F7F5EC] border border-[#164a08]/20 flex items-center justify-center text-[#164a08] mb-2">
-                                                <Users className="w-5 h-5 sm:w-6 sm:h-6 text-[#164a08]" />
+                                    <div className="grid grid-cols-3 gap-2.5 sm:gap-3 pt-1">
+                                        <div className="bg-white rounded-2xl p-3 border border-black/5 text-center shadow-xs">
+                                            <div className="w-9 h-9 sm:w-10 sm:h-10 mx-auto rounded-full bg-[#F7F5EC] border border-[#164a08]/20 flex items-center justify-center text-[#164a08] mb-1.5">
+                                                <Users className="w-4 h-4 sm:w-5 sm:h-5 text-[#164a08]" />
                                             </div>
                                             <div className="font-heading font-black text-xl sm:text-2xl text-[#164a08]">
                                                 {speakers.length}
@@ -168,9 +155,9 @@ export default function Speakers({ speakers = [], categories = [] }) {
                                             </div>
                                         </div>
 
-                                        <div className="bg-white rounded-2xl p-3 sm:p-4 border border-black/5 text-center shadow-xs">
-                                            <div className="w-10 h-10 sm:w-12 sm:h-12 mx-auto rounded-full bg-[#F7F5EC] border border-[#164a08]/20 flex items-center justify-center text-[#164a08] mb-2">
-                                                <Award className="w-5 h-5 sm:w-6 sm:h-6 text-[#164a08]" />
+                                        <div className="bg-white rounded-2xl p-3 border border-black/5 text-center shadow-xs">
+                                            <div className="w-9 h-9 sm:w-10 sm:h-10 mx-auto rounded-full bg-[#F7F5EC] border border-[#164a08]/20 flex items-center justify-center text-[#164a08] mb-1.5">
+                                                <Award className="w-4 h-4 sm:w-5 sm:h-5 text-[#164a08]" />
                                             </div>
                                             <div className="font-heading font-black text-xl sm:text-2xl text-[#164a08]">
                                                 {guestsCount}
@@ -180,9 +167,9 @@ export default function Speakers({ speakers = [], categories = [] }) {
                                             </div>
                                         </div>
 
-                                        <div className="bg-white rounded-2xl p-3 sm:p-4 border border-black/5 text-center shadow-xs">
-                                            <div className="w-10 h-10 sm:w-12 sm:h-12 mx-auto rounded-full bg-[#F7F5EC] border border-[#164a08]/20 flex items-center justify-center text-[#164a08] mb-2">
-                                                <Layers className="w-5 h-5 sm:w-6 sm:h-6 text-[#164a08]" />
+                                        <div className="bg-white rounded-2xl p-3 border border-black/5 text-center shadow-xs">
+                                            <div className="w-9 h-9 sm:w-10 sm:h-10 mx-auto rounded-full bg-[#F7F5EC] border border-[#164a08]/20 flex items-center justify-center text-[#164a08] mb-1.5">
+                                                <Layers className="w-4 h-4 sm:w-5 sm:h-5 text-[#164a08]" />
                                             </div>
                                             <div className="font-heading font-black text-xl sm:text-2xl text-[#164a08]">
                                                 {categories.length}
@@ -239,7 +226,7 @@ export default function Speakers({ speakers = [], categories = [] }) {
                         </form>
 
                         {/* Category Filter Pills */}
-                        {allCategories.length > 2 && (
+                        {/* {allCategories.length > 2 && (
                             <div className="flex flex-wrap items-center justify-center gap-2">
                                 {allCategories.map((cat) => (
                                     <button
@@ -258,7 +245,7 @@ export default function Speakers({ speakers = [], categories = [] }) {
                                     </button>
                                 ))}
                             </div>
-                        )}
+                        )} */}
 
                         {/* Category Heading Ribbon */}
                         <div className="text-center pt-2">

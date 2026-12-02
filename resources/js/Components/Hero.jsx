@@ -37,59 +37,58 @@ export default function Hero({
         : `${venueName}, ${venueCity}`;
 
     return (
-        <section className="relative overflow-hidden bg-[#F7F5EC] pt-6 pb-12 sm:pt-12 sm:pb-16 lg:pt-14 lg:pb-18 border-b border-black/5">
+        <section className="relative overflow-hidden bg-[#0e3005] pt-8 pb-12 sm:pt-12 sm:pb-16 lg:pt-14 lg:pb-18 border-b border-black/10">
             {/* Multi-Screen Responsive Hero Background Graphic */}
             <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
                 <img
-                    src="/images/hero-bg.jpg"
-                    alt="AYURPRAVAH Sacred Heritage Architecture & Botanicals"
-                    className="w-full h-full object-cover object-center scale-102 transform transition-transform duration-1000 ease-out"
+                    src="/images/hero-iit-delhi.jpg"
+                    alt="Indian Institute of Technology Delhi (IIT Delhi) Campus"
+                    className="w-full h-full object-cover object-center"
                 />
-                {/* Adaptive overlays: keeps sacred motifs visible while ensuring 100% contrast & legibility across all viewports */}
-                <div className="absolute inset-0 bg-gradient-to-b from-[#F7F5EC]/88 via-[#F7F5EC]/70 to-[#F7F5EC]" />
-                <div className="absolute inset-0 bg-radial from-transparent via-[#F7F5EC]/25 to-[#F7F5EC]/80" />
+                {/* Deep botanical scrim: keeps the IIT Delhi aerial view crisp and vibrant while ensuring strong text contrast */}
+                <div className="absolute inset-0 bg-gradient-to-b from-[#092104]/75 via-[#0e3005]/58 to-[#092104]/85" />
+                <div className="absolute inset-0 bg-radial from-[#092104]/35 via-transparent to-[#092104]/60" />
             </div>
 
             <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                {/* Official Eyebrow Chip (50px pure curve) */}
-                <div className="inline-flex items-center space-x-2 bg-white/95 backdrop-blur-md border border-black/10 rounded-full px-4 sm:px-5 py-1.5 sm:py-2 shadow-sm mb-4 sm:mb-6 animate-in fade-in slide-in-from-top-3 duration-500">
-                    <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#164a08] animate-pulse"></span>
-                    <span className="text-[11px] sm:text-xs md:text-sm font-sans font-bold tracking-[0.15em] sm:tracking-[0.2em] text-[#164a08] uppercase">
+                {/* Official Eyebrow Chip */}
+                <div className="inline-flex items-center space-x-2 bg-[#164a08]/90 backdrop-blur-md border border-[#DFC479]/40 rounded-full px-4 sm:px-5 py-1.5 sm:py-2 shadow-md mb-4 sm:mb-6">
+                    <span className="text-[11px] sm:text-xs md:text-sm font-sans font-bold tracking-[0.15em] sm:tracking-[0.2em] text-[#DFC479] uppercase">
                         {eyebrow}
                     </span>
                 </div>
 
                 {/* Grand Sacred Hindi Wordmark */}
                 <div className="mb-1 sm:mb-2">
-                    <h2 className="font-hindi text-3xl sm:text-6xl md:text-7xl font-extrabold text-[#164a08] tracking-wide drop-shadow-sm">
+                    <h2 className="font-hindi text-3xl sm:text-6xl md:text-7xl font-extrabold text-[#DFC479] tracking-wide drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
                         {brandHindi}
                     </h2>
                 </div>
 
                 {/* English Name */}
-                <h1 className="font-heading text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-[#164a08] tracking-tight uppercase leading-none drop-shadow-sm">
+                <h1 className="font-heading text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white tracking-tight uppercase leading-none drop-shadow-[0_4px_18px_rgba(0,0,0,0.5)]">
                     {eventName}
                 </h1>
 
                 {/* Tagline */}
-                <p className="mt-3 sm:mt-5 font-heading text-lg sm:text-2xl md:text-3xl font-bold text-[#164a08] tracking-wide">
+                <p className="mt-3 sm:mt-5 font-heading text-lg sm:text-2xl md:text-3xl font-bold text-[#DFC479] tracking-wide drop-shadow-sm">
                     {tagline}
                 </p>
 
                 {/* Supporting Narrative */}
-                <p className="mt-3 sm:mt-4 max-w-3xl mx-auto text-sm sm:text-base md:text-lg font-sans text-[#503323]/90 leading-relaxed px-2">
+                <p className="mt-3 sm:mt-4 max-w-3xl mx-auto text-sm sm:text-base md:text-lg font-sans font-medium text-[#F7F5EC] leading-relaxed px-2 drop-shadow-sm">
                     {supporting}
                 </p>
 
-                {/* Meta Badges: Date & Venue (50px curves) */}
+                {/* Meta Badges: Date & Venue */}
                 <div className="mt-6 sm:mt-8 flex flex-wrap items-center justify-center gap-2.5 sm:gap-6 text-xs sm:text-sm md:text-base font-sans font-semibold text-[#164a08]">
-                    <div className="inline-flex items-center space-x-2 bg-white/95 backdrop-blur-sm px-4 py-2 sm:px-5 sm:py-2.5 rounded-full border border-[#503323]/25 shadow-xs">
+                    <div className="inline-flex items-center space-x-2 bg-white/95 backdrop-blur-sm px-4 py-2 sm:px-5 sm:py-2.5 rounded-full border border-[#DFC479]/40 shadow-md">
                         <Calendar className="w-4 h-4 sm:w-5 sm:h-5 text-[#164a08]" />
                         <span className="text-sm sm:text-base md:text-lg">
                             {datesLabel}
                         </span>
                     </div>
-                    <div className="inline-flex items-center space-x-2 bg-white/95 backdrop-blur-sm px-4 py-2 sm:px-5 sm:py-2.5 rounded-full border border-[#503323]/25 shadow-xs">
+                    <div className="inline-flex items-center space-x-2 bg-white/95 backdrop-blur-sm px-4 py-2 sm:px-5 sm:py-2.5 rounded-full border border-[#DFC479]/40 shadow-md">
                         <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-[#164a08]" />
                         <span className="text-sm sm:text-base md:text-lg">
                             {venueDisplay}
@@ -102,48 +101,49 @@ export default function Hero({
                     <CountdownTimer
                         targetDate={countdownDate}
                         label="CONCLAVE COMMENCES IN"
+                        darkBg={true}
                     />
                 </div>
 
-                {/* Call-to-Action Buttons (All Pure 50px Curves) */}
+                {/* Call-to-Action Buttons */}
                 <div className="mt-8 sm:mt-12 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 max-w-xl mx-auto">
                     <button
                         onClick={onOpenRegister}
-                        className="w-full sm:w-auto inline-flex items-center justify-center space-x-2.5 bg-[#164a08] text-white px-6 sm:px-8 py-3.5 sm:py-4 rounded-full font-heading text-xs sm:text-sm md:text-base font-bold tracking-wider hover:bg-[#0e3005] shadow-lg shadow-[#164a08]/20 transition-all transform hover:-translate-y-0.5 cursor-pointer whitespace-nowrap"
+                        className="w-full sm:w-auto inline-flex items-center justify-center space-x-2.5 bg-[#DFC479] text-[#164a08] px-6 sm:px-8 py-3.5 sm:py-4 rounded-full font-heading text-xs sm:text-sm md:text-base font-bold tracking-wider hover:bg-white shadow-xl transition-all transform hover:-translate-y-0.5 cursor-pointer whitespace-nowrap"
                     >
                         <span>REGISTER AS DELEGATE</span>
-                        <ArrowRight className="w-4 h-4 text-white" />
+                        <ArrowRight className="w-4 h-4 text-[#164a08]" />
                     </button>
 
                     <Link
                         href="/program"
-                        className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 bg-white text-[#164a08] border border-black/10 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full font-heading text-xs sm:text-sm md:text-base font-bold tracking-wider hover:bg-[#F7F5EC] transition-all shadow-sm whitespace-nowrap"
+                        className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 bg-white text-[#164a08] px-6 sm:px-8 py-3.5 sm:py-4 rounded-full font-heading text-xs sm:text-sm md:text-base font-bold tracking-wider hover:bg-[#F7F5EC] transition-all shadow-lg whitespace-nowrap"
                     >
                         <span>EXPLORE PROGRAMME</span>
                     </Link>
 
                     <Link
                         href="/submit-abstract"
-                        className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 bg-[#3e7405] text-white px-6 sm:px-8 py-3.5 sm:py-4 rounded-full font-heading text-xs sm:text-sm md:text-base font-bold tracking-wider hover:bg-[#325e04] transition-all shadow-sm whitespace-nowrap"
+                        className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 bg-[#3e7405] text-white border border-white/25 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full font-heading text-xs sm:text-sm md:text-base font-bold tracking-wider hover:bg-[#325e04] transition-all shadow-lg whitespace-nowrap"
                     >
                         <span>CALL FOR PAPERS</span>
                     </Link>
                 </div>
 
                 {/* Organizers Credit Strip */}
-                <div className="mt-10 sm:mt-14 pt-6 sm:pt-8 border-t border-black/5 text-xs sm:text-sm font-sans text-[#3e7405] flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-6 gap-y-2">
-                    <span className="font-semibold uppercase tracking-wider text-[11px] sm:text-xs text-[#164a08]">
+                <div className="mt-10 sm:mt-14 pt-6 sm:pt-8 border-t border-white/15 text-xs sm:text-sm font-sans text-[#ECE7D6] flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-6 gap-y-2">
+                    <span className="font-semibold uppercase tracking-wider text-[11px] sm:text-xs text-[#DFC479]">
                         Jointly Organized By:
                     </span>
-                    <span className="font-heading font-semibold text-[#164a08]">
+                    <span className="font-heading font-semibold text-white">
                         Indian Institute of Technology Delhi
                     </span>
-                    <span className="text-stone-300">•</span>
-                    <span className="font-heading font-semibold text-[#164a08]">
+                    <span className="text-white/40">•</span>
+                    <span className="font-heading font-semibold text-white">
                         Yasharth Veda Foundation
                     </span>
-                    <span className="text-stone-300">•</span>
-                    <span className="font-heading font-semibold text-[#164a08]">
+                    <span className="text-white/40">•</span>
+                    <span className="font-heading font-semibold text-white">
                         In Association with AyurWings HealthTech
                     </span>
                 </div>

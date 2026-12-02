@@ -22,7 +22,10 @@ const SpeakerAvatar = ({ speaker }) => {
     const getInitials = (name) => {
         if (!name) return "AP";
         const clean = name
-            .replace(/^(Dr\.|Prof\.|Vd\.|Vaidya|Vaidyaraj|Acharya|Ashtavaidyan|Ms\.|Mr\.)\s+/gi, "")
+            .replace(
+                /^(Dr\.|Prof\.|Vd\.|Vaidya|Vaidyaraj|Acharya|Ashtavaidyan|Ms\.|Mr\.)\s+/gi,
+                "",
+            )
             .replace(/[\(\)\[\]#0-9]/g, "")
             .replace(/\bTBC\b/gi, "")
             .trim();
@@ -77,7 +80,7 @@ export default function SpeakersSection({ speakers = [] }) {
                 {/* Section Header */}
                 <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
                     <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#164a08]">
-                        Keynote & Conference Speakers
+                        Our Esteemed Speakers
                     </h2>
                     <div className="mt-4 w-20 h-1 bg-[#164a08] mx-auto rounded-full"></div>
                     <p className="mt-4 text-sm sm:text-base font-sans text-[#503323]/90 leading-relaxed">
@@ -87,7 +90,7 @@ export default function SpeakersSection({ speakers = [] }) {
                 </div>
 
                 {/* Category Pills */}
-                {categories.length > 2 && (
+                {/* {categories.length > 2 && (
                     <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mb-8 sm:mb-12">
                         {categories.map((cat) => (
                             <button
@@ -104,7 +107,7 @@ export default function SpeakersSection({ speakers = [] }) {
                             </button>
                         ))}
                     </div>
-                )}
+                )} */}
 
                 {/* Speakers Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-7">
@@ -153,12 +156,13 @@ export default function SpeakersSection({ speakers = [] }) {
                                     )}
                                 </div>
 
-                                {speaker.country && speaker.country !== "TBC" && (
-                                    <div className="pt-3 mt-4 border-t border-stone-100 text-[11px] font-sans font-semibold text-[#3e7405] flex items-center justify-center gap-1">
-                                        <MapPin className="w-3 h-3 shrink-0" />
-                                        <span>{speaker.country}</span>
-                                    </div>
-                                )}
+                                {speaker.country &&
+                                    speaker.country !== "TBC" && (
+                                        <div className="pt-3 mt-4 border-t border-stone-100 text-[11px] font-sans font-semibold text-[#3e7405] flex items-center justify-center gap-1">
+                                            <MapPin className="w-3 h-3 shrink-0" />
+                                            <span>{speaker.country}</span>
+                                        </div>
+                                    )}
                             </div>
                         );
                     })}

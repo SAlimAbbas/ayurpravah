@@ -3,6 +3,7 @@ import React, { useState, useEffect } from "react";
 export default function CountdownTimer({
     targetDate = "2027-04-16T09:00:00",
     label = "EVENT COMMENCES IN",
+    darkBg = false,
 }) {
     const [timeLeft, setTimeLeft] = useState({
         days: 0,
@@ -50,7 +51,13 @@ export default function CountdownTimer({
     return (
         <div className="flex flex-col items-center">
             {label && (
-                <div className="text-xs sm:text-sm font-sans tracking-[0.25em] text-[#3e7405] font-bold mb-4 uppercase">
+                <div
+                    className={`text-xs sm:text-sm font-sans tracking-[0.25em] font-bold mb-4 uppercase ${
+                        darkBg
+                            ? "text-[#DFC479] drop-shadow-sm"
+                            : "text-[#3e7405]"
+                    }`}
+                >
                     {label}
                 </div>
             )}
