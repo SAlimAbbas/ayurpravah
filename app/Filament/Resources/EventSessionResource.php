@@ -18,7 +18,7 @@ class EventSessionResource extends Resource
     protected static ?string $navigationIcon = 'heroicon-o-clock';
     protected static ?string $navigationGroup = 'Event & Program';
     protected static ?string $navigationLabel = 'Program Schedule';
-    protected static ?int $navigationSort = 3;
+    protected static ?int $navigationSort = 4;
 
     public static function form(Form $form): Form
     {
