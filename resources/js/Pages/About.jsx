@@ -291,7 +291,7 @@ export default function About({ team = [] }) {
                     </section>
 
                     {/* Governing Team & Committees */}
-                    {team.length > 0 && (
+                    {/* {team.length > 0 && (
                         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                             <div className="text-center max-w-2xl mx-auto mb-10">
                                 <span className="text-sm font-sans font-bold tracking-[0.25em] text-[#3e7405] uppercase">
@@ -324,7 +324,7 @@ export default function About({ team = [] }) {
                                 ))}
                             </div>
                         </section>
-                    )}
+                    )} */}
                 </div>
             )}
         </AppLayout>
