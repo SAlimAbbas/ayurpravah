@@ -103,7 +103,11 @@ class PublicApiController extends Controller
      */
     public function getTiers(): JsonResponse
     {
-        $tiers = TicketTier::orderBy('sort_order')->get();
+        $tiers = TicketTier::where('is_active', true)
+            ->where('price', '>', 0)
+            ->orderBy('sort_order')
+            ->get();
+
         return response()->json($tiers);
     }
 

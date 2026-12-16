@@ -10,10 +10,15 @@ class TicketTierSeeder extends Seeder
 {
     public function run(): void
     {
-        // Remove unreferenced old TBC placeholder tiers so active fee tiers display cleanly
+        // Clean up or hide old TBC placeholder tiers so only active priced tiers appear publicly
         TicketTier::where('name', 'like', '%(TBC)%')
             ->doesntHave('registrations')
             ->forceDelete();
+
+        TicketTier::where('name', 'like', '%(TBC)%')->get()->each(function (TicketTier $tier) {
+            $tier->update(['is_active' => false]);
+            $tier->delete();
+        });
 
         $commonBenefits = [
             'Three Days Breakfast & Lunch',

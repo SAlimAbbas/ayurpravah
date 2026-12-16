@@ -41,7 +41,10 @@ class InertiaPageController extends Controller
             ->orderBy('sort_order')
             ->get();
 
-        $tiers = TicketTier::orderBy('sort_order')->get();
+        $tiers = TicketTier::where('is_active', true)
+            ->where('price', '>', 0)
+            ->orderBy('sort_order')
+            ->get();
 
         $sponsors = Sponsor::where('is_published', true)
             ->orderBy('sort_order')
@@ -289,7 +292,10 @@ class InertiaPageController extends Controller
      */
     public function registerDelegate(): Response
     {
-        $tiers = TicketTier::orderBy('sort_order')->get();
+        $tiers = TicketTier::where('is_active', true)
+            ->where('price', '>', 0)
+            ->orderBy('sort_order')
+            ->get();
 
         return Inertia::render('RegisterDelegate', [
             'tiers' => $tiers,
