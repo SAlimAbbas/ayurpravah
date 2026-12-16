@@ -4,11 +4,15 @@ import {
     CheckCircle2,
     ArrowRight,
     ShieldCheck,
-    Tag,
     Loader2,
     AlertCircle,
+    Download,
 } from "lucide-react";
 import confetti from "canvas-confetti";
+import {
+    formatAmount,
+    runRazorpayRegistrationCheckout,
+} from "../lib/razorpayCheckout";
 
 export default function RegisterDelegate({ tiers = [] }) {
     const [selectedTier, setSelectedTier] = useState(tiers[0] || null);
@@ -33,6 +37,7 @@ export default function RegisterDelegate({ tiers = [] }) {
     const [couponSuccess, setCouponSuccess] = useState(null);
     const [quote, setQuote] = useState(null);
     const [submitting, setSubmitting] = useState(false);
+    const [statusLabel, setStatusLabel] = useState("PROCEED TO PAYMENT");
     const [errorMsg, setErrorMsg] = useState(null);
     const [confirmedResult, setConfirmedResult] = useState(null);
 
@@ -59,16 +64,10 @@ export default function RegisterDelegate({ tiers = [] }) {
             const data = await res.json();
             if (res.ok) {
                 setQuote(data);
+                setErrorMsg(null);
             } else {
-                setQuote({
-                    tier_id: tierId,
-                    tier_name: selectedTier?.name,
-                    subtotal: 0,
-                    discount: 0,
-                    tax: 0,
-                    total: 0,
-                    is_free: true,
-                });
+                setQuote(null);
+                setErrorMsg(data.error || "Selected tier is currently unavailable.");
             }
         } catch (e) {
             console.error("Quote error", e);
@@ -104,7 +103,7 @@ export default function RegisterDelegate({ tiers = [] }) {
                     coupon_code: couponInput.trim(),
                 }));
                 setCouponSuccess(
-                    `Coupon applied! Discount: ₹${(data.discount / 100).toFixed(2)}`,
+                    `Coupon applied! Discount: ${formatAmount(data.discount, data.currency)}`,
                 );
             } else {
                 setCouponError(data.error || "Invalid coupon code.");
@@ -123,8 +122,11 @@ export default function RegisterDelegate({ tiers = [] }) {
 
     const handleSubmitRegistration = async (e) => {
         e.preventDefault();
+        if (!selectedTier) return;
+
         setErrorMsg(null);
         setSubmitting(true);
+        setStatusLabel("CREATING PAYMENT ORDER...");
 
         const payload = {
             ...formData,
@@ -132,63 +134,44 @@ export default function RegisterDelegate({ tiers = [] }) {
         };
 
         try {
-            const res = await fetch("/api/registrations/draft", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    Accept: "application/json",
+            await runRazorpayRegistrationCheckout({
+                payload,
+                tier: selectedTier,
+                onStatusChange: (msg) => setStatusLabel(msg.toUpperCase()),
+                onVerified: (verifyData) => {
+                    triggerSuccess({
+                        reference: verifyData.reference,
+                        uuid: verifyData.uuid || verifyData.registration_uuid,
+                        ticket_code: verifyData.ticket_code,
+                        payment_id: verifyData.payment_id,
+                        qr_svg: verifyData.qr_svg,
+                        ticket_url: verifyData.ticket_url,
+                        pdf_url: verifyData.pdf_url,
+                        name:
+                            verifyData.name ||
+                            `${formData.title} ${formData.full_name}`,
+                        tier: verifyData.tier || selectedTier.name,
+                        amount: verifyData.amount,
+                        currency: verifyData.currency || selectedTier.currency,
+                    });
                 },
-                body: JSON.stringify(payload),
+                onError: (msg) => {
+                    setErrorMsg(msg);
+                    setSubmitting(false);
+                    setStatusLabel("PROCEED TO PAYMENT");
+                },
+                onDismiss: (msg) => {
+                    setErrorMsg(msg);
+                    setSubmitting(false);
+                    setStatusLabel("PROCEED TO PAYMENT");
+                },
             });
-            const data = await res.json();
-
-            if (!res.ok) {
-                setErrorMsg(data.error || "Failed to complete registration.");
-                setSubmitting(false);
-                return;
-            }
-
-            if (data.requires_payment && data.order_id && window.Razorpay) {
-                const options = {
-                    key: data.key_id,
-                    amount: data.amount,
-                    currency: data.currency,
-                    name: "AYURPRAVAH 2027",
-                    description: `Delegate Pass - ${selectedTier.name}`,
-                    order_id: data.order_id,
-                    prefill: {
-                        name: `${formData.title} ${formData.full_name}`,
-                        email: formData.email,
-                        contact: formData.phone,
-                    },
-                    theme: { color: "#164a08" },
-                    handler: function () {
-                        triggerSuccess({
-                            reference: data.reference,
-                            uuid: data.registration_uuid,
-                            name: `${formData.title} ${formData.full_name}`,
-                            tier: selectedTier.name,
-                        });
-                    },
-                    modal: {
-                        ondismiss: function () {
-                            setSubmitting(false);
-                        },
-                    },
-                };
-                const rzp = new window.Razorpay(options);
-                rzp.open();
-            } else {
-                triggerSuccess({
-                    reference: data.reference,
-                    uuid: data.registration_uuid,
-                    name: `${formData.title} ${formData.full_name}`,
-                    tier: selectedTier.name,
-                });
-            }
         } catch (err) {
-            setErrorMsg("Network error while processing registration.");
+            setErrorMsg(
+                "Network error while processing payment. Please try again.",
+            );
             setSubmitting(false);
+            setStatusLabel("PROCEED TO PAYMENT");
         }
     };
 
@@ -225,28 +208,13 @@ export default function RegisterDelegate({ tiers = [] }) {
                     </div>
 
                     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                        {/* Gateway in progress notice */}
-                        <div className="mb-8 p-4 sm:p-5 bg-amber-50/90 border border-amber-300 rounded-3xl flex items-start space-x-3.5 text-amber-900 shadow-xs">
-                            <div className="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center shrink-0 mt-0.5">
-                                <AlertCircle className="w-5 h-5 text-amber-700" />
-                            </div>
-                            <div className="text-xs sm:text-sm">
-                                <span className="font-heading font-bold text-amber-900 uppercase tracking-wider block text-sm">
-                                    Currently we are working on it
-                                </span>
-                                <span className="text-amber-800/95 font-sans leading-relaxed mt-0.5 block">
-                                    Delegate registrations will open shortly. Currently we are working on it.
-                                </span>
-                            </div>
-                        </div>
-
                         {confirmedResult ? (
                             <div className="bg-white rounded-3xl p-8 sm:p-12 border border-stone-200/80 shadow-lg text-center max-w-xl mx-auto space-y-5">
                                 <div className="w-16 h-16 bg-green-100 text-green-700 rounded-full flex items-center justify-center mx-auto">
                                     <CheckCircle2 className="w-10 h-10" />
                                 </div>
                                 <h2 className="font-heading text-2xl font-bold text-[#164a08]">
-                                    Registration Successful!
+                                    Payment Verified & Pass Issued!
                                 </h2>
                                 <p className="text-base text-stone-700">
                                     Congratulations{" "}
@@ -255,18 +223,67 @@ export default function RegisterDelegate({ tiers = [] }) {
                                     <strong>{confirmedResult.tier}</strong> is
                                     confirmed.
                                 </p>
-                                <div className="bg-[#F7F5EC] p-5 rounded-2xl border border-[#164a08]/20 max-w-sm mx-auto">
-                                    <div className="text-xs text-stone-500 uppercase tracking-widest font-semibold">
-                                        Booking Reference
+
+                                <div className="bg-[#F7F5EC] p-5 rounded-2xl border border-[#164a08]/20 max-w-md mx-auto space-y-4">
+                                    {confirmedResult.qr_svg && (
+                                        <div className="flex flex-col items-center">
+                                            <div className="bg-white p-3 rounded-2xl border border-[#164a08]/15 shadow-xs">
+                                                <img
+                                                    src={confirmedResult.qr_svg}
+                                                    alt="Official Delegate QR Pass"
+                                                    className="w-44 h-44 object-contain"
+                                                />
+                                            </div>
+                                            <span className="text-[11px] uppercase tracking-wider text-stone-500 mt-2 font-semibold">
+                                                Scan at IIT Delhi Check-In Desk
+                                            </span>
+                                        </div>
+                                    )}
+
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left pt-2 border-t border-[#164a08]/10">
+                                        <div>
+                                            <div className="text-[11px] text-stone-500 uppercase tracking-widest font-semibold">
+                                                Unique Pass ID
+                                            </div>
+                                            <div className="font-mono text-xs sm:text-sm font-bold text-[#164a08] mt-0.5 break-all">
+                                                {confirmedResult.ticket_code}
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <div className="text-[11px] text-stone-500 uppercase tracking-widest font-semibold">
+                                                Booking Reference
+                                            </div>
+                                            <div className="font-mono text-xs sm:text-sm font-bold text-[#164a08] mt-0.5">
+                                                {confirmedResult.reference}
+                                            </div>
+                                        </div>
                                     </div>
-                                    <div className="font-mono text-xl font-bold text-[#164a08] mt-1">
-                                        {confirmedResult.reference}
-                                    </div>
+
+                                    {confirmedResult.payment_id && (
+                                        <div className="text-left text-xs text-stone-600">
+                                            Payment ID:{" "}
+                                            <span className="font-mono font-semibold text-[#164a08]">
+                                                {confirmedResult.payment_id}
+                                            </span>
+                                        </div>
+                                    )}
                                 </div>
-                                <p className="text-sm text-stone-500">
-                                    A confirmation email and SMS with your
-                                    check-in instructions have been dispatched.
-                                </p>
+
+                                {(confirmedResult.ticket_url ||
+                                    confirmedResult.pdf_url) && (
+                                    <a
+                                        href={
+                                            confirmedResult.pdf_url ||
+                                            confirmedResult.ticket_url
+                                        }
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center justify-center space-x-2 bg-[#164a08] text-white px-7 py-3 rounded-full text-sm font-heading font-bold hover:bg-[#0e3005] transition shadow-md"
+                                    >
+                                        <Download className="w-4 h-4 text-[#DFC479]" />
+                                        <span>DOWNLOAD OFFICIAL PASS (PDF)</span>
+                                    </a>
+                                )}
                             </div>
                         ) : (
                             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -304,7 +321,11 @@ export default function RegisterDelegate({ tiers = [] }) {
                                                             </div>
                                                             <div className="font-heading text-xs sm:text-sm font-bold text-[#164a08] whitespace-nowrap bg-stone-100 px-2.5 py-1 rounded-full shrink-0">
                                                                 {t.price > 0
-                                                                    ? `₹${(t.price / 100).toLocaleString()}`
+                                                                    ? formatAmount(
+                                                                          t.price,
+                                                                          t.currency,
+                                                                          false,
+                                                                      )
                                                                     : "Opening Soon"}
                                                             </div>
                                                         </div>
@@ -495,16 +516,43 @@ export default function RegisterDelegate({ tiers = [] }) {
                                                 </div>
                                             </div>
 
-                                            <div className="pt-2 text-[11px] sm:text-xs text-amber-800 font-sans font-medium text-center">
-                                                Registrations will open shortly — Currently we are working on it.
+                                            <div className="pt-2 flex items-center justify-center space-x-2 text-[11px] sm:text-xs text-[#3e7405] font-sans font-medium">
+                                                <ShieldCheck className="w-4 h-4 shrink-0 text-[#164a08]" />
+                                                <span>
+                                                    Secured by Razorpay — Unique Pass ID & QR Code are generated only after payment verification.
+                                                </span>
                                             </div>
 
                                             <button
-                                                type="button"
-                                                disabled={true}
-                                                className="w-full bg-stone-300 text-stone-500 py-3.5 sm:py-4 rounded-full font-heading text-xs sm:text-sm font-bold tracking-wider flex items-center justify-center space-x-2 shadow-none cursor-not-allowed opacity-70 whitespace-nowrap mt-3 select-none"
+                                                type="submit"
+                                                disabled={
+                                                    submitting ||
+                                                    !selectedTier ||
+                                                    !quote ||
+                                                    quote.total < 100
+                                                }
+                                                className="w-full bg-[#164a08] text-white py-3.5 sm:py-4 rounded-full font-heading text-xs sm:text-sm font-bold tracking-wider flex items-center justify-center space-x-2 shadow-md hover:bg-[#0e3005] transition disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap mt-3 cursor-pointer"
                                             >
-                                                <span>CURRENTLY WORKING ON IT</span>
+                                                {submitting ? (
+                                                    <>
+                                                        <Loader2 className="w-4 h-4 animate-spin text-[#DFC479]" />
+                                                        <span>{statusLabel}</span>
+                                                    </>
+                                                ) : (
+                                                    <>
+                                                        <span>
+                                                            PROCEED TO PAY{" "}
+                                                            {quote
+                                                                ? formatAmount(
+                                                                      quote.total,
+                                                                      quote.currency,
+                                                                      false,
+                                                                  )
+                                                                : ""}
+                                                        </span>
+                                                        <ArrowRight className="w-4 h-4 text-[#DFC479]" />
+                                                    </>
+                                                )}
                                             </button>
                                         </form>
                                     </div>
@@ -580,42 +628,43 @@ export default function RegisterDelegate({ tiers = [] }) {
                                                 <div className="flex justify-between text-stone-600">
                                                     <span>Subtotal:</span>
                                                     <span>
-                                                        ₹
-                                                        {(
-                                                            quote.subtotal / 100
-                                                        ).toFixed(2)}
+                                                        {formatAmount(
+                                                            quote.subtotal,
+                                                            quote.currency,
+                                                        )}
                                                     </span>
                                                 </div>
                                                 {quote.discount > 0 && (
                                                     <div className="flex justify-between text-green-700 font-medium">
                                                         <span>Discount:</span>
                                                         <span>
-                                                            -₹
-                                                            {(
-                                                                quote.discount /
-                                                                100
-                                                            ).toFixed(2)}
+                                                            -{formatAmount(
+                                                                quote.discount,
+                                                                quote.currency,
+                                                            )}
                                                         </span>
                                                     </div>
                                                 )}
                                                 {quote.tax > 0 && (
                                                     <div className="flex justify-between text-stone-600">
-                                                        <span>GST (18%):</span>
                                                         <span>
-                                                            ₹
-                                                            {(
-                                                                quote.tax / 100
-                                                            ).toFixed(2)}
+                                                            GST ({quote.gst_percent || 18}%):
+                                                        </span>
+                                                        <span>
+                                                            {formatAmount(
+                                                                quote.tax,
+                                                                quote.currency,
+                                                            )}
                                                         </span>
                                                     </div>
                                                 )}
                                                 <div className="flex justify-between font-heading font-bold text-base text-[#164a08] pt-2 border-t border-stone-200">
                                                     <span>Payable Amount:</span>
                                                     <span>
-                                                        ₹
-                                                        {(
-                                                            quote.total / 100
-                                                        ).toFixed(2)}
+                                                        {formatAmount(
+                                                            quote.total,
+                                                            quote.currency,
+                                                        )}
                                                     </span>
                                                 </div>
                                             </div>

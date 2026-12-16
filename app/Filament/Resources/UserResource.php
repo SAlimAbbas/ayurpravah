@@ -68,6 +68,12 @@ class UserResource extends Resource
                         'Check-in Staff' => 'success',
                         default => 'gray',
                     }),
+                Tables\Columns\TextColumn::make('check_ins_count')
+                    ->counts('checkIns')
+                    ->label('QR Scans Done')
+                    ->badge()
+                    ->color(fn ($state) => (int) $state > 0 ? 'info' : 'gray')
+                    ->sortable(),
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime('d M Y')
                     ->sortable(),

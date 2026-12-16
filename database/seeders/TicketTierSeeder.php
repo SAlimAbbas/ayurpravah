@@ -10,100 +10,118 @@ class TicketTierSeeder extends Seeder
 {
     public function run(): void
     {
+        // Remove unreferenced old TBC placeholder tiers so active fee tiers display cleanly
+        TicketTier::where('name', 'like', '%(TBC)%')
+            ->doesntHave('registrations')
+            ->forceDelete();
+
+        $commonBenefits = [
+            'Three Days Breakfast & Lunch',
+            'Official Delegate Kit & Certificate of Participation',
+            'Entry to all Workshops, 13 Conclaves & Exhibition Stalls',
+            'Complimentary Ayurwings Online Certificate Course Access (Worth ₹4,500)',
+        ];
+
         $tiers = [
             [
-                'name' => 'Delegate — Early Bird (TBC)',
-                'category' => 'delegate',
-                'price' => 0, // In minor units (paise)
+                'name' => 'UG Scholars & Interns — Early Bird (Till 25th Jan 2027)',
+                'category' => 'student',
+                'price' => 190000, // ₹1,900 in paise
                 'currency' => 'INR',
-                'gst_percent' => 18.00,
-                'quota' => 1000,
-                'sold_count' => 0,
+                'gst_percent' => 0.00,
+                'valid_until' => '2027-01-25 23:59:59',
+                'quota' => 1500,
                 'is_active' => true,
                 'sort_order' => 1,
-                'inclusions' => [
-                    'Access to all 13 Conclaves & Scientific Sessions',
-                    'Delegate Welcome Kit & Souvenir',
-                    'Networking Lunches on all 3 days',
-                    'Digital Certificate of Participation',
-                    'Access to Expo Pavilion',
-                ],
+                'inclusions' => array_merge($commonBenefits, [
+                    'Complimentary RGC Udaipur Educational Coupon (Worth ₹3,000)',
+                ]),
             ],
             [
-                'name' => 'Delegate — Regular (TBC)',
-                'category' => 'delegate',
-                'price' => 0,
+                'name' => 'UG Scholars & Interns — Regular (Till 25th Mar 2027)',
+                'category' => 'student',
+                'price' => 220000, // ₹2,200 in paise
                 'currency' => 'INR',
-                'gst_percent' => 18.00,
-                'quota' => 2500,
-                'sold_count' => 0,
+                'gst_percent' => 0.00,
+                'valid_until' => '2027-03-25 23:59:59',
+                'quota' => 1500,
                 'is_active' => true,
                 'sort_order' => 2,
-                'inclusions' => [
-                    'Access to all 13 Conclaves & Scientific Sessions',
-                    'Delegate Welcome Kit & Souvenir',
-                    'Networking Lunches on all 3 days',
-                    'Digital Certificate of Participation',
-                    'Access to Expo Pavilion',
-                ],
+                'inclusions' => array_merge($commonBenefits, [
+                    'Complimentary RGC Udaipur Educational Coupon (Worth ₹3,000)',
+                ]),
             ],
             [
-                'name' => 'Student Delegate (TBC)',
-                'category' => 'student',
-                'price' => 0,
+                'name' => 'PG / PhD Scholars & Practitioners — Early Bird (Till 25th Jan 2027)',
+                'category' => 'delegate',
+                'price' => 220000, // ₹2,200 in paise
                 'currency' => 'INR',
-                'gst_percent' => 18.00,
-                'quota' => 1500,
-                'sold_count' => 0,
+                'gst_percent' => 0.00,
+                'valid_until' => '2027-01-25 23:59:59',
+                'quota' => 2000,
                 'is_active' => true,
                 'sort_order' => 3,
-                'inclusions' => [
-                    'Access to all Conclaves & Workshops',
-                    'Student Delegate Kit',
-                    'Student Lunches & Refreshments',
-                    'Digital Certificate of Participation',
-                    'Eligibility for Poster & Abstract Presentations',
-                ],
+                'inclusions' => array_merge($commonBenefits, [
+                    'Complimentary Medicines Benefit (Worth ₹1,000)',
+                ]),
             ],
             [
-                'name' => 'International Delegate (TBC)',
-                'category' => 'international',
-                'price' => 0,
-                'currency' => 'USD',
-                'gst_percent' => 18.00,
-                'quota' => 500,
-                'sold_count' => 0,
+                'name' => 'PG / PhD Scholars & Practitioners — Regular (Till 25th Mar 2027)',
+                'category' => 'delegate',
+                'price' => 250000, // ₹2,500 in paise
+                'currency' => 'INR',
+                'gst_percent' => 0.00,
+                'valid_until' => '2027-03-25 23:59:59',
+                'quota' => 2500,
                 'is_active' => true,
                 'sort_order' => 4,
-                'inclusions' => [
-                    'Full Conclave & Global Forum Pass',
-                    'Exclusive International Delegates Lounge Access',
-                    'Bilateral Institutional Matchmaking Sessions',
-                    'Gala Dinner & Cultural Evening Pass',
-                    'Airport Transfer Assistance',
-                ],
+                'inclusions' => array_merge($commonBenefits, [
+                    'Complimentary Medicines Benefit (Worth ₹1,000)',
+                ]),
             ],
             [
-                'name' => 'Exhibitor Stall Package (TBC)',
-                'category' => 'exhibitor',
-                'price' => 0,
-                'currency' => 'INR',
-                'gst_percent' => 18.00,
-                'quota' => 100,
-                'sold_count' => 0,
+                'name' => 'International Delegates — Early Bird (Till 25th Jan 2027)',
+                'category' => 'international',
+                'price' => 4000, // $40 USD in cents
+                'currency' => 'USD',
+                'gst_percent' => 0.00,
+                'valid_until' => '2027-01-25 23:59:59',
+                'quota' => 500,
                 'is_active' => true,
                 'sort_order' => 5,
-                'inclusions' => [
-                    '3m x 3m Shell Scheme Stall',
-                    '2 Complimentary Exhibitor Badges',
-                    'Listing in Official Conclave Directory',
-                    'Electric Power Connection & Fascia Board',
-                ],
+                'inclusions' => $commonBenefits,
+            ],
+            [
+                'name' => 'International Delegates — Regular (Till 25th Mar 2027)',
+                'category' => 'international',
+                'price' => 5000, // $50 USD in cents
+                'currency' => 'USD',
+                'gst_percent' => 0.00,
+                'valid_until' => '2027-03-25 23:59:59',
+                'quota' => 500,
+                'is_active' => true,
+                'sort_order' => 6,
+                'inclusions' => $commonBenefits,
+            ],
+            [
+                'name' => 'Spot Registration (On-Site Delegate Pass)',
+                'category' => 'delegate',
+                'price' => 450000, // ₹4,500 in paise
+                'currency' => 'INR',
+                'gst_percent' => 0.00,
+                'valid_until' => null,
+                'quota' => 500,
+                'is_active' => true,
+                'sort_order' => 7,
+                'inclusions' => $commonBenefits,
             ],
         ];
 
         foreach ($tiers as $tier) {
-            TicketTier::updateOrCreate(['name' => $tier['name']], $tier);
+            TicketTier::updateOrCreate(
+                ['name' => $tier['name']],
+                array_merge($tier, ['deleted_at' => null])
+            );
         }
 
         // Sample coupon for admin preview

@@ -1,5 +1,6 @@
 import React from "react";
 import { CheckCircle2, ArrowRight } from "lucide-react";
+import { formatAmount } from "../lib/razorpayCheckout";
 
 export default function TicketTiersSection({ tiers = [], onSelectTier }) {
     return (
@@ -20,19 +21,17 @@ export default function TicketTiersSection({ tiers = [], onSelectTier }) {
                     <p className="mt-4 text-base font-sans text-[#503323]/90 leading-relaxed">
                         Reserve your all-access pass to the scientific halls,
                         hands-on masterclasses, deliberation sessions, expo
-                        pavilion, and certified participation compendium.
+                        pavilion, and verified participation pass with instant QR
+                        check-in credentials after payment.
                     </p>
-                    <div className="mt-4 inline-flex items-center space-x-2 bg-amber-50 text-amber-900 border border-amber-300 px-4 py-1.5 rounded-full text-xs font-sans font-semibold">
-                        <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
-                        <span>Currently we are working on it</span>
-                    </div>
                 </div>
 
                 {/* Tiers Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 max-w-6xl mx-auto">
                     {tiers.map((tier, idx) => {
-                        const isFeatured = idx === 1;
-                        const isFreeOrTbc = tier.price === 0 || !tier.is_active;
+                        const isFeatured = idx === 0 || idx === 2;
+                        const hasGst = Number(tier.gst_percent || 0) > 0;
+                        const isUnavailable = !tier.is_active || tier.price <= 0;
 
                         return (
                             <div
@@ -62,21 +61,17 @@ export default function TicketTiersSection({ tiers = [], onSelectTier }) {
                                     </h3>
 
                                     <div className="mt-5 pb-5 border-b border-gray-200/20">
-                                        {isFreeOrTbc ? (
+                                        {isUnavailable ? (
                                             <div>
                                                 <div
                                                     className={`font-heading text-3xl font-bold ${isFeatured ? "text-[#DFC479]" : "text-[#164a08]"}`}
                                                 >
-                                                    {tier.price > 0
-                                                        ? `₹${(tier.price / 100).toLocaleString()}`
-                                                        : "Opening Soon"}
+                                                    Opening Soon
                                                 </div>
                                                 <div
                                                     className={`text-xs font-sans mt-1 ${isFeatured ? "text-[#ECE7D6]/70" : "text-[#3e7405]"}`}
                                                 >
-                                                    {tier.price > 0
-                                                        ? "+ 18% GST Applicable"
-                                                        : "Currently we are working on it"}
+                                                    Registration opening shortly
                                                 </div>
                                             </div>
                                         ) : (
@@ -84,15 +79,18 @@ export default function TicketTiersSection({ tiers = [], onSelectTier }) {
                                                 <div
                                                     className={`font-heading text-3xl sm:text-4xl font-black ${isFeatured ? "text-[#DFC479]" : "text-[#164a08]"}`}
                                                 >
-                                                    ₹
-                                                    {(
-                                                        tier.price / 100
-                                                    ).toLocaleString()}
+                                                    {formatAmount(
+                                                        tier.price,
+                                                        tier.currency,
+                                                        false,
+                                                    )}
                                                 </div>
                                                 <div
                                                     className={`text-xs font-sans mt-1 ${isFeatured ? "text-[#ECE7D6]/70" : "text-[#3e7405]"}`}
                                                 >
-                                                    + 18% GST ({tier.currency})
+                                                    {hasGst
+                                                        ? `+ ${tier.gst_percent}% GST (${tier.currency})`
+                                                        : `All-Inclusive Fee (${tier.currency})`}
                                                 </div>
                                             </div>
                                         )}

@@ -34,8 +34,14 @@
             </div>
             <div class="pt-2 flex justify-between items-center border-t border-[#E8E4D5] mt-2">
                 <span class="text-xs text-neutral-500">Amount Paid</span>
-                <span class="font-bold text-base text-[#164a08]">₹{{ number_format($registration->total / 100, 2) }}</span>
+                <span class="font-bold text-base text-[#164a08]">{{ ($registration->currency ?? 'INR') === 'USD' ? '$' : '₹' }}{{ number_format($registration->total / 100, 2) }}</span>
             </div>
+            @if($registration->ticket)
+            <div class="pt-2 flex justify-between items-center border-t border-[#E8E4D5] mt-2">
+                <span class="text-xs text-neutral-500">Unique Pass ID</span>
+                <span class="font-mono font-bold text-xs text-[#164a08]">{{ $registration->ticket->ticket_code }}</span>
+            </div>
+            @endif
         </div>
 
         @if($registration->ticket)

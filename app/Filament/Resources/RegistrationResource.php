@@ -104,6 +104,10 @@ class RegistrationResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
+            ->modifyQueryUsing(fn (Builder $query) => $query->with([
+                'tier',
+                'ticket' => fn ($q) => $q->withCount('checkIns'),
+            ]))
             ->columns([
                 Tables\Columns\TextColumn::make('reference')
                     ->searchable()
@@ -120,8 +124,13 @@ class RegistrationResource extends Resource
                     ->color(fn (RegistrationStatus $state): string => $state->color())
                     ->formatStateUsing(fn (RegistrationStatus $state) => $state->label()),
                 Tables\Columns\TextColumn::make('total')
-                    ->formatStateUsing(fn ($state) => '₹' . number_format($state / 100, 2))
+                    ->formatStateUsing(fn ($state, $record) => ($record->currency === 'USD' ? '$' : '₹') . number_format($state / 100, 2))
                     ->sortable(),
+                Tables\Columns\TextColumn::make('ticket.check_ins_count')
+                    ->label('QR Scans')
+                    ->default(0)
+                    ->badge()
+                    ->color(fn ($state) => (int) $state > 0 ? 'info' : 'gray'),
                 Tables\Columns\TextColumn::make('state')
                     ->toggleable(),
                 Tables\Columns\TextColumn::make('created_at')

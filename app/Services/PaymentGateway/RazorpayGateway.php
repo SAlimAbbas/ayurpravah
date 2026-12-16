@@ -6,7 +6,9 @@ use App\Models\Payment;
 use App\Models\Registration;
 use Exception;
 use Illuminate\Support\Facades\Log;
+use InvalidArgumentException;
 use Razorpay\Api\Api;
+use Razorpay\Api\Errors\Error as RazorpayError;
 
 class RazorpayGateway implements PaymentGatewayInterface
 {
@@ -17,72 +19,104 @@ class RazorpayGateway implements PaymentGatewayInterface
 
     public function __construct()
     {
-        $this->keyId = config('services.razorpay.key', env('RAZORPAY_KEY_ID', 'rzp_test_placeholder'));
-        $this->keySecret = config('services.razorpay.secret', env('RAZORPAY_KEY_SECRET', 'rzp_secret_placeholder'));
-        $this->webhookSecret = env('RAZORPAY_WEBHOOK_SECRET', 'rzp_webhook_secret_placeholder');
+        $this->keyId = (string) (config('services.razorpay.key') ?? '');
+        $this->keySecret = (string) (config('services.razorpay.secret') ?? '');
+        $this->webhookSecret = (string) (config('services.razorpay.webhook_secret') ?? '');
 
-        if ($this->keyId !== 'rzp_test_placeholder' && !empty($this->keySecret)) {
+        if ($this->hasValidCredentials()) {
             $this->api = new Api($this->keyId, $this->keySecret);
+        }
+    }
+
+    public function hasValidCredentials(): bool
+    {
+        return $this->keyId !== ''
+            && $this->keySecret !== ''
+            && $this->keyId !== 'rzp_test_placeholder'
+            && $this->keySecret !== 'rzp_secret_placeholder';
+    }
+
+    public function createRawOrder(int $amountPaise, string $currency = 'INR', string $receipt = '', array $notes = []): array
+    {
+        if ($amountPaise < 100) {
+            throw new InvalidArgumentException('Minimum order amount is 100 paise.', 400);
+        }
+
+        if (!$this->api) {
+            throw new RazorpayError(
+                'Razorpay authentication credentials are not configured.',
+                'AUTHENTICATION_ERROR',
+                401
+            );
+        }
+
+        $orderData = [
+            'receipt' => $receipt !== '' ? $receipt : ('rcpt_' . bin2hex(random_bytes(6))),
+            'amount' => $amountPaise,
+            'currency' => strtoupper($currency ?: 'INR'),
+        ];
+
+        if (!empty($notes)) {
+            $orderData['notes'] = $notes;
+        }
+
+        try {
+            $razorpayOrder = $this->api->order->create($orderData);
+
+            return [
+                'order_id' => $razorpayOrder['id'],
+                'amount' => (int) $razorpayOrder['amount'],
+                'currency' => $razorpayOrder['currency'],
+                'key_id' => $this->keyId,
+            ];
+        } catch (RazorpayError $e) {
+            Log::error('Razorpay Order Creation Failed: ' . $e->getMessage(), [
+                'status' => $e->getHttpStatusCode(),
+                'receipt' => $orderData['receipt'],
+            ]);
+            throw $e;
+        } catch (Exception $e) {
+            Log::error('Razorpay Order Creation Failed: ' . $e->getMessage(), [
+                'receipt' => $orderData['receipt'],
+            ]);
+            throw $e;
         }
     }
 
     public function createOrder(Registration $registration): array
     {
-        $amountPaise = $registration->total;
-        $orderData = [
-            'receipt' => $registration->reference,
-            'amount' => $amountPaise,
-            'currency' => $registration->currency ?? 'INR',
-            'notes' => [
+        return $this->createRawOrder(
+            (int) $registration->total,
+            (string) ($registration->currency ?? 'INR'),
+            (string) $registration->reference,
+            [
                 'registration_uuid' => $registration->uuid,
                 'email' => $registration->email,
-                'tier' => $registration->tier->name,
-            ],
-        ];
-
-        if ($this->api) {
-            try {
-                $razorpayOrder = $this->api->order->create($orderData);
-                return [
-                    'order_id' => $razorpayOrder['id'],
-                    'amount' => $razorpayOrder['amount'],
-                    'currency' => $razorpayOrder['currency'],
-                    'key_id' => $this->keyId,
-                ];
-            } catch (Exception $e) {
-                Log::error('Razorpay Order Creation Failed: ' . $e->getMessage(), ['uuid' => $registration->uuid]);
-                throw $e;
-            }
-        }
-
-        // Mock test mode when running with placeholder keys
-        $mockOrderId = 'order_mock_' . bin2hex(random_bytes(8));
-        return [
-            'order_id' => $mockOrderId,
-            'amount' => $amountPaise,
-            'currency' => $registration->currency ?? 'INR',
-            'key_id' => $this->keyId,
-        ];
+                'tier' => $registration->tier?->name ?? 'Delegate Pass',
+            ]
+        );
     }
 
     public function verifySignature(array $payload, string $signature): bool
     {
-        if ($this->api) {
-            try {
-                $this->api->utility->verifyPaymentSignature([
-                    'razorpay_order_id' => $payload['order_id'],
-                    'razorpay_payment_id' => $payload['payment_id'],
-                    'razorpay_signature' => $signature,
-                ]);
-                return true;
-            } catch (Exception $e) {
-                Log::warning('Razorpay signature verification failed: ' . $e->getMessage());
-                return false;
-            }
+        $orderId = (string) ($payload['order_id'] ?? $payload['razorpay_order_id'] ?? '');
+        $paymentId = (string) ($payload['payment_id'] ?? $payload['razorpay_payment_id'] ?? '');
+
+        if ($orderId === '' || $paymentId === '' || $signature === '' || $this->keySecret === '') {
+            return false;
         }
 
-        // Mock mode validation
-        return !empty($signature);
+        $expectedSignature = hash_hmac('sha256', $orderId . '|' . $paymentId, $this->keySecret);
+        $valid = hash_equals($expectedSignature, $signature);
+
+        if (!$valid) {
+            Log::warning('Razorpay signature verification failed.', [
+                'order_id' => $orderId,
+                'payment_id' => $paymentId,
+            ]);
+        }
+
+        return $valid;
     }
 
     public function verifyWebhookSignature(string $rawBody, string $signature, string $secret): bool

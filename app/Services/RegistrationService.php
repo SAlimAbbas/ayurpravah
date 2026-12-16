@@ -28,11 +28,16 @@ class RegistrationService
     public function createOrUpdateDraft(array $data, ?string $uuid = null): Registration
     {
         $regUuid = $uuid ?? (string) Str::uuid();
-        
+        $existing = $uuid ? Registration::where('uuid', $regUuid)->first() : null;
+
+        if ($existing && $existing->status === RegistrationStatus::PAID) {
+            throw new Exception('This registration has already been paid and confirmed.');
+        }
+
         $tier = TicketTier::findOrFail($data['tier_id']);
         $quote = $this->pricingService->calculateQuote($tier->id, $data['coupon_code'] ?? null);
 
-        $reference = 'AP27-' . strtoupper(Str::random(6));
+        $reference = $existing?->reference ?? ('AP27-' . strtoupper(Str::random(6)));
 
         $registration = Registration::updateOrCreate(
             ['uuid' => $regUuid],
@@ -73,59 +78,68 @@ class RegistrationService
     }
 
     /**
-     * Checkout initiation: creates gateway order or confirms free tier.
+     * Checkout initiation: reserves hold and creates Razorpay order.
+     * Never completes registration or issues ticket/QR before verified payment.
      */
     public function initiateCheckout(Registration $registration): array
     {
         return DB::transaction(function () use ($registration) {
-            // Re-lock and calculate quote fresh
+            // Re-lock tier and verify quota/availability
             $tier = TicketTier::where('id', $registration->tier_id)->lockForUpdate()->firstOrFail();
 
             if (!$tier->isAvailable()) {
                 throw new Exception("Tier '{$tier->name}' quota is full or unavailable.");
             }
 
-            // Reserve hold for 15 minutes
+            if ((int) $registration->total < 100) {
+                throw new \InvalidArgumentException('Online payment requires a minimum payable amount of 100 minor units.', 400);
+            }
+
+            // Reserve hold for 15 minutes (strictly pending until verified payment)
             $registration->update([
                 'status' => RegistrationStatus::PENDING,
                 'hold_expires_at' => now()->addMinutes(15),
             ]);
 
-            // If 100% discount or free order
-            if ($registration->total === 0) {
-                return $this->completeFreeRegistration($registration);
-            }
-
-            // Create gateway order
+            // Create Razorpay order
             $gatewayOrder = $this->gateway->createOrder($registration);
 
-            // Record initial payment record
+            // Record initial payment record (not yet verified/captured)
             Payment::create([
                 'registration_id' => $registration->id,
                 'gateway' => 'razorpay',
                 'gateway_order_id' => $gatewayOrder['order_id'],
-                'amount' => $registration->total,
-                'currency' => $registration->currency,
+                'amount' => $gatewayOrder['amount'],
+                'currency' => $gatewayOrder['currency'],
                 'status' => PaymentStatus::CREATED,
+                'signature_verified' => false,
             ]);
 
             return [
                 'type' => 'gateway',
+                'requires_payment' => true,
+                'order_id' => $gatewayOrder['order_id'],
+                'amount' => $gatewayOrder['amount'],
+                'currency' => $gatewayOrder['currency'],
+                'key_id' => $gatewayOrder['key_id'],
+                'registration_uuid' => $registration->uuid,
+                'reference' => $registration->reference,
                 'order' => $gatewayOrder,
                 'registration' => [
                     'uuid' => $registration->uuid,
                     'reference' => $registration->reference,
-                    'name' => $registration->full_name,
+                    'name' => $registration->title . ' ' . $registration->full_name,
                     'email' => $registration->email,
                     'phone' => $registration->phone,
                     'total' => $registration->total,
+                    'currency' => $registration->currency,
                 ],
             ];
         });
     }
 
     /**
-     * Handle payment webhook confirmation (source of truth).
+     * Handle verified payment capture and issue unique ticket ID + QR pass.
      */
     public function handlePaymentCaptured(string $orderId, string $paymentId, array $rawPayload): Registration
     {
@@ -134,8 +148,11 @@ class RegistrationService
             $registration = $payment->registration()->lockForUpdate()->firstOrFail();
 
             if ($registration->status === RegistrationStatus::PAID) {
-                // Idempotent: already confirmed
-                return $registration;
+                if (!$registration->ticket) {
+                    $this->ticketService->issueTicket($registration);
+                }
+
+                return $registration->fresh(['tier', 'ticket']);
             }
 
             $payment->update([
@@ -159,10 +176,41 @@ class RegistrationService
                 $this->couponService->recordUsage($registration->coupon_id);
             }
 
-            // Issue ticket & generate pass
+            // Issue unique ticket ID, signed QR payload, and PDF pass strictly after payment
             $this->ticketService->issueTicket($registration);
 
-            return $registration;
+            return $registration->fresh(['tier', 'ticket']);
+        });
+    }
+
+    /**
+     * Record failed payment without issuing any ticket or confirming registration.
+     */
+    public function handlePaymentFailed(string $orderId, array $rawPayload = []): ?Registration
+    {
+        return DB::transaction(function () use ($orderId, $rawPayload) {
+            $payment = Payment::where('gateway_order_id', $orderId)->lockForUpdate()->first();
+            if (!$payment) {
+                return null;
+            }
+
+            $registration = $payment->registration()->lockForUpdate()->first();
+            if (!$registration || $registration->status === RegistrationStatus::PAID) {
+                return $registration;
+            }
+
+            $payment->update([
+                'status' => PaymentStatus::FAILED,
+                'raw_payload' => $rawPayload,
+                'signature_verified' => false,
+            ]);
+
+            $registration->update([
+                'status' => RegistrationStatus::FAILED,
+                'hold_expires_at' => null,
+            ]);
+
+            return $registration->fresh();
         });
     }
 
@@ -216,28 +264,5 @@ class RegistrationService
                 }
             }
         });
-    }
-
-    protected function completeFreeRegistration(Registration $registration): array
-    {
-        $registration->update([
-            'status' => RegistrationStatus::PAID,
-            'hold_expires_at' => null,
-        ]);
-
-        $registration->tier()->increment('sold_count');
-
-        if ($registration->coupon_id) {
-            $this->couponService->recordUsage($registration->coupon_id);
-        }
-
-        $ticket = $this->ticketService->issueTicket($registration);
-
-        return [
-            'type' => 'free_confirmed',
-            'ticket_code' => $ticket->ticket_code,
-            'reference' => $registration->reference,
-            'registration_uuid' => $registration->uuid,
-        ];
     }
 }

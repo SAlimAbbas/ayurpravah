@@ -6,6 +6,7 @@ use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
+use Filament\Navigation\NavigationItem;
 use Filament\Pages;
 use Filament\Panel;
 use Filament\PanelProvider;
@@ -34,6 +35,14 @@ class AdminPanelProvider extends PanelProvider
                 'primary' => Color::hex('#164a08'),
             ])
             ->sidebarCollapsibleOnDesktop()
+            ->navigationItems([
+                NavigationItem::make('QR Gate Scanner')
+                    ->url('/checkin', shouldOpenInNewTab: true)
+                    ->icon('heroicon-o-camera')
+                    ->group('Registrations & Finance')
+                    ->sort(5)
+                    ->visible(fn (): bool => auth()->user()?->hasRole('Super Admin') || auth()->user()?->can('use-checkin-scanner')),
+            ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')
             ->pages([

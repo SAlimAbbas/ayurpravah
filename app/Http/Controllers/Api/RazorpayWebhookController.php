@@ -22,11 +22,11 @@ class RazorpayWebhookController extends Controller
     {
         $signature = $request->header('X-Razorpay-Signature', '');
         $rawBody = $request->getContent();
-        $secret = env('RAZORPAY_WEBHOOK_SECRET', 'rzp_webhook_secret_placeholder');
+        $secret = (string) (config('services.razorpay.webhook_secret') ?? '');
 
-        // Allow mock webhook bypass during local/testing mode if placeholder key is set
-        $isTestMode = ($secret === 'rzp_webhook_secret_placeholder' && app()->environment('local', 'testing'));
-        if (!$isTestMode && !$this->gateway->verifyWebhookSignature($rawBody, $signature, $secret)) {
+        // Allow mock webhook bypass during testing mode only when placeholder secret is used
+        $isTestMode = (($secret === '' || $secret === 'rzp_webhook_secret_placeholder') && app()->environment('testing'));
+        if (!$isTestMode && ($secret === '' || !$this->gateway->verifyWebhookSignature($rawBody, $signature, $secret))) {
             Log::warning('Razorpay webhook signature verification failed.');
             return response()->json(['error' => 'Invalid webhook signature'], 400);
         }
@@ -61,6 +61,13 @@ class RazorpayWebhookController extends Controller
 
                 if ($orderId) {
                     $this->registrationService->handlePaymentCaptured($orderId, $paymentId, $payload);
+                }
+            } elseif ($eventType === 'payment.failed') {
+                $paymentEntity = $payload['payload']['payment']['entity'] ?? [];
+                $orderId = $paymentEntity['order_id'] ?? null;
+
+                if ($orderId) {
+                    $this->registrationService->handlePaymentFailed($orderId, $payload);
                 }
             }
 

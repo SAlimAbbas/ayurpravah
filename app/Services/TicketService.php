@@ -2,12 +2,14 @@
 
 namespace App\Services;
 
+use App\Enums\RegistrationStatus;
 use App\Enums\TicketStatus;
 use App\Models\Registration;
 use App\Models\Ticket;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use RuntimeException;
 use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
 class TicketService
@@ -17,6 +19,10 @@ class TicketService
      */
     public function issueTicket(Registration $registration): Ticket
     {
+        if ($registration->status !== RegistrationStatus::PAID) {
+            throw new RuntimeException('Cannot issue ticket or QR code for an unpaid registration.');
+        }
+
         // Check if ticket already exists
         if ($registration->ticket) {
             return $registration->ticket;
@@ -54,7 +60,19 @@ class TicketService
             \Illuminate\Support\Facades\Log::warning('PDF ticket generation deferred: ' . $e->getMessage());
         }
 
-        return $ticket;
+        return $ticket->fresh();
+    }
+
+    /**
+     * Build SVG QR code as base64 data URI for the given ticket.
+     */
+    public function getQrDataUri(Ticket $ticket, int $size = 180): string
+    {
+        $qrSvg = QrCode::size($size)
+            ->color(22, 74, 8) // Primary Ayurvedic Green (#164a08)
+            ->generate($ticket->qr_payload);
+
+        return 'data:image/svg+xml;base64,' . base64_encode($qrSvg);
     }
 
     /**
@@ -63,13 +81,7 @@ class TicketService
     public function generatePdfTicket(Ticket $ticket): string
     {
         $registration = $ticket->registration;
-        
-        // Generate QR code SVG as base64 data URI
-        $qrSvg = QrCode::size(180)
-            ->color(22, 74, 8) // Primary Ayurvedic Green (#164a08)
-            ->generate($ticket->qr_payload);
-        
-        $qrBase64 = 'data:image/svg+xml;base64,' . base64_encode($qrSvg);
+        $qrBase64 = $this->getQrDataUri($ticket, 180);
 
         $pdf = Pdf::loadView('tickets.delegate_pass', [
             'ticket' => $ticket,

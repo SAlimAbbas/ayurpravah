@@ -8,6 +8,11 @@ use App\Models\Registration;
 interface PaymentGatewayInterface
 {
     /**
+     * Create gateway order for an explicit amount/currency/receipt.
+     */
+    public function createRawOrder(int $amountPaise, string $currency = 'INR', string $receipt = '', array $notes = []): array;
+
+    /**
      * Create gateway order for a payable registration.
      */
     public function createOrder(Registration $registration): array;

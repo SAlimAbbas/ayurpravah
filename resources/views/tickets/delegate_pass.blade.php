@@ -9,11 +9,11 @@
             margin: 0;
         }
         body {
-            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-family: 'DejaVu Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
             background-color: #F7F5EC;
             color: #503323;
             margin: 0;
-            padding: 40px;
+            padding: 36px;
         }
         .pass-container {
             border: 2px solid #B89A4A;
@@ -44,10 +44,19 @@
             margin: 0;
             letter-spacing: 1px;
         }
-        .brand-hindi {
-            font-size: 18px;
+        .brand-logo {
+            height: 64px;
+            width: auto;
+            margin: 0 auto 10px auto;
+            display: block;
+        }
+        .brand-subtitle {
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
             color: #3e7405;
-            margin-top: 4px;
+            margin-top: 6px;
+            font-weight: bold;
         }
         .details-grid {
             width: 100%;
@@ -129,9 +138,18 @@
 
 <div class="pass-container">
     <div class="header-bar">
-        <div class="brand-eyebrow">International Ayurveda Conclave & Expo</div>
+        @php
+            $mainLogoPath = public_path('images/main-logo.png');
+            $mainLogoDataUri = file_exists($mainLogoPath)
+                ? 'data:image/png;base64,' . base64_encode(file_get_contents($mainLogoPath))
+                : null;
+        @endphp
+        @if($mainLogoDataUri)
+            <img src="{{ $mainLogoDataUri }}" alt="AYURPRAVAH 2027" class="brand-logo">
+        @endif
+        <div class="brand-eyebrow">International AYUSH Conclave &amp; Expo</div>
         <h1 class="brand-title">AYURPRAVAH 2027</h1>
-        <div class="brand-hindi">आयुर प्रवाह</div>
+        <div class="brand-subtitle">Official Delegate Pass</div>
     </div>
 
     <table class="details-grid">
@@ -155,10 +173,10 @@
                     {{ $registration->city ?? 'N/A' }}, {{ $registration->state ?? 'N/A' }}, {{ $registration->country }}
                 </div>
 
-                <div class="field-label">Event Dates & Venue</div>
+                <div class="field-label">Event Dates &amp; Venue</div>
                 <div class="field-value" style="font-size: 13px;">
-                    16th, 17th & 18th April 2027<br>
-                    <span style="font-weight: normal; color: #3e7405;">Venue: To Be Announced</span>
+                    16th, 17th &amp; 18th April 2027<br>
+                    <span style="font-weight: normal; color: #3e7405;">Venue: {{ \App\Models\Setting::get('venue_name', 'IIT Delhi') }}, {{ \App\Models\Setting::get('venue_city', 'New Delhi') }}</span>
                 </div>
             </td>
 
@@ -166,6 +184,7 @@
                 <div class="field-label" style="margin-bottom: 10px;">Security Check-in QR</div>
                 <img src="{{ $qrCode }}" class="qr-image" alt="Pass QR Code">
                 <div class="ref-code">{{ $registration->reference }}</div>
+                <div style="font-size: 9px; font-family: monospace; color: #503323; margin-top: 4px; word-break: break-all;">ID: {{ $ticket->ticket_code }}</div>
                 <div style="font-size: 10px; color: #8C8075; margin-top: 6px;">Present at entrance scanner</div>
             </td>
         </tr>

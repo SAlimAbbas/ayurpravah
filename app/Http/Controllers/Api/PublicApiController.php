@@ -170,6 +170,11 @@ class PublicApiController extends Controller
             $checkoutResult = $this->registrationService->initiateCheckout($registration);
 
             return response()->json($checkoutResult);
+        } catch (\InvalidArgumentException $e) {
+            return response()->json(['error' => $e->getMessage()], 400);
+        } catch (\Razorpay\Api\Errors\Error $e) {
+            $status = $e->getHttpStatusCode() === 401 ? 401 : 500;
+            return response()->json(['error' => $e->getMessage()], $status);
         } catch (Exception $e) {
             return response()->json(['error' => $e->getMessage()], 422);
         }
@@ -184,6 +189,9 @@ class PublicApiController extends Controller
             ->where('uuid', $uuid)
             ->firstOrFail();
 
+        $ticket = $reg->status === \App\Enums\RegistrationStatus::PAID ? $reg->ticket : null;
+        $qrSvg = $ticket ? app(\App\Services\TicketService::class)->getQrDataUri($ticket, 220) : null;
+
         return response()->json([
             'uuid' => $reg->uuid,
             'reference' => $reg->reference,
@@ -192,8 +200,11 @@ class PublicApiController extends Controller
             'name' => $reg->title . ' ' . $reg->full_name,
             'tier' => $reg->tier->name,
             'total' => $reg->total,
-            'ticket_code' => $reg->ticket?->ticket_code,
-            'pdf_url' => $reg->ticket?->pdf_path ? "/storage/{$reg->ticket->pdf_path}" : null,
+            'currency' => $reg->currency,
+            'ticket_code' => $ticket?->ticket_code,
+            'qr_svg' => $qrSvg,
+            'ticket_url' => $ticket ? route('ticket.view', $ticket->ticket_code) : null,
+            'pdf_url' => $ticket?->pdf_path ? "/storage/{$ticket->pdf_path}" : null,
         ]);
     }
 

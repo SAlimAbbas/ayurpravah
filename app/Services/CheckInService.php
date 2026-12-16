@@ -26,11 +26,15 @@ class CheckInService
         if (strlen($qrOrCode) > 50 && base64_decode($qrOrCode, true)) {
             $verification = $this->ticketService->verifyQrPayload($qrOrCode);
             if (!$verification['valid']) {
+                $this->logInvalidAttempt($qrOrCode, $staffUser, $device, $gateHall, 'Invalid or forged QR security signature');
+
                 return [
                     'result' => CheckInResult::INVALID->value,
                     'status' => 'INVALID',
                     'message' => 'Invalid or forged QR security signature.',
                     'ticket' => null,
+                    'scan_count' => 0,
+                    'scanned_by' => $staffUser?->name ?? 'Gate Scanner',
                 ];
             }
             $ticketCode = $verification['ticket_code'];
@@ -45,11 +49,15 @@ class CheckInService
             })->first();
 
         if (!$ticket) {
+            $this->logInvalidAttempt($qrOrCode, $staffUser, $device, $gateHall, 'No active registration or ticket found');
+
             return [
                 'result' => CheckInResult::INVALID->value,
                 'status' => 'INVALID',
                 'message' => 'No active registration or ticket found for this code.',
                 'ticket' => null,
+                'scan_count' => 0,
+                'scanned_by' => $staffUser?->name ?? 'Gate Scanner',
             ];
         }
 
@@ -70,6 +78,8 @@ class CheckInService
                 'result' => CheckInResult::UNPAID->value,
                 'status' => 'UNPAID',
                 'message' => 'Registration is not paid. Status: ' . $reg->status->label(),
+                'scan_count' => CheckIn::where('ticket_id', $ticket->id)->count(),
+                'scanned_by' => $staffUser?->name ?? 'Gate Scanner',
                 'ticket' => $this->formatTicketDetails($ticket),
             ];
         }
@@ -89,13 +99,15 @@ class CheckInService
                 'result' => CheckInResult::VOID->value,
                 'status' => 'VOID',
                 'message' => 'Pass is VOID or has been refunded/cancelled.',
+                'scan_count' => CheckIn::where('ticket_id', $ticket->id)->count(),
+                'scanned_by' => $staffUser?->name ?? 'Gate Scanner',
                 'ticket' => $this->formatTicketDetails($ticket),
             ];
         }
 
         // Check duplicate check-in
         if ($ticket->status === TicketStatus::CHECKED_IN) {
-            $firstScan = $ticket->checkIns()->where('result', CheckInResult::OK)->first();
+            $firstScan = $ticket->checkIns()->with('staff:id,name')->where('result', CheckInResult::OK)->first();
 
             CheckIn::create([
                 'ticket_id' => $ticket->id,
@@ -106,12 +118,16 @@ class CheckInService
                 'gate_hall' => $gateHall,
             ]);
 
+            $scanCount = CheckIn::where('ticket_id', $ticket->id)->count();
+
             return [
                 'result' => CheckInResult::DUPLICATE->value,
                 'status' => 'DUPLICATE',
-                'message' => 'Ticket already checked in at ' . ($firstScan?->scanned_at?->format('H:i:s d M') ?? 'earlier'),
+                'message' => 'Ticket already checked in at ' . ($firstScan?->scanned_at?->format('H:i:s d M') ?? 'earlier') . " (Scan #{$scanCount})",
                 'first_scan_at' => $firstScan?->scanned_at?->toIso8601String(),
                 'scanned_by_staff' => $firstScan?->staff?->name ?? 'Staff Desk',
+                'scanned_by' => $staffUser?->name ?? 'Gate Scanner',
+                'scan_count' => $scanCount,
                 'ticket' => $this->formatTicketDetails($ticket),
             ];
         }
@@ -128,31 +144,74 @@ class CheckInService
             'gate_hall' => $gateHall,
         ]);
 
+        $scanCount = CheckIn::where('ticket_id', $ticket->id)->count();
+
         return [
             'result' => CheckInResult::OK->value,
             'status' => 'OK',
             'message' => 'Verified Check-in Successful. Welcome!',
+            'scan_count' => $scanCount,
+            'scanned_by' => $staffUser?->name ?? 'Gate Scanner',
+            'gate_hall' => $gateHall,
             'ticket' => $this->formatTicketDetails($ticket),
         ];
     }
 
     /**
-     * Get real-time stats for the scanner header.
+     * Get real-time stats and recent audit feed for the scanner header.
      */
-    public function getLiveStats(): array
+    public function getLiveStats(?User $staffUser = null): array
     {
         $totalPaid = Ticket::whereHas('registration', function ($q) {
             $q->where('status', RegistrationStatus::PAID);
         })->count();
 
         $checkedInCount = Ticket::where('status', TicketStatus::CHECKED_IN)->count();
+        $myScansToday = $staffUser
+            ? CheckIn::where('scanned_by', $staffUser->id)->whereDate('scanned_at', today())->count()
+            : 0;
+
+        $recentScans = CheckIn::with(['staff:id,name', 'ticket.registration:id,reference,title,full_name'])
+            ->latest('scanned_at')
+            ->take(8)
+            ->get()
+            ->map(fn (CheckIn $c) => [
+                'name' => $c->ticket?->registration
+                    ? ($c->ticket->registration->title . ' ' . $c->ticket->registration->full_name)
+                    : 'Unknown',
+                'reference' => $c->ticket?->registration?->reference,
+                'result' => $c->result->value,
+                'staff' => $c->staff?->name ?? 'Gate',
+                'gate_hall' => $c->gate_hall ?? 'Main Gate',
+                'time' => $c->scanned_at?->format('H:i:s'),
+            ])
+            ->values()
+            ->all();
 
         return [
             'total_paid' => $totalPaid,
             'checked_in' => $checkedInCount,
             'remaining' => max(0, $totalPaid - $checkedInCount),
+            'my_scans_today' => $myScansToday,
+            'total_scans_logged' => CheckIn::count(),
             'percent' => $totalPaid > 0 ? round(($checkedInCount / $totalPaid) * 100, 1) : 0,
+            'recent_scans' => $recentScans,
         ];
+    }
+
+    protected function logInvalidAttempt(string $input, ?User $staffUser, ?string $device, ?string $gateHall, string $reason): void
+    {
+        if (function_exists('activity')) {
+            activity('checkin_audit')
+                ->causedBy($staffUser)
+                ->withProperties([
+                    'reason' => $reason,
+                    'device' => $device,
+                    'gate_hall' => $gateHall,
+                    'input_preview' => mb_substr($input, 0, 48),
+                ])
+                ->log('Rejected QR / code scan attempt');
+        }
     }
 
     protected function formatTicketDetails(Ticket $ticket): array

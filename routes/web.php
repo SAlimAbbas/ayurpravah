@@ -41,8 +41,11 @@ Route::get('/terms', fn() => app(InertiaPageController::class)->dynamicPage('ter
 Route::get('/refund-policy', fn() => app(InertiaPageController::class)->dynamicPage('refund-policy'))->name('refund');
 Route::get('/page/{slug}', [InertiaPageController::class, 'dynamicPage'])->name('page.dynamic');
 
-// Check-in Scanner PWA
+// Check-in Scanner PWA & Staff Auth
 Route::get('/checkin', [CheckInController::class, 'index'])->name('checkin.index');
+Route::post('/checkin/login', [CheckInController::class, 'login'])->name('checkin.login');
+Route::post('/checkin/logout', [CheckInController::class, 'logout'])->name('checkin.logout');
+Route::post('/checkin/scan', [CheckInController::class, 'scan'])->name('checkin.scan');
 
 // Webhook-First Payment Gateway Receiver
 Route::post('/webhooks/razorpay', [RazorpayWebhookController::class, 'handle'])->name('webhooks.razorpay');
