@@ -7,10 +7,7 @@ export default function GlanceStatsSection() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 {/* Section Header */}
                 <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-16">
-                    <span className="text-xs font-sans font-bold tracking-[0.25em] text-[#DFC479] uppercase">
-                        Scale & Magnitude
-                    </span>
-                    <h2 className="mt-2 font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold text-white">
+                    <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold text-white">
                         AYURPRAVAH 2027 At A Glance
                     </h2>
                     <div className="mt-4 w-20 h-1 bg-[#DFC479] mx-auto rounded-full"></div>

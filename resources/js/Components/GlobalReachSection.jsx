@@ -12,10 +12,7 @@ export default function GlobalReachSection() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                 {/* Section Header */}
                 <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
-                    <span className="text-[11px] font-sans font-bold tracking-[0.25em] text-[#DFC479] uppercase">
-                        Global Confluence
-                    </span>
-                    <h2 className="mt-2 font-heading text-2xl sm:text-3xl md:text-4xl font-extrabold text-white">
+                    <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl font-extrabold text-white">
                         Uniting 10+ Nations in Dialogue
                     </h2>
                     <div className="mt-3 w-16 h-1 bg-[#B89A4A] mx-auto rounded-full"></div>

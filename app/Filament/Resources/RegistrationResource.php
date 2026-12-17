@@ -41,21 +41,49 @@ class RegistrationResource extends Resource
                         Forms\Components\TextInput::make('title')
                             ->default('Dr.'),
                         Forms\Components\TextInput::make('full_name')
+                            ->label('Name on Certificate')
                             ->required(),
                         Forms\Components\TextInput::make('email')
                             ->email()
                             ->required(),
                         Forms\Components\TextInput::make('phone')
+                            ->label('WhatsApp Number')
                             ->tel()
                             ->required(),
-                        Forms\Components\TextInput::make('designation'),
-                        Forms\Components\TextInput::make('organisation_college'),
+                        Forms\Components\TextInput::make('alternate_phone')
+                            ->label('Alternate Mobile Number')
+                            ->tel(),
+                        Forms\Components\Select::make('gender')
+                            ->options([
+                                'Male' => 'Male',
+                                'Female' => 'Female',
+                                'Other' => 'Other',
+                            ]),
+                        Forms\Components\TextInput::make('designation')
+                            ->label('Profession'),
+                        Forms\Components\TextInput::make('qualification')
+                            ->label('Qualification'),
+                        Forms\Components\TextInput::make('organisation_college')
+                            ->label('Institution / Organization / College'),
+                        Forms\Components\TextInput::make('batch')
+                            ->label('Batch'),
                         Forms\Components\TextInput::make('city'),
                         Forms\Components\TextInput::make('state'),
                         Forms\Components\TextInput::make('country')
                             ->default('India'),
+                        Forms\Components\CheckboxList::make('interested_in')
+                            ->label('Interested In')
+                            ->options([
+                                'Conference' => 'Conference',
+                                'International Conclave' => 'International Conclave',
+                                'Start-up & AI in Healthcare' => 'Start-up & AI in Healthcare',
+                                'Vaidya Gurukulam (Workshops)' => 'Vaidya Gurukulam (Workshops)',
+                                'All' => 'All',
+                            ])
+                            ->columns(2)
+                            ->columnSpanFull(),
                         Forms\Components\TextInput::make('registration_council_no')
-                            ->label('State AYUSH Council Reg No.'),
+                            ->label('Ayurveda Board Reg No.'),
                         Forms\Components\TextInput::make('gstin')
                             ->label('GSTIN (Tax Invoice)'),
                     ])->columns(2),

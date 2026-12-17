@@ -42,45 +42,43 @@ class ManageSiteSettings extends Page
     {
         return $form
             ->schema([
-                Forms\Components\Section::make('Hero & Branding Dynamic Content')
-                    ->description('Powers the hero section titles, Hindi wordmark, and narrative on the homepage')
+                Forms\Components\Section::make('Hero & Branding Content')
                     ->schema([
                         Forms\Components\TextInput::make('brand_hindi')
                             ->label('Hindi Brand Wordmark')
                             ->required(),
                         Forms\Components\TextInput::make('event_name')
-                            ->label('Event Title / English Brand Name')
+                            ->label('Event Title')
                             ->required(),
                         Forms\Components\TextInput::make('event_eyebrow')
-                            ->label('Eyebrow Badge Chip')
+                            ->label('Event Header Tagline')
                             ->required(),
                         Forms\Components\TextInput::make('tagline')
                             ->label('Hero Main Tagline')
                             ->required(),
                         Forms\Components\Textarea::make('supporting_message')
-                            ->label('Hero Supporting Narrative Description')
+                            ->label('Hero Description')
                             ->rows(3)
                             ->columnSpanFull()
                             ->required(),
                     ])->columns(2),
 
-                Forms\Components\Section::make('Master Countdown & Schedule Settings')
-                    ->description('Powers the live countdown timer across the entire website and landing page')
+                Forms\Components\Section::make('Schedule & Venue')
                     ->schema([
                         Forms\Components\DateTimePicker::make('countdown_date')
-                            ->label('Master Conclave Opening Timestamp')
+                            ->label('Event Opening Date & Time')
                             ->required(),
                         Forms\Components\TextInput::make('dates_label')
-                            ->label('Event Dates Label (Prose)')
+                            ->label('Event Dates Text')
                             ->required(),
                         Forms\Components\TextInput::make('venue_name')
-                            ->label('Venue Name (Default: To Be Announced)')
+                            ->label('Venue Name')
                             ->required(),
                         Forms\Components\TextInput::make('venue_city')
-                            ->label('Venue City (Default: TBC)')
+                            ->label('Venue City')
                             ->required(),
                         Forms\Components\TextInput::make('venue_map_url')
-                            ->label('Google Maps Embed / Navigation URL')
+                            ->label('Google Maps URL')
                             ->placeholder('https://maps.google.com/...'),
                     ])->columns(2),
 

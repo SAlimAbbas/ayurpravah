@@ -24,10 +24,7 @@ export default function StagesSection() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 {/* Section Header */}
                 <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
-                    <span className="text-sm font-sans font-bold tracking-[0.2em] text-[#3e7405] uppercase">
-                        The Participant Journey
-                    </span>
-                    <h2 className="mt-2 font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#164a08]">
+                    <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#164a08]">
                         More Than a Conference
                     </h2>
                     <div className="mt-4 w-20 h-1 bg-[#164a08] mx-auto rounded-full"></div>

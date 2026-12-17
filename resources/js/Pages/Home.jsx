@@ -12,6 +12,7 @@ import GallerySection from "../Components/GallerySection";
 import StagesSection from "../Components/StagesSection";
 import GlanceStatsSection from "../Components/GlanceStatsSection";
 import TicketTiersSection from "../Components/TicketTiersSection";
+import RegistrationPlanTableSection from "../Components/RegistrationPlanTableSection";
 import SponsorsWallSection from "../Components/SponsorsWallSection";
 import FaqSection from "../Components/FaqSection";
 
@@ -34,6 +35,12 @@ export default function Home({
                 <div className="space-y-0">
                     {/* Chapter 1: Hero */}
                     <Hero onOpenRegister={() => openRegisterWithTier(null)} />
+
+                    {/* Quick Registration Fee Plan Selector -> Direct to Step 2 */}
+                    <RegistrationPlanTableSection
+                        tiers={tiers}
+                        onSelectTier={(tierId) => openRegisterWithTier(tierId)}
+                    />
 
                     {/* Chapter 2: Interactive 3D Coverflow Showcase */}
                     {/* <InteractiveCoverflowShowcase /> */}

@@ -12,10 +12,7 @@ export default function ExpoShowcaseSection() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 {/* Section Header */}
                 <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
-                    <span className="text-sm font-sans font-bold tracking-[0.2em] text-[#3e7405] uppercase">
-                        Trade, Innovation & Commerce
-                    </span>
-                    <h2 className="mt-2 font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#164a08]">
+                    <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#164a08]">
                         International Ayurveda Expo 2027
                     </h2>
                     <div className="mt-4 w-20 h-1 bg-[#164a08] mx-auto rounded-full"></div>
@@ -54,9 +51,6 @@ export default function ExpoShowcaseSection() {
                 {/* Expo Banner with CTAs (50px Pure Curves, No Yellow Border) */}
                 <div className="bg-[#164a08] rounded-3xl p-6 sm:p-12 text-white border border-black/10 flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8 shadow-xl">
                     <div className="space-y-3 max-w-xl text-center md:text-left">
-                        <span className="text-xs font-sans font-bold tracking-[0.25em] text-[#DFC479] uppercase">
-                            Exhibition & Sponsorship Sales Open
-                        </span>
                         <h3 className="font-heading text-2xl sm:text-3xl font-bold text-white">
                             Showcase Your Brand Before 50,000+ Decision Makers
                         </h3>

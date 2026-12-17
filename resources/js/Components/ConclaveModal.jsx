@@ -22,9 +22,6 @@ export default function ConclaveModal({ conclave, isOpen, onClose }) {
                     >
                         <X className="w-5 h-5" />
                     </button>
-                    <div className="text-xs font-sans font-bold tracking-[0.25em] text-[#DFC479] uppercase mb-2">
-                        <span>AYURPRAVAH 2027 • THEMATIC CONCLAVE</span>
-                    </div>
                     <h2 className="font-heading text-2xl sm:text-3xl font-bold pr-10 leading-snug">
                         {conclave.title}
                     </h2>

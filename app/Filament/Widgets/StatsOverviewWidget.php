@@ -33,12 +33,12 @@ class StatsOverviewWidget extends BaseWidget
 
         $grossRevenueFormatted = '₹' . number_format($grossRevenuePaise / 100, 2);
         $revenueDesc = $usdRevenueCents > 0
-            ? '+ $' . number_format($usdRevenueCents / 100, 2) . ' USD · Click to view ledger'
-            : 'Verified online payments · View all';
+            ? '+ $' . number_format($usdRevenueCents / 100, 2) . ' USD'
+            : 'Verified online payments';
 
         return [
             Stat::make('Confirmed Delegates', number_format($totalPaid))
-                ->description("Pending checkout: {$totalPending} · Click to manage")
+                ->description("{$totalPending} pending payment")
                 ->descriptionIcon('heroicon-m-user-group')
                 ->url(RegistrationResource::getUrl('index', ['tableFilters[status][value]' => RegistrationStatus::PAID->value]))
                 ->color('success'),
@@ -50,13 +50,13 @@ class StatsOverviewWidget extends BaseWidget
                 ->color('primary'),
 
             Stat::make('Exhibitor Pipeline', number_format($leadsCount))
-                ->description('Commercial & stall leads · View leads')
+                ->description('Stall & sponsorship leads')
                 ->descriptionIcon('heroicon-m-building-storefront')
                 ->url(ExhibitorLeadResource::getUrl('index'))
                 ->color('warning'),
 
             Stat::make("Today's Gate Check-ins", number_format($todayCheckIns))
-                ->description("Total scan events: {$totalCheckIns} · View audit")
+                ->description("{$totalCheckIns} total scans recorded")
                 ->descriptionIcon('heroicon-m-qr-code')
                 ->url(CheckInResource::getUrl('index'))
                 ->color('info'),

@@ -128,9 +128,16 @@ class RazorpayCheckoutTest extends TestCase
             'full_name' => 'Aarav Verma',
             'email' => 'aarav.verma@example.com',
             'phone' => '+919876543210',
+            'alternate_phone' => '+919876543219',
+            'gender' => 'Male',
+            'designation' => 'Vaidya/Doctor',
+            'qualification' => 'BAMS, MD (Ay.)',
+            'organisation_college' => 'All India Institute of Ayurveda',
+            'batch' => '2019',
             'city' => 'New Delhi',
             'state' => 'Delhi',
             'country' => 'India',
+            'interested_in' => ['Conference', 'Vaidya Gurukulam (Workshops)'],
         ]);
 
         $response->assertStatus(200)
@@ -145,6 +152,11 @@ class RazorpayCheckoutTest extends TestCase
 
         $registration = Registration::where('email', 'aarav.verma@example.com')->firstOrFail();
         $this->assertEquals(RegistrationStatus::PENDING, $registration->status);
+        $this->assertEquals('+919876543219', $registration->alternate_phone);
+        $this->assertEquals('Male', $registration->gender);
+        $this->assertEquals('BAMS, MD (Ay.)', $registration->qualification);
+        $this->assertEquals('2019', $registration->batch);
+        $this->assertEquals(['Conference', 'Vaidya Gurukulam (Workshops)'], $registration->interested_in);
         $this->assertNull($registration->ticket);
         $this->assertDatabaseCount('tickets', 0);
 

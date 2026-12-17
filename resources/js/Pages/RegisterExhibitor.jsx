@@ -82,10 +82,7 @@ export default function RegisterExhibitor() {
                 <div className="py-12 space-y-12 pb-20">
                     {/* Header */}
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                        <span className="text-sm font-sans font-bold tracking-[0.25em] text-[#3e7405] uppercase">
-                            Trade Exhibition Pavilion
-                        </span>
-                        <h1 className="mt-3 font-heading text-4xl sm:text-5xl font-black text-[#164a08]">
+                        <h1 className="font-heading text-4xl sm:text-5xl font-black text-[#164a08]">
                             Register as an Exhibitor
                         </h1>
                         <div className="mt-4 w-20 h-1 bg-[#164a08] mx-auto rounded-full"></div>

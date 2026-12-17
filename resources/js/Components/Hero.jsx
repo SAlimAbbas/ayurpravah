@@ -51,9 +51,8 @@ export default function Hero({
             </div>
 
             <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                {/* Official Eyebrow Chip */}
-                <div className="inline-flex items-center space-x-2 bg-[#164a08]/90 backdrop-blur-md border border-[#DFC479]/40 rounded-full px-4 sm:px-5 py-1.5 sm:py-2 shadow-md mb-4 sm:mb-6">
-                    <span className="text-[11px] sm:text-xs md:text-sm font-sans font-bold tracking-[0.15em] sm:tracking-[0.2em] text-[#DFC479] uppercase">
+                <div className="inline-flex items-center bg-[#164a08]/90 backdrop-blur-md border border-[#DFC479]/35 rounded-full px-4 sm:px-5 py-1.5 shadow-md mb-4 sm:mb-5">
+                    <span className="text-xs sm:text-sm font-heading font-semibold tracking-wide text-[#DFC479]">
                         {eyebrow}
                     </span>
                 </div>

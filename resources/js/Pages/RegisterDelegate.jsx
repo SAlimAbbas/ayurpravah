@@ -13,23 +13,13 @@ import {
     formatAmount,
     runRazorpayRegistrationCheckout,
 } from "../lib/razorpayCheckout";
+import DelegateFormFields, {
+    INITIAL_DELEGATE_FORM,
+} from "../Components/DelegateFormFields";
 
 export default function RegisterDelegate({ tiers = [] }) {
     const [selectedTier, setSelectedTier] = useState(tiers[0] || null);
-    const [formData, setFormData] = useState({
-        title: "Dr.",
-        full_name: "",
-        email: "",
-        phone: "",
-        designation: "",
-        organisation_college: "",
-        city: "",
-        state: "",
-        country: "India",
-        registration_council_no: "",
-        gstin: "",
-        coupon_code: "",
-    });
+    const [formData, setFormData] = useState(INITIAL_DELEGATE_FORM);
 
     const [couponInput, setCouponInput] = useState("");
     const [couponLoading, setCouponLoading] = useState(false);
@@ -120,9 +110,27 @@ export default function RegisterDelegate({ tiers = [] }) {
         setFormData((prev) => ({ ...prev, [name]: value }));
     };
 
+    const handleToggleInterest = (item) => {
+        setFormData((prev) => {
+            const current = prev.interested_in || [];
+            const exists = current.includes(item);
+            return {
+                ...prev,
+                interested_in: exists
+                    ? current.filter((v) => v !== item)
+                    : [...current, item],
+            };
+        });
+    };
+
     const handleSubmitRegistration = async (e) => {
         e.preventDefault();
         if (!selectedTier) return;
+
+        if (!formData.interested_in || formData.interested_in.length === 0) {
+            setErrorMsg("Please select at least one option under 'Interested In'.");
+            return;
+        }
 
         setErrorMsg(null);
         setSubmitting(true);
@@ -191,19 +199,15 @@ export default function RegisterDelegate({ tiers = [] }) {
             {() => (
                 <div className="py-8 sm:py-12 pb-24 sm:pb-16 space-y-8 sm:space-y-12">
                     {/* Header */}
-                    {/* Header */}
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                        <span className="text-sm font-sans font-bold tracking-[0.25em] text-[#3e7405] uppercase">
-                            Official Pass Booking
-                        </span>
-                        <h1 className="mt-3 font-heading text-4xl sm:text-5xl font-black text-[#164a08]">
+                        <h1 className="font-heading text-4xl sm:text-5xl font-black text-[#164a08]">
                             Delegate Registration
                         </h1>
                         <div className="mt-4 w-20 h-1 bg-[#164a08] mx-auto rounded-full"></div>
                         <p className="mt-5 max-w-2xl mx-auto text-base sm:text-lg font-sans text-[#503323] leading-relaxed">
                             Complete your registration to access 13 conclaves,
                             keynotes, workshops, the trade expo, and verified
-                            CME participation certificate.
+                            participation pass with instant QR check-in.
                         </p>
                     </div>
 
@@ -350,171 +354,15 @@ export default function RegisterDelegate({ tiers = [] }) {
 
                                         <form
                                             onSubmit={handleSubmitRegistration}
-                                            className="space-y-3.5 sm:space-y-4"
+                                            className="space-y-4"
                                         >
-                                            <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
-                                                <div className="min-w-0">
-                                                    <label className="block text-xs sm:text-sm font-semibold text-[#503323] mb-1">
-                                                        Title *
-                                                    </label>
-                                                    <select
-                                                        name="title"
-                                                        value={formData.title}
-                                                        onChange={
-                                                            handleInputChange
-                                                        }
-                                                        className="w-full text-xs sm:text-sm border border-stone-300 rounded-xl p-2.5 sm:p-3 bg-white focus:ring-2 focus:ring-[#164a08]/30"
-                                                    >
-                                                        <option value="Dr.">
-                                                            Dr.
-                                                        </option>
-                                                        <option value="Prof.">
-                                                            Prof.
-                                                        </option>
-                                                        <option value="Vaidya">
-                                                            Vaidya
-                                                        </option>
-                                                        <option value="Mr.">
-                                                            Mr.
-                                                        </option>
-                                                        <option value="Ms.">
-                                                            Ms.
-                                                        </option>
-                                                    </select>
-                                                </div>
-                                                <div className="sm:col-span-3 min-w-0">
-                                                    <label className="block text-xs sm:text-sm font-semibold text-[#503323] mb-1">
-                                                        Full Name *
-                                                    </label>
-                                                    <input
-                                                        type="text"
-                                                        required
-                                                        name="full_name"
-                                                        value={
-                                                            formData.full_name
-                                                        }
-                                                        onChange={
-                                                            handleInputChange
-                                                        }
-                                                        className="w-full text-xs sm:text-sm border border-stone-300 rounded-xl p-2.5 sm:p-3 focus:ring-2 focus:ring-[#164a08]/30"
-                                                    />
-                                                </div>
-                                            </div>
-
-                                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                                <div className="min-w-0">
-                                                    <label className="block text-xs sm:text-sm font-semibold text-[#503323] mb-1">
-                                                        Email *
-                                                    </label>
-                                                    <input
-                                                        type="email"
-                                                        required
-                                                        name="email"
-                                                        value={formData.email}
-                                                        onChange={
-                                                            handleInputChange
-                                                        }
-                                                        className="w-full text-xs sm:text-sm border border-stone-300 rounded-xl p-2.5 sm:p-3 focus:ring-2 focus:ring-[#164a08]/30"
-                                                    />
-                                                </div>
-                                                <div className="min-w-0">
-                                                    <label className="block text-xs sm:text-sm font-semibold text-[#503323] mb-1">
-                                                        Phone / WhatsApp *
-                                                    </label>
-                                                    <input
-                                                        type="tel"
-                                                        required
-                                                        name="phone"
-                                                        value={formData.phone}
-                                                        onChange={
-                                                            handleInputChange
-                                                        }
-                                                        className="w-full text-xs sm:text-sm border border-stone-300 rounded-xl p-2.5 sm:p-3 focus:ring-2 focus:ring-[#164a08]/30"
-                                                    />
-                                                </div>
-                                            </div>
-
-                                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                                <div className="min-w-0">
-                                                    <label className="block text-xs sm:text-sm font-semibold text-[#503323] mb-1">
-                                                        Designation
-                                                    </label>
-                                                    <input
-                                                        type="text"
-                                                        name="designation"
-                                                        value={
-                                                            formData.designation
-                                                        }
-                                                        onChange={
-                                                            handleInputChange
-                                                        }
-                                                        className="w-full text-xs sm:text-sm border border-stone-300 rounded-xl p-2.5 sm:p-3 focus:ring-2 focus:ring-[#164a08]/30"
-                                                    />
-                                                </div>
-                                                <div className="min-w-0">
-                                                    <label className="block text-xs sm:text-sm font-semibold text-[#503323] mb-1">
-                                                        College / Hospital
-                                                    </label>
-                                                    <input
-                                                        type="text"
-                                                        name="organisation_college"
-                                                        value={
-                                                            formData.organisation_college
-                                                        }
-                                                        onChange={
-                                                            handleInputChange
-                                                        }
-                                                        className="w-full text-xs sm:text-sm border border-stone-300 rounded-xl p-2.5 sm:p-3 focus:ring-2 focus:ring-[#164a08]/30"
-                                                    />
-                                                </div>
-                                            </div>
-
-                                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                                                <div className="min-w-0">
-                                                    <label className="block text-xs sm:text-sm font-semibold text-[#503323] mb-1">
-                                                        City
-                                                    </label>
-                                                    <input
-                                                        type="text"
-                                                        name="city"
-                                                        value={formData.city}
-                                                        onChange={
-                                                            handleInputChange
-                                                        }
-                                                        className="w-full text-xs sm:text-sm border border-stone-300 rounded-xl p-2.5 sm:p-3 focus:ring-2 focus:ring-[#164a08]/30"
-                                                    />
-                                                </div>
-                                                <div className="min-w-0">
-                                                    <label className="block text-xs sm:text-sm font-semibold text-[#503323] mb-1">
-                                                        State
-                                                    </label>
-                                                    <input
-                                                        type="text"
-                                                        name="state"
-                                                        value={formData.state}
-                                                        onChange={
-                                                            handleInputChange
-                                                        }
-                                                        className="w-full text-xs sm:text-sm border border-stone-300 rounded-xl p-2.5 sm:p-3 focus:ring-2 focus:ring-[#164a08]/30"
-                                                    />
-                                                </div>
-                                                <div className="min-w-0">
-                                                    <label className="block text-xs sm:text-sm font-semibold text-[#503323] mb-1">
-                                                        Ayurveda Board Reg No
-                                                    </label>
-                                                    <input
-                                                        type="text"
-                                                        name="registration_council_no"
-                                                        value={
-                                                            formData.registration_council_no
-                                                        }
-                                                        onChange={
-                                                            handleInputChange
-                                                        }
-                                                        className="w-full text-xs sm:text-sm border border-stone-300 rounded-xl p-2.5 sm:p-3 focus:ring-2 focus:ring-[#164a08]/30"
-                                                    />
-                                                </div>
-                                            </div>
+                                            <DelegateFormFields
+                                                formData={formData}
+                                                onChange={handleInputChange}
+                                                onToggleInterest={
+                                                    handleToggleInterest
+                                                }
+                                            />
 
                                             <div className="pt-2 flex items-center justify-center space-x-2 text-[11px] sm:text-xs text-[#3e7405] font-sans font-medium">
                                                 <ShieldCheck className="w-4 h-4 shrink-0 text-[#164a08]" />

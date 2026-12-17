@@ -85,10 +85,7 @@ export default function SubmitAbstract({ conclaves = [] }) {
                 <div className="py-8 sm:py-12 pb-24 sm:pb-16 space-y-8 sm:space-y-12">
                     {/* Header */}
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                        <span className="text-xs sm:text-sm font-sans font-bold tracking-[0.2em] sm:tracking-[0.25em] text-[#3e7405] uppercase">
-                            Research & Publication Track
-                        </span>
-                        <h1 className="mt-2 sm:mt-3 font-heading text-3xl sm:text-5xl font-black text-[#164a08]">
+                        <h1 className="font-heading text-3xl sm:text-5xl font-black text-[#164a08]">
                             Share. Present. Publish.
                         </h1>
                         <div className="mt-3 sm:mt-4 w-20 h-1 bg-[#164a08] mx-auto rounded-full"></div>

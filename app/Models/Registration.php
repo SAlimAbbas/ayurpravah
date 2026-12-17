@@ -23,15 +23,19 @@ class Registration extends Model
         'full_name',
         'email',
         'phone',
+        'alternate_phone',
         'gender',
         'organisation_college',
+        'batch',
         'designation',
+        'qualification',
         'city',
         'state',
         'country',
         'registration_council_no',
         'gstin',
         'dietary_special_needs',
+        'interested_in',
         'coupon_id',
         'subtotal',
         'discount',
@@ -64,6 +68,7 @@ class Registration extends Model
         'refunded_at' => 'datetime',
         'hold_expires_at' => 'datetime',
         'consent_terms' => 'boolean',
+        'interested_in' => 'array',
     ];
 
     public function tier(): BelongsTo

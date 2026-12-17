@@ -13,6 +13,9 @@ import {
     formatAmount,
     runRazorpayRegistrationCheckout,
 } from "../lib/razorpayCheckout";
+import DelegateFormFields, {
+    INITIAL_DELEGATE_FORM,
+} from "./DelegateFormFields";
 
 export default function RegistrationModal({
     isOpen,
@@ -23,20 +26,7 @@ export default function RegistrationModal({
     const [step, setStep] = useState(1);
     const [tierList, setTierList] = useState(tiers);
     const [selectedTier, setSelectedTier] = useState(null);
-    const [formData, setFormData] = useState({
-        title: "Dr.",
-        full_name: "",
-        email: "",
-        phone: "",
-        designation: "",
-        organisation_college: "",
-        city: "",
-        state: "",
-        country: "India",
-        registration_council_no: "",
-        gstin: "",
-        coupon_code: "",
-    });
+    const [formData, setFormData] = useState(INITIAL_DELEGATE_FORM);
 
     const [couponInput, setCouponInput] = useState("");
     const [couponLoading, setCouponLoading] = useState(false);
@@ -48,25 +38,35 @@ export default function RegistrationModal({
     const [errorMsg, setErrorMsg] = useState(null);
     const [successResult, setSuccessResult] = useState(null);
 
-    // Fetch tiers if not provided
+    // Sync tiers and jump directly to Step 2 when a tier is preselected
     useEffect(() => {
-        if (tiers && tiers.length > 0) {
-            setTierList(tiers);
+        if (!isOpen) return;
+
+        setErrorMsg(null);
+        setSuccessResult(null);
+
+        const applyTiers = (list) => {
+            setTierList(list);
             if (preselectedTierId) {
-                const found = tiers.find((t) => t.id === preselectedTierId);
-                if (found) setSelectedTier(found);
-            } else if (!selectedTier && tiers[0]) {
-                setSelectedTier(tiers[0]);
+                const found = list.find((t) => t.id === preselectedTierId);
+                if (found) {
+                    setSelectedTier(found);
+                    setStep(2);
+                    return;
+                }
             }
-        } else if (isOpen) {
+            if (list && list.length > 0 && !selectedTier) {
+                setSelectedTier(list[0]);
+            }
+            setStep(1);
+        };
+
+        if (tiers && tiers.length > 0) {
+            applyTiers(tiers);
+        } else {
             fetch("/api/tiers")
                 .then((r) => r.json())
-                .then((data) => {
-                    setTierList(data);
-                    if (data && data.length > 0) {
-                        setSelectedTier(data[0]);
-                    }
-                })
+                .then((data) => applyTiers(data || []))
                 .catch((err) => console.error("Error fetching tiers", err));
         }
     }, [isOpen, tiers, preselectedTierId]);
@@ -151,9 +151,27 @@ export default function RegistrationModal({
         setFormData((prev) => ({ ...prev, [name]: value }));
     };
 
+    const handleToggleInterest = (item) => {
+        setFormData((prev) => {
+            const current = prev.interested_in || [];
+            const exists = current.includes(item);
+            return {
+                ...prev,
+                interested_in: exists
+                    ? current.filter((v) => v !== item)
+                    : [...current, item],
+            };
+        });
+    };
+
     const handleSubmitRegistration = async (e) => {
         e.preventDefault();
         if (!selectedTier) return;
+
+        if (!formData.interested_in || formData.interested_in.length === 0) {
+            setErrorMsg("Please select at least one option under 'Interested In'.");
+            return;
+        }
 
         setErrorMsg(null);
         setSubmitting(true);
@@ -383,145 +401,39 @@ export default function RegistrationModal({
                     {step === 2 && (
                         <form
                             onSubmit={handleSubmitRegistration}
-                            className="space-y-4"
+                            className="space-y-4 max-h-[70vh] overflow-y-auto pr-1"
                         >
-                            <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
-                                <div>
-                                    <label className="block text-sm font-sans font-semibold text-[#503323] mb-1.5">
-                                        Title *
-                                    </label>
-                                    <select
-                                        name="title"
-                                        value={formData.title}
-                                        onChange={handleInputChange}
-                                        className="w-full text-sm border border-stone-300 rounded-xl p-2.5 focus:ring-2 focus:ring-[#164a08]/30 focus:border-[#164a08]"
-                                        required
+                            {selectedTier && (
+                                <div className="flex items-center justify-between gap-3 bg-[#F7F5EC] border border-[#164a08]/20 rounded-2xl px-4 py-3">
+                                    <div className="min-w-0">
+                                        <div className="text-[11px] font-semibold text-[#3e7405] uppercase">
+                                            Selected Pass Category
+                                        </div>
+                                        <div className="font-heading text-sm font-bold text-[#164a08] truncate">
+                                            {selectedTier.name} —{" "}
+                                            {formatAmount(
+                                                selectedTier.price,
+                                                selectedTier.currency,
+                                                false,
+                                            )}
+                                        </div>
+                                    </div>
+                                    <button
+                                        type="button"
+                                        onClick={() => setStep(1)}
+                                        className="text-xs font-semibold text-[#164a08] underline shrink-0 cursor-pointer"
                                     >
-                                        <option value="Dr.">Dr.</option>
-                                        <option value="Prof.">Prof.</option>
-                                        <option value="Vaidya">Vaidya</option>
-                                        <option value="Mr.">Mr.</option>
-                                        <option value="Ms.">Ms.</option>
-                                    </select>
+                                        Change Pass
+                                    </button>
                                 </div>
+                            )}
 
-                                <div className="sm:col-span-3">
-                                    <label className="block text-sm font-sans font-semibold text-[#503323] mb-1.5">
-                                        Full Name *
-                                    </label>
-                                    <input
-                                        type="text"
-                                        name="full_name"
-                                        value={formData.full_name}
-                                        onChange={handleInputChange}
-                                        placeholder="e.g. Anand Sharma"
-                                        className="w-full text-sm border border-stone-300 rounded-xl p-2.5 focus:ring-2 focus:ring-[#164a08]/30 focus:border-[#164a08]"
-                                        required
-                                    />
-                                </div>
-                            </div>
-
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <div>
-                                    <label className="block text-sm font-sans font-semibold text-[#503323] mb-1.5">
-                                        Email Address *
-                                    </label>
-                                    <input
-                                        type="email"
-                                        name="email"
-                                        value={formData.email}
-                                        onChange={handleInputChange}
-                                        placeholder="doctor@hospital.org"
-                                        className="w-full text-sm border border-stone-300 rounded-xl p-2.5 focus:ring-2 focus:ring-[#164a08]/30 focus:border-[#164a08]"
-                                        required
-                                    />
-                                </div>
-                                <div>
-                                    <label className="block text-sm font-sans font-semibold text-[#503323] mb-1.5">
-                                        Phone / WhatsApp *
-                                    </label>
-                                    <input
-                                        type="tel"
-                                        name="phone"
-                                        value={formData.phone}
-                                        onChange={handleInputChange}
-                                        placeholder="+91 98765 43210"
-                                        className="w-full text-sm border border-stone-300 rounded-xl p-2.5 focus:ring-2 focus:ring-[#164a08]/30 focus:border-[#164a08]"
-                                        required
-                                    />
-                                </div>
-                            </div>
-
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <div>
-                                    <label className="block text-sm font-sans font-semibold text-[#503323] mb-1.5">
-                                        Designation / Specialization
-                                    </label>
-                                    <input
-                                        type="text"
-                                        name="designation"
-                                        value={formData.designation}
-                                        onChange={handleInputChange}
-                                        placeholder="Ayurveda Consultant / PG Scholar"
-                                        className="w-full text-sm border border-stone-300 rounded-xl p-2.5 focus:ring-2 focus:ring-[#164a08]/30 focus:border-[#164a08]"
-                                    />
-                                </div>
-                                <div>
-                                    <label className="block text-sm font-sans font-semibold text-[#503323] mb-1.5">
-                                        Organisation / College
-                                    </label>
-                                    <input
-                                        type="text"
-                                        name="organisation_college"
-                                        value={formData.organisation_college}
-                                        onChange={handleInputChange}
-                                        placeholder="Hospital, University, or Clinic"
-                                        className="w-full text-sm border border-stone-300 rounded-xl p-2.5 focus:ring-2 focus:ring-[#164a08]/30 focus:border-[#164a08]"
-                                    />
-                                </div>
-                            </div>
-
-                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                                <div>
-                                    <label className="block text-sm font-sans font-semibold text-[#503323] mb-1.5">
-                                        City
-                                    </label>
-                                    <input
-                                        type="text"
-                                        name="city"
-                                        value={formData.city}
-                                        onChange={handleInputChange}
-                                        placeholder="City"
-                                        className="w-full text-sm border border-stone-300 rounded-xl p-2.5 focus:ring-2 focus:ring-[#164a08]/30 focus:border-[#164a08]"
-                                    />
-                                </div>
-                                <div>
-                                    <label className="block text-sm font-sans font-semibold text-[#503323] mb-1.5">
-                                        State
-                                    </label>
-                                    <input
-                                        type="text"
-                                        name="state"
-                                        value={formData.state}
-                                        onChange={handleInputChange}
-                                        placeholder="State"
-                                        className="w-full text-sm border border-stone-300 rounded-xl p-2.5 focus:ring-2 focus:ring-[#164a08]/30 focus:border-[#164a08]"
-                                    />
-                                </div>
-                                <div>
-                                    <label className="block text-sm font-sans font-semibold text-[#503323] mb-1.5">
-                                        Ayurveda Board Reg No
-                                    </label>
-                                    <input
-                                        type="text"
-                                        name="registration_council_no"
-                                        value={formData.registration_council_no}
-                                        onChange={handleInputChange}
-                                        placeholder="Board / Council No."
-                                        className="w-full text-sm border border-stone-300 rounded-xl p-2.5 focus:ring-2 focus:ring-[#164a08]/30 focus:border-[#164a08]"
-                                    />
-                                </div>
-                            </div>
+                            <DelegateFormFields
+                                compact
+                                formData={formData}
+                                onChange={handleInputChange}
+                                onToggleInterest={handleToggleInterest}
+                            />
 
                             {/* Coupon Code Section */}
                             <div className="bg-[#F7F5EC] p-3.5 sm:p-4 rounded-xl sm:rounded-2xl border border-[#164a08]/15 mt-3">

@@ -18,10 +18,7 @@ export default function EcosystemSection() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 {/* Section Header */}
                 <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
-                    <span className="text-sm font-sans font-bold tracking-[0.2em] text-[#3e7405] uppercase">
-                        The Institutional Foundation
-                    </span>
-                    <h2 className="mt-2 font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#164a08]">
+                    <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#164a08]">
                         The Ecosystem Architecture
                     </h2>
                     <div className="mt-4 w-20 h-1 bg-[#164a08] mx-auto rounded-full"></div>
@@ -80,10 +77,7 @@ export default function EcosystemSection() {
                 {/* Yasharth Impact Numbers */}
                 <div className="bg-[#164a08] rounded-3xl p-6 sm:p-12 text-white mb-12 sm:mb-20 border border-black/10 shadow-xl">
                     <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
-                        <span className="text-xs font-sans font-bold tracking-wider sm:tracking-[0.25em] text-[#DFC479] uppercase">
-                            Demonstrated Ground Impact
-                        </span>
-                        <h3 className="font-heading text-2xl sm:text-3xl font-bold text-white mt-1">
+                        <h3 className="font-heading text-2xl sm:text-3xl font-bold text-white">
                             Yasharth Veda Foundation Reach
                         </h3>
                     </div>
@@ -105,10 +99,7 @@ export default function EcosystemSection() {
                 {/* 8 Operational Pillars */}
                 <div>
                     <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
-                        <span className="text-sm font-sans font-bold tracking-[0.2em] text-[#3e7405] uppercase">
-                            Enduring Mandate
-                        </span>
-                        <h3 className="font-heading text-2xl sm:text-3xl md:text-4xl font-bold text-[#164a08] mt-1">
+                        <h3 className="font-heading text-2xl sm:text-3xl md:text-4xl font-bold text-[#164a08]">
                             8 Core Operational Pillars
                         </h3>
                     </div>

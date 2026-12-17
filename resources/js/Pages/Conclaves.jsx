@@ -32,10 +32,7 @@ export default function Conclaves({ conclaves = [] }) {
                 <div className="py-16 space-y-16">
                     {/* Header */}
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                        <span className="text-sm font-sans font-bold tracking-[0.2em] text-[#3e7405] uppercase">
-                            Scientific & Thematic Tracks
-                        </span>
-                        <h1 className="mt-3 font-heading text-3xl sm:text-5xl md:text-6xl font-black text-[#164a08]">
+                        <h1 className="font-heading text-3xl sm:text-5xl md:text-6xl font-black text-[#164a08]">
                             13 Major Conclaves
                         </h1>
                         <div className="mt-4 w-20 h-1 bg-[#164a08] mx-auto rounded-full"></div>
