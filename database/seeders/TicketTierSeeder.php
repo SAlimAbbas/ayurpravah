@@ -10,11 +10,7 @@ class TicketTierSeeder extends Seeder
 {
     public function run(): void
     {
-        // Clean up or hide old TBC placeholder tiers so only active priced tiers appear publicly
-        TicketTier::where('name', 'like', '%(TBC)%')
-            ->doesntHave('registrations')
-            ->forceDelete();
-
+        // Soft-delete and deactivate old TBC placeholder tiers so active fee tiers display cleanly without violating historical FKs
         TicketTier::where('name', 'like', '%(TBC)%')->get()->each(function (TicketTier $tier) {
             $tier->update(['is_active' => false]);
             $tier->delete();
