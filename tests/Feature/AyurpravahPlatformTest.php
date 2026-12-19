@@ -279,9 +279,25 @@ class AyurpravahPlatformTest extends TestCase
         $response->assertInertia(fn ($page) => $page
             ->component('Home')
             ->has('conclaves', 13)
+            ->has('guestsOfHonour')
             ->has('speakers')
             ->has('tiers')
         );
+    }
+
+    /**
+     * Test Speakers page excludes Guest of Honour members (shown on Home page only).
+     */
+    public function test_speakers_page_excludes_guests_of_honour(): void
+    {
+        $response = $this->get('/speakers');
+        $response->assertStatus(200);
+        $response->assertInertia(function ($page) {
+            $page->component('Speakers')
+                ->has('speakers')
+                ->where('categories', fn ($cats) => !collect($cats)->contains('Guest of Honour'))
+                ->where('speakers', fn ($speakers) => collect($speakers)->every(fn ($s) => ($s['category'] ?? null) !== 'Guest of Honour'));
+        });
     }
 
     /**

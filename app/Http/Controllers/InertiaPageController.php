@@ -169,6 +169,10 @@ class InertiaPageController extends Controller
     public function speakers(Request $request): Response
     {
         $speakers = Speaker::where('is_published', true)
+            ->where(function ($query) {
+                $query->whereNull('category')
+                    ->orWhere('category', '!=', 'Guest of Honour');
+            })
             ->orderBy('sort_order')
             ->get();
 
@@ -179,7 +183,6 @@ class InertiaPageController extends Controller
             'Jyotish & Ayurveda',
             'Ayurvedic Rheumatology',
             'Next-Gen Vaidyas',
-            'Guest of Honour',
         ];
 
         $dbCategories = $speakers->pluck('category')->filter()->unique()->values()->all();

@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from "react";
 import AppLayout from "../Layouts/AppLayout";
-import { Search, RotateCcw, Award, Layers, Users, MapPin } from "lucide-react";
+import { Search, RotateCcw, Layers, Users, MapPin } from "lucide-react";
 
 const SpeakerAvatar = ({ speaker }) => {
     const [imgError, setImgError] = useState(false);
@@ -66,11 +66,6 @@ export default function Speakers({ speakers = [], categories = [] }) {
         return ["ALL", ...cats];
     }, [categories]);
 
-    const guestsCount = useMemo(
-        () => speakers.filter((s) => s.category === "Guest of Honour").length,
-        [speakers],
-    );
-
     const handleSearchSubmit = (e) => {
         e.preventDefault();
         setActiveSearch(searchTerm.trim());
@@ -103,8 +98,8 @@ export default function Speakers({ speakers = [], categories = [] }) {
 
     return (
         <AppLayout
-            title="Speakers & Guests of Honour — AYURPRAVAH 2027"
-            description="Meet the keynote speakers, Guests of Honour, academicians, researchers, and clinical experts at AYURPRAVAH 2027, IIT Delhi."
+            title="Conclave Speakers — AYURPRAVAH 2027"
+            description="Meet the keynote speakers, academicians, researchers, and clinical experts presenting at AYURPRAVAH 2027, IIT Delhi."
         >
             {() => (
                 <div className="space-y-12 sm:space-y-16 pb-24">
@@ -127,23 +122,22 @@ export default function Speakers({ speakers = [], categories = [] }) {
                                 <div className="lg:col-span-5 space-y-5">
                                     <div className="space-y-2">
                                         <h1 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#164a08] leading-tight">
-                                            Speakers &{" "}
+                                            Conclave{" "}
                                             <span className="text-[#3e7405]">
-                                                Guests of Honour
+                                                Speakers
                                             </span>
                                         </h1>
                                         <div className="w-16 h-1 bg-[#DFC479] rounded-full mt-2"></div>
                                         <p className="text-sm sm:text-base font-sans text-[#503323]/85 leading-relaxed pt-1">
-                                            Distinguished vice chancellors,
-                                            regulatory heads, clinicians, and
-                                            scholars presenting at AYURPRAVAH
-                                            2027.
+                                            Clinicians, Samhita scholars,
+                                            academicians, and specialists
+                                            presenting at AYURPRAVAH 2027.
                                         </p>
                                     </div>
 
-                                    {/* 3 Live Metric Cards */}
-                                    <div className="grid grid-cols-3 gap-2.5 sm:gap-3 pt-1">
-                                        <div className="bg-white rounded-2xl p-3 border border-black/5 text-center shadow-xs">
+                                    {/* 2 Live Metric Cards */}
+                                    <div className="grid grid-cols-2 gap-3 sm:gap-4 pt-1">
+                                        <div className="bg-white rounded-2xl p-3.5 sm:p-4 border border-black/5 text-center shadow-xs">
                                             <div className="w-9 h-9 sm:w-10 sm:h-10 mx-auto rounded-full bg-[#F7F5EC] border border-[#164a08]/20 flex items-center justify-center text-[#164a08] mb-1.5">
                                                 <Users className="w-4 h-4 sm:w-5 sm:h-5 text-[#164a08]" />
                                             </div>
@@ -151,23 +145,11 @@ export default function Speakers({ speakers = [], categories = [] }) {
                                                 {speakers.length}
                                             </div>
                                             <div className="text-[10px] sm:text-xs text-[#503323]/80 font-sans font-medium mt-0.5 leading-snug">
-                                                Speakers & Guests
+                                                Conclave Speakers
                                             </div>
                                         </div>
 
-                                        <div className="bg-white rounded-2xl p-3 border border-black/5 text-center shadow-xs">
-                                            <div className="w-9 h-9 sm:w-10 sm:h-10 mx-auto rounded-full bg-[#F7F5EC] border border-[#164a08]/20 flex items-center justify-center text-[#164a08] mb-1.5">
-                                                <Award className="w-4 h-4 sm:w-5 sm:h-5 text-[#164a08]" />
-                                            </div>
-                                            <div className="font-heading font-black text-xl sm:text-2xl text-[#164a08]">
-                                                {guestsCount}
-                                            </div>
-                                            <div className="text-[10px] sm:text-xs text-[#503323]/80 font-sans font-medium mt-0.5 leading-snug">
-                                                Guests of Honour
-                                            </div>
-                                        </div>
-
-                                        <div className="bg-white rounded-2xl p-3 border border-black/5 text-center shadow-xs">
+                                        <div className="bg-white rounded-2xl p-3.5 sm:p-4 border border-black/5 text-center shadow-xs">
                                             <div className="w-9 h-9 sm:w-10 sm:h-10 mx-auto rounded-full bg-[#F7F5EC] border border-[#164a08]/20 flex items-center justify-center text-[#164a08] mb-1.5">
                                                 <Layers className="w-4 h-4 sm:w-5 sm:h-5 text-[#164a08]" />
                                             </div>
