@@ -1,7 +1,8 @@
 import React from "react";
 import AppLayout from "../Layouts/AppLayout";
 import { expoItems } from "../content/ecosystem";
-import { Store, CheckCircle2 } from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { getExpoSectorIcon } from "../content/icons";
 import { Link } from "@inertiajs/react";
 
 export default function Expo() {
@@ -72,9 +73,10 @@ export default function Expo() {
                         <div className="mt-8 flex flex-wrap justify-center gap-4">
                             <Link
                                 href="/register/exhibitor"
-                                className="bg-[#164a08] text-white px-8 py-3.5 rounded-full font-heading text-sm font-bold tracking-wider hover:bg-[#0e3005] transition shadow-md"
+                                className="bg-[#164a08] text-white px-8 py-3.5 rounded-full font-heading text-sm font-bold tracking-wider hover:bg-[#0e3005] transition shadow-md inline-flex items-center gap-2"
                             >
-                                REGISTER AS EXHIBITOR →
+                                <span>REGISTER AS EXHIBITOR</span>
+                                <ArrowRight className="w-4 h-4 text-[#DFC479]" />
                             </Link>
                         </div>
                     </div>
@@ -88,27 +90,30 @@ export default function Expo() {
                         </div>
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                            {expoItems.map((item, idx) => (
-                                <div
-                                    key={idx}
-                                    className="bg-white p-7 rounded-3xl border border-stone-200/80 shadow-sm hover:shadow-md transition flex flex-col justify-between"
-                                >
-                                    <div>
-                                        <div className="w-12 h-12 rounded-2xl bg-[#164a08] text-[#DFC479] flex items-center justify-center font-bold text-base mb-4">
-                                            <Store className="w-6 h-6" />
+                            {expoItems.map((item, idx) => {
+                                const SectorIcon = getExpoSectorIcon(idx);
+                                return (
+                                    <div
+                                        key={idx}
+                                        className="bg-white p-7 rounded-3xl border border-stone-200/80 shadow-sm hover:shadow-md transition flex flex-col justify-between"
+                                    >
+                                        <div>
+                                            <div className="w-12 h-12 rounded-2xl bg-[#164a08] text-[#DFC479] flex items-center justify-center font-bold text-base mb-4">
+                                                <SectorIcon className="w-6 h-6" />
+                                            </div>
+                                            <h3 className="font-heading text-base font-bold text-[#164a08]">
+                                                {item.title}
+                                            </h3>
+                                            <p className="mt-2 text-sm font-sans text-[#503323] leading-relaxed">
+                                                {item.desc}
+                                            </p>
                                         </div>
-                                        <h3 className="font-heading text-base font-bold text-[#164a08]">
-                                            {item.title}
-                                        </h3>
-                                        <p className="mt-2 text-sm font-sans text-[#503323] leading-relaxed">
-                                            {item.desc}
-                                        </p>
+                                        <div className="mt-5 pt-3 border-t border-stone-100 text-sm font-mono text-[#3e7405] font-bold">
+                                            SECTOR 0{idx + 1}
+                                        </div>
                                     </div>
-                                    <div className="mt-5 pt-3 border-t border-stone-100 text-sm font-mono text-[#3e7405] font-bold">
-                                        SECTOR 0{idx + 1}
-                                    </div>
-                                </div>
-                            ))}
+                                );
+                            })}
                         </div>
                     </div>
 
@@ -153,9 +158,10 @@ export default function Expo() {
                                     <div className="mt-8 pt-5 border-t border-stone-100">
                                         <Link
                                             href={`/register/exhibitor?package=${encodeURIComponent(pkg.name)}`}
-                                            className="w-full block text-center bg-[#164a08] text-white py-3 rounded-full font-heading text-sm font-bold tracking-wider hover:bg-[#0e3005] transition shadow-sm"
+                                            className="w-full inline-flex items-center justify-center gap-2 bg-[#164a08] text-white py-3 rounded-full font-heading text-sm font-bold tracking-wider hover:bg-[#0e3005] transition shadow-sm"
                                         >
-                                            {pkg.cta} →
+                                            <span>{pkg.cta}</span>
+                                            <ArrowRight className="w-4 h-4 text-[#DFC479]" />
                                         </Link>
                                     </div>
                                 </div>

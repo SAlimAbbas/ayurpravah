@@ -5,14 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registration Confirmed — AYURPRAVAH 2027</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
     <style>
         body { background-color: #F7F5EC; color: #503323; font-family: system-ui, -apple-system, sans-serif; }
     </style>
 </head>
 <body class="min-h-screen flex items-center justify-center p-4">
     <div class="bg-white border-2 border-[#B89A4A] rounded-2xl max-w-lg w-full p-8 text-center shadow-xl">
-        <div class="w-16 h-16 bg-[#164a08] text-white rounded-full flex items-center justify-center mx-auto text-3xl mb-4 shadow-md">
-            ✓
+        <div class="w-16 h-16 bg-[#164a08] text-white rounded-full flex items-center justify-center mx-auto mb-4 shadow-md">
+            <i data-lucide="check" class="w-8 h-8"></i>
         </div>
 
         <div class="text-xs uppercase tracking-widest text-[#B89A4A] font-bold">Registration Confirmed</div>
@@ -47,8 +48,9 @@
         @if($registration->ticket)
             <div class="space-y-3">
                 <a href="{{ route('ticket.view', $registration->ticket->ticket_code) }}" target="_blank"
-                   class="inline-block w-full bg-[#164a08] text-white py-3.5 px-6 rounded-xl font-bold hover:bg-[#254006] transition shadow-md">
-                    Download Official Pass (PDF) ➔
+                   class="inline-flex items-center justify-center gap-2 w-full bg-[#164a08] text-white py-3.5 px-6 rounded-xl font-bold hover:bg-[#254006] transition shadow-md">
+                    <span>Download Official Pass (PDF)</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
                 </a>
             </div>
         @else
@@ -63,5 +65,6 @@
             </a>
         </div>
     </div>
+    <script>if (window.lucide) window.lucide.createIcons();</script>
 </body>
 </html>

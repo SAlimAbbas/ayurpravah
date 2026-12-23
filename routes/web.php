@@ -28,6 +28,7 @@ Route::get('/partners', [InertiaPageController::class, 'partners'])->name('partn
 Route::get('/venue', [InertiaPageController::class, 'venue'])->name('venue');
 Route::get('/accommodation', [InertiaPageController::class, 'accommodation'])->name('accommodation');
 Route::get('/gallery', [InertiaPageController::class, 'gallery'])->name('gallery');
+Route::get('/faq', [InertiaPageController::class, 'faq'])->name('faq');
 Route::get('/contact', [InertiaPageController::class, 'contact'])->name('contact');
 
 // Interactive Inbound Portals
@@ -89,6 +90,7 @@ Route::get('/sitemap.xml', function () {
         '/venue',
         '/accommodation',
         '/gallery',
+        '/faq',
         '/contact',
         '/register/delegate',
         '/register/exhibitor',

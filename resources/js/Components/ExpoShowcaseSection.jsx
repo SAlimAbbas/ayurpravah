@@ -1,7 +1,8 @@
 import React from "react";
 import { expoItems } from "../content/ecosystem";
-import { Store, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "@inertiajs/react";
+import { getExpoSectorIcon } from "../content/icons";
 
 export default function ExpoShowcaseSection() {
     return (
@@ -25,27 +26,30 @@ export default function ExpoShowcaseSection() {
 
                 {/* 8 Expo Showcase Zones Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 mb-12 sm:mb-20">
-                    {expoItems.map((item, idx) => (
-                        <div
-                            key={idx}
-                            className="bg-[#F7F5EC] p-5 sm:p-7 rounded-3xl border border-black/5 hover:shadow-xl transition-all duration-300 group flex flex-col justify-between"
-                        >
-                            <div>
-                                <div className="w-13 h-13 rounded-full bg-[#164a08] text-white flex items-center justify-center font-bold text-base mb-5 group-hover:scale-105 transition-transform">
-                                    <Store className="w-6 h-6" />
+                    {expoItems.map((item, idx) => {
+                        const SectorIcon = getExpoSectorIcon(idx);
+                        return (
+                            <div
+                                key={idx}
+                                className="bg-[#F7F5EC] p-5 sm:p-7 rounded-3xl border border-black/5 hover:shadow-xl transition-all duration-300 group flex flex-col justify-between"
+                            >
+                                <div>
+                                    <div className="w-13 h-13 rounded-full bg-[#164a08] text-white flex items-center justify-center font-bold text-base mb-5 group-hover:scale-105 transition-transform">
+                                        <SectorIcon className="w-6 h-6" />
+                                    </div>
+                                    <h4 className="font-heading text-base sm:text-lg font-bold text-[#164a08] leading-snug">
+                                        {item.title}
+                                    </h4>
+                                    <p className="mt-3 text-sm sm:text-base font-sans text-[#503323]/85 leading-relaxed">
+                                        {item.desc}
+                                    </p>
                                 </div>
-                                <h4 className="font-heading text-base sm:text-lg font-bold text-[#164a08] leading-snug">
-                                    {item.title}
-                                </h4>
-                                <p className="mt-3 text-sm sm:text-base font-sans text-[#503323]/85 leading-relaxed">
-                                    {item.desc}
-                                </p>
+                                <div className="mt-6 pt-4 border-t border-black/5 text-xs font-mono text-[#164a08] font-bold">
+                                    ZONE 0{idx + 1}
+                                </div>
                             </div>
-                            <div className="mt-6 pt-4 border-t border-black/5 text-xs font-mono text-[#164a08] font-bold">
-                                ZONE 0{idx + 1}
-                            </div>
-                        </div>
-                    ))}
+                        );
+                    })}
                 </div>
 
                 {/* Expo Banner with CTAs (50px Pure Curves, No Yellow Border) */}
@@ -64,9 +68,10 @@ export default function ExpoShowcaseSection() {
                     <div className="flex flex-col sm:flex-row gap-4 w-full md:w-auto shrink-0">
                         <Link
                             href="/register/exhibitor"
-                            className="bg-[#DFC479] text-[#164a08] hover:bg-white text-center px-8 py-3.5 rounded-full font-heading text-sm font-bold tracking-wider transition shadow-md"
+                            className="bg-[#DFC479] text-[#164a08] hover:bg-white text-center px-8 py-3.5 rounded-full font-heading text-sm font-bold tracking-wider transition shadow-md inline-flex items-center justify-center gap-2"
                         >
-                            BOOK EXHIBITION STALL →
+                            <span>BOOK EXHIBITION STALL</span>
+                            <ArrowRight className="w-4 h-4" />
                         </Link>
                         <Link
                             href="/expo"

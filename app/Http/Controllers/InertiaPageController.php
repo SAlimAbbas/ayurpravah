@@ -277,6 +277,20 @@ class InertiaPageController extends Controller
     }
 
     /**
+     * Frequently Asked Questions page
+     */
+    public function faq(): Response
+    {
+        $faqs = Faq::where('is_published', true)
+            ->orderBy('sort_order')
+            ->get();
+
+        return Inertia::render('Faq', [
+            'faqs' => $faqs,
+        ]);
+    }
+
+    /**
      * Contact & Inquiries
      */
     public function contact(): Response

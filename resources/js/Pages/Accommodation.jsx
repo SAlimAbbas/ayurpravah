@@ -1,6 +1,6 @@
 import React from "react";
 import AppLayout from "../Layouts/AppLayout";
-import { Hotel, MapPin } from "lucide-react";
+import { Hotel, MapPin, ArrowRight } from "lucide-react";
 
 export default function Accommodation({ accommodations = [] }) {
     return (
@@ -71,9 +71,10 @@ export default function Accommodation({ accommodations = [] }) {
                                             href={`https://wa.me/919704321786?text=${encodeURIComponent(`Inquiry for accommodation: ${acc.name}`)}`}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="text-sm font-heading font-bold text-[#164a08] hover:underline"
+                                            className="text-sm font-heading font-bold text-[#164a08] hover:underline inline-flex items-center gap-1"
                                         >
-                                            Inquire →
+                                            <span>Inquire</span>
+                                            <ArrowRight className="w-3.5 h-3.5" />
                                         </a>
                                     </div>
                                 </div>

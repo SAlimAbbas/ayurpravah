@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, ArrowRight } from "lucide-react";
 import { Link } from "@inertiajs/react";
 
 export default function FaqSection({ faqs = [] }) {
@@ -71,9 +71,10 @@ export default function FaqSection({ faqs = [] }) {
                     <div className="mt-6 flex flex-wrap justify-center gap-4">
                         <Link
                             href="/contact"
-                            className="bg-[#164a08] text-white px-8 py-3.5 rounded-full text-sm font-heading font-bold tracking-wider hover:bg-[#0e3005] transition shadow-md"
+                            className="bg-[#164a08] text-white px-8 py-3.5 rounded-full text-sm font-heading font-bold tracking-wider hover:bg-[#0e3005] transition shadow-md inline-flex items-center gap-2"
                         >
-                            Contact Helpdesk →
+                            <span>Contact Helpdesk</span>
+                            <ArrowRight className="w-4 h-4 text-[#DFC479]" />
                         </Link>
                     </div>
                 </div>

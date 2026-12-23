@@ -1,7 +1,8 @@
 import React, { useState } from "react";
-import { ArrowRight, Layers, CheckCircle2, Search } from "lucide-react";
+import { ArrowRight, CheckCircle2, Search } from "lucide-react";
 import ConclaveModal from "./ConclaveModal";
 import { Link } from "@inertiajs/react";
+import { getConclaveIcon } from "../content/icons";
 
 export default function ConclavesSection({ conclaves = [] }) {
     const [selectedConclave, setSelectedConclave] = useState(null);
@@ -129,6 +130,8 @@ export default function ConclavesSection({ conclaves = [] }) {
                             );
                         }
 
+                        const TrackIcon = getConclaveIcon(conclave.slug, idx);
+
                         return (
                             <div
                                 key={conclave.id}
@@ -138,7 +141,7 @@ export default function ConclavesSection({ conclaves = [] }) {
                                 <div>
                                     <div className="flex items-center justify-between mb-4">
                                         <div className="w-11 h-11 rounded-full bg-[#164a08]/10 text-[#164a08] flex items-center justify-center font-bold text-sm">
-                                            <Layers className="w-5 h-5 text-[#164a08]" />
+                                            <TrackIcon className="w-5 h-5 text-[#164a08]" />
                                         </div>
                                         <span className="px-3.5 py-1 rounded-full bg-[#F7F5EC] font-mono text-xs text-[#164a08] font-bold">
                                             Track{" "}

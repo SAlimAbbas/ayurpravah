@@ -1,6 +1,6 @@
 import React from "react";
 import AppLayout from "../Layouts/AppLayout";
-import { ArrowLeft, CheckCircle2, Clock, MapPin, BookOpen } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, Clock, MapPin, BookOpen } from "lucide-react";
 import { Link } from "@inertiajs/react";
 
 export default function ConclaveDetail({ conclave, otherConclaves = [] }) {
@@ -42,9 +42,10 @@ export default function ConclaveDetail({ conclave, otherConclaves = [] }) {
                             <div className="mt-8 flex flex-wrap gap-4">
                                 <Link
                                     href={`/submit-abstract?track=${encodeURIComponent(conclave.title)}`}
-                                    className="bg-[#DFC479] text-[#164a08] px-8 py-3.5 rounded-full font-heading text-sm font-bold tracking-wider hover:bg-white transition shadow-md"
+                                    className="bg-[#DFC479] text-[#164a08] px-8 py-3.5 rounded-full font-heading text-sm font-bold tracking-wider hover:bg-white transition shadow-md inline-flex items-center gap-2"
                                 >
-                                    SUBMIT SCIENTIFIC ABSTRACT →
+                                    <span>SUBMIT SCIENTIFIC ABSTRACT</span>
+                                    <ArrowRight className="w-4 h-4" />
                                 </Link>
                                 <button
                                     onClick={() => openRegisterWithTier(null)}

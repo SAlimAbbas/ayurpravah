@@ -188,9 +188,10 @@ export default function Partners({ sponsors = {} }) {
                                     <div className="mt-8 pt-5 border-t border-stone-100">
                                         <a
                                             href="#partner-inquiry"
-                                            className="w-full block text-center bg-[#164a08] text-white py-3 rounded-full font-heading text-sm font-bold tracking-wider hover:bg-[#0e3005] transition shadow-sm"
+                                            className="w-full inline-flex items-center justify-center gap-2 bg-[#164a08] text-white py-3 rounded-full font-heading text-sm font-bold tracking-wider hover:bg-[#0e3005] transition shadow-sm"
                                         >
-                                            Inquire for {tier.tier} →
+                                            <span>Inquire for {tier.tier}</span>
+                                            <ArrowRight className="w-4 h-4 text-[#DFC479]" />
                                         </a>
                                     </div>
                                 </div>

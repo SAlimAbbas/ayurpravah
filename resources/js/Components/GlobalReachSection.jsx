@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { globalRegions } from "../content/ecosystem";
-import { Globe, MapPin } from "lucide-react";
+import { Globe, MapPin, ArrowRight } from "lucide-react";
 
 export default function GlobalReachSection() {
     const [selectedRegion, setSelectedRegion] = useState(
@@ -26,45 +26,12 @@ export default function GlobalReachSection() {
                 {/* Interactive Map Visualizer */}
                 <div className="bg-[#164a08]/40 border border-[#B89A4A]/30 rounded-2xl p-4 sm:p-10 relative">
                     <div className="relative w-full aspect-[2/1] min-h-[300px] max-h-[460px] bg-gradient-to-br from-[#0e3005] to-[#243F05] rounded-xl overflow-hidden border border-[#B89A4A]/20 flex items-center justify-center">
-                        {/* World Map Outline SVG */}
-                        <svg
-                            viewBox="0 0 1000 500"
-                            className="w-full h-full object-contain opacity-25"
-                            fill="none"
-                            stroke="#DFC479"
-                            strokeWidth="1"
-                        >
-                            {/* Stylized continent vectors */}
-                            <path
-                                d="M150,120 Q180,90 260,110 T320,180 T260,260 T180,240 Z"
-                                fill="#3e7405"
-                            />
-                            <path
-                                d="M250,290 Q290,280 320,340 T300,430 T250,380 Z"
-                                fill="#3e7405"
-                            />
-                            <path
-                                d="M460,110 Q520,80 570,120 T550,200 T480,180 Z"
-                                fill="#3e7405"
-                            />
-                            <path
-                                d="M470,220 Q540,210 560,280 T530,390 T470,320 Z"
-                                fill="#3e7405"
-                            />
-                            <path
-                                d="M600,100 Q780,70 850,150 T800,280 T680,220 Z"
-                                fill="#3e7405"
-                            />
-                            <path
-                                d="M660,230 Q700,220 710,280 T670,330 T640,260 Z"
-                                fill="#B89A4A"
-                                fillOpacity="0.4"
-                            />
-                            <path
-                                d="M780,340 Q850,330 870,390 T800,440 Z"
-                                fill="#3e7405"
-                            />
-                        </svg>
+                        {/* Decorative Globe Backdrop (Lucide Icon) */}
+                        <Globe
+                            className="w-72 h-72 sm:w-96 sm:h-96 text-[#DFC479]/20"
+                            strokeWidth={0.75}
+                            aria-hidden="true"
+                        />
 
                         {/* Interactive Region Dots */}
                         {globalRegions.map((region) => {
@@ -141,9 +108,10 @@ export default function GlobalReachSection() {
 
                             <a
                                 href="/register/delegate"
-                                className="text-xs font-heading font-bold text-[#DFC479] hover:underline whitespace-nowrap self-end sm:self-center"
+                                className="text-xs font-heading font-bold text-[#DFC479] hover:underline whitespace-nowrap self-end sm:self-center inline-flex items-center gap-1"
                             >
-                                International Delegate Portal →
+                                <span>International Delegate Portal</span>
+                                <ArrowRight className="w-3.5 h-3.5" />
                             </a>
                         </div>
                     )}

@@ -1,5 +1,6 @@
 import React from "react";
 import AppLayout from "../Layouts/AppLayout";
+import { ArrowRight } from "lucide-react";
 import {
     ayurpravahDimensions,
     themeConvergence,
@@ -43,7 +44,7 @@ export default function AyurPravah() {
                                 {ayurpravahDimensions.map((dim, idx) => (
                                     <div
                                         key={idx}
-                                        className="bg-[#164a08]/40 border border-[#164a08]/30 p-6 rounded-3xl text-center flex flex-col items-center justify-center hover:border-[#DFC479] transition hover:scale-105"
+                                        className="bg-[#164a08]/40 border border-[#164a08]/30 p-4 rounded-3xl text-center flex flex-col items-center justify-center hover:border-[#DFC479] transition hover:scale-105"
                                     >
                                         <div className="font-mono text-sm text-[#DFC479] mb-1 font-semibold">
                                             0{idx + 1}
@@ -60,10 +61,7 @@ export default function AyurPravah() {
                     {/* Theme Convergence (6-way with x) */}
                     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div className="text-center max-w-2xl mx-auto mb-12">
-                            <span className="text-sm font-sans font-bold tracking-[0.25em] text-[#3e7405] uppercase">
-                                Epistemological Confluence
-                            </span>
-                            <h2 className="mt-2 font-heading text-3xl sm:text-4xl font-extrabold text-[#164a08]">
+                            <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#164a08]">
                                 The 6-Way Thematic Synthesis
                             </h2>
                         </div>
@@ -116,9 +114,10 @@ export default function AyurPravah() {
                             <div className="mt-12 text-center">
                                 <button
                                     onClick={() => openRegisterWithTier(null)}
-                                    className="bg-[#164a08] text-white px-9 py-4 rounded-full font-heading text-sm font-bold tracking-wider hover:bg-[#0e3005] transition shadow-md"
+                                    className="bg-[#164a08] text-white px-9 py-4 rounded-full font-heading text-sm font-bold tracking-wider hover:bg-[#0e3005] transition shadow-md inline-flex items-center gap-2 cursor-pointer"
                                 >
-                                    JOIN THE CONFLUENCE AS DELEGATE →
+                                    <span>JOIN THE CONFLUENCE AS DELEGATE</span>
+                                    <ArrowRight className="w-4 h-4 text-[#DFC479]" />
                                 </button>
                             </div>
                         </div>

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import {
     X,
     CheckCircle,
+    ArrowLeft,
     ArrowRight,
     ShieldCheck,
     Loader2,
@@ -276,7 +277,7 @@ export default function RegistrationModal({
                         >
                             1. Select <span className="hidden sm:inline">Pass </span>Tier
                         </span>
-                        <span className="text-stone-300">→</span>
+                        <ArrowRight className="w-4 h-4 text-stone-300 shrink-0" />
                         <span
                             className={`font-semibold ${step === 2 ? "text-[#164a08]" : "text-stone-400"}`}
                         >
@@ -536,9 +537,10 @@ export default function RegistrationModal({
                                     type="button"
                                     onClick={() => setStep(1)}
                                     disabled={submitting}
-                                    className="text-xs sm:text-sm text-stone-500 hover:text-[#164a08] font-medium py-2 text-center cursor-pointer disabled:opacity-50"
+                                    className="text-xs sm:text-sm text-stone-500 hover:text-[#164a08] font-medium py-2 text-center cursor-pointer disabled:opacity-50 inline-flex items-center justify-center gap-1.5"
                                 >
-                                    ← Back to Tiers
+                                    <ArrowLeft className="w-3.5 h-3.5" />
+                                    <span>Back to Tiers</span>
                                 </button>
                                 <button
                                     type="submit"

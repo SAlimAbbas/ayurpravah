@@ -96,6 +96,32 @@ export default function Speakers({ speakers = [], categories = [] }) {
         });
     }, [speakers, activeCategory, activeSearch]);
 
+    const groupedSpeakers = useMemo(() => {
+        const order = categories.filter(Boolean);
+        const groups = new Map();
+
+        filteredSpeakers.forEach((speaker) => {
+            const key = speaker.category || "Speakers";
+            if (!groups.has(key)) {
+                groups.set(key, []);
+            }
+            groups.get(key).push(speaker);
+        });
+
+        const sortedEntries = [];
+        order.forEach((cat) => {
+            if (groups.has(cat)) {
+                sortedEntries.push([cat, groups.get(cat)]);
+                groups.delete(cat);
+            }
+        });
+        groups.forEach((items, cat) => {
+            sortedEntries.push([cat, items]);
+        });
+
+        return sortedEntries;
+    }, [filteredSpeakers, categories]);
+
     return (
         <AppLayout
             title="Conclave Speakers — AYURPRAVAH 2027"
@@ -229,89 +255,101 @@ export default function Speakers({ speakers = [], categories = [] }) {
                             </div>
                         )} */}
 
-                        {/* Category Heading Ribbon */}
-                        <div className="text-center pt-2">
-                            <span className="font-heading text-sm sm:text-base font-bold text-[#164a08] tracking-widest uppercase inline-flex items-center gap-3">
-                                <span className="h-px w-8 bg-[#DFC479]"></span>
-                                <span>
-                                    {activeCategory === "ALL"
-                                        ? `ALL SPEAKERS & GUESTS OF HONOUR`
-                                        : `${activeCategory}`}
-                                </span>
-                                <span className="h-px w-8 bg-[#DFC479]"></span>
-                            </span>
-                        </div>
-
-                        {/* 4-Column Self-Contained Speaker Cards Grid */}
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-7">
-                            {filteredSpeakers.map((speaker) => {
-                                const showInstitution =
-                                    speaker.institution &&
-                                    speaker.designation &&
-                                    !speaker.designation
-                                        .toLowerCase()
-                                        .includes(
-                                            speaker.institution.toLowerCase(),
-                                        );
-
-                                return (
-                                    <div
-                                        key={speaker.id}
-                                        className="bg-white rounded-3xl p-5 sm:p-6 border border-stone-200/80 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between text-center group hover:-translate-y-1"
-                                    >
-                                        <div>
-                                            {/* Avatar with concentric ring */}
-                                            <div className="relative mx-auto w-[196px] h-[196px] sm:w-[225px] sm:h-[225px] mb-5">
-                                                <div className="w-full h-full p-1.5 rounded-full border-2 border-dashed border-[#DFC479] group-hover:border-[#164a08] transition-colors">
-                                                    <div className="w-full h-full rounded-full overflow-hidden shadow-inner bg-[#F7F5EC]">
-                                                        <SpeakerAvatar
-                                                            speaker={speaker}
-                                                        />
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <span className="inline-block px-3 py-0.5 rounded-full text-[10px] sm:text-[11px] font-sans font-bold tracking-wider text-[#3e7405] bg-[#eef2e1] uppercase mb-2">
-                                                {speaker.category}
-                                            </span>
-
-                                            {/* Speaker Name & Full Designation */}
-                                            <h3 className="font-heading font-bold text-[20px] text-[#164a08] leading-snug group-hover:text-[#3e7405] transition-colors">
-                                                {speaker.name}
-                                            </h3>
-
-                                            {speaker.designation && (
-                                                <p className="text-[17.5px] sm:text-[18px] font-medium text-[#503323]/90 mt-2 leading-relaxed">
-                                                    {speaker.designation}
-                                                </p>
-                                            )}
-
-                                            {showInstitution && (
-                                                <p className="text-sm font-semibold text-[#3e7405] mt-1 leading-relaxed">
-                                                    {speaker.institution}
-                                                </p>
-                                            )}
-
-                                            {/* Presentation Topic Box */}
-                                            {speaker.talk_topic && (
-                                                <div className="mt-4 bg-[#F7F5EC] border border-[#164a08]/10 rounded-2xl p-3 sm:p-3.5 text-xs font-sans text-[#164a08] font-medium leading-relaxed text-center">
-                                                    "{speaker.talk_topic}"
-                                                </div>
-                                            )}
-                                        </div>
-
-                                        {speaker.country &&
-                                            speaker.country !== "TBC" && (
-                                                <div className="pt-3 mt-4 border-t border-stone-100 text-[11px] font-sans font-semibold text-[#3e7405] flex items-center justify-center gap-1">
-                                                    <MapPin className="w-3 h-3 shrink-0" />
-                                                    <span>
-                                                        {speaker.country}
-                                                    </span>
-                                                </div>
-                                            )}
+                        {/* Grouped Speaker Sections (matching Our Team layout) */}
+                        <div className="space-y-16 sm:space-y-20 pt-2">
+                            {groupedSpeakers.map(([groupTitle, members]) => (
+                                <section
+                                    key={groupTitle}
+                                    className="scroll-mt-24"
+                                >
+                                    <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 space-y-2.5">
+                                        <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#164a08] tracking-tight">
+                                            {groupTitle}
+                                        </h2>
+                                        <div className="w-16 h-1 bg-[#DFC479] mx-auto rounded-full"></div>
                                     </div>
-                                );
-                            })}
+
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-7">
+                                        {members.map((speaker) => {
+                                            const showInstitution =
+                                                speaker.institution &&
+                                                speaker.designation &&
+                                                !speaker.designation
+                                                    .toLowerCase()
+                                                    .includes(
+                                                        speaker.institution.toLowerCase(),
+                                                    );
+
+                                            return (
+                                                <div
+                                                    key={speaker.id}
+                                                    className="bg-white rounded-3xl p-5 sm:p-6 border border-stone-200/80 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between text-center group hover:-translate-y-1"
+                                                >
+                                                    <div>
+                                                        {/* Avatar with concentric ring */}
+                                                        <div className="relative mx-auto w-[196px] h-[196px] sm:w-[225px] sm:h-[225px] mb-5">
+                                                            <div className="w-full h-full p-1.5 rounded-full border-2 border-dashed border-[#DFC479] group-hover:border-[#164a08] transition-colors">
+                                                                <div className="w-full h-full rounded-full overflow-hidden shadow-inner bg-[#F7F5EC]">
+                                                                    <SpeakerAvatar
+                                                                        speaker={
+                                                                            speaker
+                                                                        }
+                                                                    />
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        {/* Speaker Name & Full Designation */}
+                                                        <h3 className="font-heading font-bold text-[20px] text-[#164a08] leading-snug group-hover:text-[#3e7405] transition-colors">
+                                                            {speaker.name}
+                                                        </h3>
+
+                                                        {speaker.designation && (
+                                                            <p className="text-[17.5px] sm:text-[18px] font-medium text-[#503323]/90 mt-2 leading-relaxed">
+                                                                {
+                                                                    speaker.designation
+                                                                }
+                                                            </p>
+                                                        )}
+
+                                                        {showInstitution && (
+                                                            <p className="text-sm font-semibold text-[#3e7405] mt-1 leading-relaxed">
+                                                                {
+                                                                    speaker.institution
+                                                                }
+                                                            </p>
+                                                        )}
+
+                                                        {/* Presentation Topic Box */}
+                                                        {speaker.talk_topic && (
+                                                            <div className="mt-4 bg-[#F7F5EC] border border-[#164a08]/10 rounded-2xl p-3 sm:p-3.5 text-xs font-sans text-[#164a08] font-medium leading-relaxed text-center">
+                                                                "
+                                                                {
+                                                                    speaker.talk_topic
+                                                                }
+                                                                "
+                                                            </div>
+                                                        )}
+                                                    </div>
+
+                                                    {speaker.country &&
+                                                        speaker.country !==
+                                                            "TBC" && (
+                                                            <div className="pt-3 mt-4 border-t border-stone-100 text-[11px] font-sans font-semibold text-[#3e7405] flex items-center justify-center gap-1">
+                                                                <MapPin className="w-3 h-3 shrink-0" />
+                                                                <span>
+                                                                    {
+                                                                        speaker.country
+                                                                    }
+                                                                </span>
+                                                            </div>
+                                                        )}
+                                                </div>
+                                            );
+                                        })}
+                                    </div>
+                                </section>
+                            ))}
                         </div>
 
                         {/* Empty State */}

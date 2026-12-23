@@ -37,10 +37,10 @@ export default function Home({
                     <Hero onOpenRegister={() => openRegisterWithTier(null)} />
 
                     {/* Quick Registration Fee Plan Selector -> Direct to Step 2 */}
-                    <RegistrationPlanTableSection
+                    {/* <RegistrationPlanTableSection
                         tiers={tiers}
                         onSelectTier={(tierId) => openRegisterWithTier(tierId)}
-                    />
+                    /> */}
 
                     {/* Chapter 2: Interactive 3D Coverflow Showcase */}
                     {/* <InteractiveCoverflowShowcase /> */}

@@ -101,18 +101,6 @@ export default function Navbar({ onOpenRegister }) {
             icon: Users,
         },
         {
-            title: "Yasharth Veda Foundation",
-            desc: "Apex non-profit research & traditional medicine body",
-            href: "/about#yasharth",
-            icon: BookOpen,
-        },
-        {
-            title: "AyurWings Health Tech",
-            desc: "AI-driven AYUSH technology & digital infrastructure",
-            href: "/about#ayurwings",
-            icon: Layers,
-        },
-        {
             title: "Venue & City Guide",
             desc: "IIT Delhi (Hauz Khas) travel & accessibility",
             href: "/venue",

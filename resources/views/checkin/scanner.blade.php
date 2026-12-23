@@ -7,6 +7,7 @@
     <title>AYURPRAVAH 2027 — On-Site Check-in Scanner</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
     <style>
         body { background-color: #121E06; color: #F7F5EC; font-family: system-ui, -apple-system, sans-serif; }
         .ayur-green { background-color: #164a08; }
@@ -76,8 +77,9 @@
                                class="w-full bg-[#121E06] border border-[#2C470D] text-white text-sm rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#B89A4A]">
                     </div>
                     <button type="submit"
-                            class="w-full ayur-green text-white font-bold text-sm py-3 rounded-xl border border-[#B89A4A]/40 hover:brightness-110 transition cursor-pointer">
-                        SIGN IN & START SCANNER ➔
+                            class="w-full ayur-green text-white font-bold text-sm py-3 rounded-xl border border-[#B89A4A]/40 hover:brightness-110 transition cursor-pointer inline-flex items-center justify-center gap-2">
+                        <span>SIGN IN &amp; START SCANNER</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
                     </button>
                 </form>
 
@@ -115,8 +117,9 @@
                     <div id="delRef" class="text-[10px] font-mono opacity-75 mt-2"></div>
                 </div>
 
-                <button onclick="resumeScanning()" class="mt-4 px-4 py-2 rounded-lg bg-black/40 text-xs font-bold uppercase tracking-wider hover:bg-black/60 transition cursor-pointer">
-                    Scan Next Attendee ➔
+                <button onclick="resumeScanning()" class="mt-4 px-4 py-2 rounded-lg bg-black/40 text-xs font-bold uppercase tracking-wider hover:bg-black/60 transition cursor-pointer inline-flex items-center gap-1.5">
+                    <span>Scan Next Attendee</span>
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                 </button>
             </div>
 
@@ -173,7 +176,10 @@
         <div class="flex items-center gap-3">
             @if($user && $user->hasAnyRole(['Super Admin', 'Registration Desk', 'Finance']))
                 <a href="/admin/check-ins" class="hover:text-white underline">Scan Audit</a>
-                <a href="/admin" class="hover:text-white underline">Admin Panel ➔</a>
+                <a href="/admin" class="hover:text-white underline inline-flex items-center gap-1">
+                    <span>Admin Panel</span>
+                    <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                </a>
             @endif
             @if($user)
                 <form method="POST" action="{{ route('checkin.logout') }}" class="inline">
@@ -309,19 +315,20 @@
             if (data.result === 'ok') {
                 playBeep(true);
                 card.classList.add('bg-emerald-700', 'text-white');
-                icon.innerHTML = '✅';
+                icon.innerHTML = '<i data-lucide="check-circle-2" class="w-10 h-10 mx-auto"></i>';
                 title.innerText = 'ENTRY VERIFIED';
             } else if (data.result === 'duplicate') {
                 playBeep(false);
                 card.classList.add('bg-amber-600', 'text-white');
-                icon.innerHTML = '⚠️';
+                icon.innerHTML = '<i data-lucide="alert-triangle" class="w-10 h-10 mx-auto"></i>';
                 title.innerText = 'DUPLICATE SCAN';
             } else {
                 playBeep(false);
                 card.classList.add('bg-rose-700', 'text-white');
-                icon.innerHTML = '⛔';
+                icon.innerHTML = '<i data-lucide="shield-x" class="w-10 h-10 mx-auto"></i>';
                 title.innerText = data.status || 'ACCESS DENIED';
             }
+            if (window.lucide) window.lucide.createIcons();
 
             msg.innerText = data.message || '';
             scanMeta.innerText = data.scan_count
@@ -363,5 +370,8 @@
         });
     </script>
     @endif
+    <script>
+        if (window.lucide) window.lucide.createIcons();
+    </script>
 </body>
 </html>

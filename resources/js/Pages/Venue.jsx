@@ -8,6 +8,7 @@ import {
     Navigation,
     Compass,
     CheckCircle2,
+    ArrowRight,
 } from "lucide-react";
 import { Link } from "@inertiajs/react";
 
@@ -166,9 +167,10 @@ export default function Venue() {
                                 <div className="pt-2">
                                     <Link
                                         href="/accommodation"
-                                        className="inline-flex items-center text-sm font-bold text-[#164a08] hover:underline"
+                                        className="inline-flex items-center gap-1.5 text-sm font-bold text-[#164a08] hover:underline"
                                     >
-                                        View Partner Accommodations →
+                                        <span>View Partner Accommodations</span>
+                                        <ArrowRight className="w-4 h-4" />
                                     </Link>
                                 </div>
                             </div>

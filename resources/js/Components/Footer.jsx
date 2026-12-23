@@ -1,5 +1,6 @@
 import React from "react";
 import { Link, usePage } from "@inertiajs/react";
+import { ArrowRight, Calendar, MapPin, Mail, Phone } from "lucide-react";
 
 export default function Footer() {
     const { props } = usePage();
@@ -43,8 +44,16 @@ export default function Footer() {
             : defaultDepartments;
 
     return (
-        <footer className="bg-[#164a08] text-[#ECE7D6] pt-20 pb-14 border-t border-black/10">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <footer className="relative overflow-hidden bg-[#092104] text-[#ECE7D6] pt-20 pb-14 border-t border-black/10">
+            <div className="absolute inset-0 z-0 pointer-events-none">
+                <img
+                    src="/images/footer-iit-delhi-bg.png"
+                    alt="IIT Delhi Campus"
+                    className="w-full h-full object-cover object-right-bottom"
+                />
+                <div className="absolute inset-0 bg-gradient-to-r from-[#051a02]/70 via-[#051a02]/45 to-[#051a02]/25" />
+            </div>
+            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 {/* Upper Grid: Brand + Departments + Quick Links */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 pb-14 border-b border-white/10">
                     {/* Brand Column */}
@@ -75,12 +84,14 @@ export default function Footer() {
 
                         <div className="space-y-2 pt-3 text-sm font-sans text-[#DFC479]">
                             <div className="flex items-center space-x-2">
+                                <Calendar className="w-4 h-4 text-[#DFC479] shrink-0" />
                                 <span className="text-white font-bold">
                                     Dates:
                                 </span>
                                 <span>{datesLabel}</span>
                             </div>
-                            <div className="flex items-center space-x-2">
+                            <div className="flex items-start space-x-2">
+                                <MapPin className="w-4 h-4 text-[#DFC479] shrink-0 mt-0.5" />
                                 <span className="text-white font-bold">
                                     Venue:
                                 </span>
@@ -189,9 +200,10 @@ export default function Footer() {
                             <li>
                                 <Link
                                     href="/register/delegate"
-                                    className="hover:text-white transition font-semibold text-[#DFC479]"
+                                    className="hover:text-white transition font-semibold text-[#DFC479] inline-flex items-center gap-1.5"
                                 >
-                                    Register as Delegate →
+                                    <span>Register as Delegate</span>
+                                    <ArrowRight className="w-3.5 h-3.5" />
                                 </Link>
                             </li>
                             <li>
@@ -228,10 +240,10 @@ export default function Footer() {
                             </li>
                             <li>
                                 <Link
-                                    href="/contact"
+                                    href="/faq"
                                     className="hover:text-white transition"
                                 >
-                                    Frequently Asked Questions
+                                    FAQ's
                                 </Link>
                             </li>
                         </ul>
@@ -252,13 +264,17 @@ export default function Footer() {
                                         {dept.name}
                                     </div>
                                     {dept.email && (
-                                        <div className="text-xs text-[#DFC479] truncate mt-0.5">
-                                            {dept.email}
+                                        <div className="text-xs text-[#DFC479] truncate mt-1 flex items-center gap-1.5">
+                                            <Mail className="w-3.5 h-3.5 shrink-0" />
+                                            <span className="truncate">
+                                                {dept.email}
+                                            </span>
                                         </div>
                                     )}
                                     {dept.phone && (
-                                        <div className="text-xs text-gray-300 mt-0.5">
-                                            {dept.phone}
+                                        <div className="text-xs text-gray-300 mt-1 flex items-center gap-1.5">
+                                            <Phone className="w-3.5 h-3.5 shrink-0" />
+                                            <span>{dept.phone}</span>
                                         </div>
                                     )}
                                 </div>
