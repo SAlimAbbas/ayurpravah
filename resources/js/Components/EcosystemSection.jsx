@@ -96,11 +96,11 @@ export default function EcosystemSection() {
                     </div>
                 </div>
 
-                {/* 8 Operational Pillars */}
+                {/* 7 Operational Pillars */}
                 <div>
                     <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
                         <h3 className="font-heading text-2xl sm:text-3xl md:text-4xl font-bold text-[#164a08]">
-                            8 Core Operational Pillars
+                            7 Core Operational Pillars
                         </h3>
                     </div>
 

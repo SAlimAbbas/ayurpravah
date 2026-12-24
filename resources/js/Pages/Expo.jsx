@@ -64,9 +64,9 @@ export default function Expo() {
                         </h1>
                         <div className="mt-4 w-20 h-1 bg-[#164a08] mx-auto rounded-full"></div>
                         <p className="mt-5 max-w-2xl mx-auto text-base sm:text-lg font-sans text-[#503323] leading-relaxed">
-                            Connecting 100+ premier brands, manufacturers,
+                            Connecting 150+ premier brands, manufacturers,
                             medical device innovators, and organic cultivators
-                            with over 50,000 healthcare professionals, hospital
+                            with over 35,000 healthcare professionals, hospital
                             buyers, and institutional delegations.
                         </p>
 

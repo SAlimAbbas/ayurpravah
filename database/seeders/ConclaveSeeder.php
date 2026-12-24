@@ -121,7 +121,7 @@ class ConclaveSeeder extends Seeder
                 'sort_order' => 11,
             ],
             [
-                'title' => 'Public Awareness & Health Camp',
+                'title' => 'Career Connect Job Fair India',
                 'slug' => 'public-awareness-health-camp',
                 'layout' => 'offset',
                 'short_description' => 'Community health outreach, lifestyle consultations, preventive guidance, and free wellness screenings.',
@@ -131,10 +131,10 @@ class ConclaveSeeder extends Seeder
                 'sort_order' => 12,
             ],
             [
-                'title' => 'AYUSH & Wellness Expo',
+                'title' => 'Influencer & Creators Conclave',
                 'slug' => 'ayush-wellness-expo',
                 'layout' => 'featured',
-                'short_description' => 'Grand commercial exhibition showcasing 100+ premier brands, clinical technologies, raw herb innovations, and therapeutic services.',
+                'short_description' => 'Grand commercial exhibition showcasing 150+ premier brands, clinical technologies, raw herb innovations, and therapeutic services.',
                 'description' => 'A premier exhibition pavilion bringing together over 50,000 visitors, clinicians, and trade buyers with interactive demonstration booths, live clinical displays, and brand showcases.',
                 'focus_areas' => ['Brand Showcases', 'Live Formulation Processing', 'Diagnostic Machinery Demonstrations', 'Interactive Wellness Pavilions'],
                 'workshop_info' => 'Continuous live booth demonstrations and experiential tasting arenas.',
@@ -145,5 +145,14 @@ class ConclaveSeeder extends Seeder
         foreach ($conclaves as $conclave) {
             Conclave::firstOrCreate(['slug' => $conclave['slug']], $conclave);
         }
+
+        // Apply approved title/brand-count updates to existing seeded rows without overwriting other admin edits
+        Conclave::where('slug', 'public-awareness-health-camp')->update([
+            'title' => 'Career Connect Job Fair India',
+        ]);
+        Conclave::where('slug', 'ayush-wellness-expo')->update([
+            'title' => 'Influencer & Creators Conclave',
+            'short_description' => 'Grand commercial exhibition showcasing 150+ premier brands, clinical technologies, raw herb innovations, and therapeutic services.',
+        ]);
     }
 }

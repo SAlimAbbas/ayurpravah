@@ -54,8 +54,8 @@ export default function TicketTiersSection({ tiers = [], onSelectTier }) {
                                 className={`${cardWidthClass} rounded-3xl p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 bg-[#F7F5EC] text-[#503323] border border-[#164a08]/12 shadow-sm hover:shadow-xl hover:border-[#164a08]/35`}
                             >
                                 <div>
-                                    <span className="text-xs font-sans font-bold tracking-wider uppercase text-[#3e7405]">
-                                        {tier.category} Pass
+                                    <span className="text-xs font-sans font-bold tracking-widest uppercase text-[#3e7405]">
+                                        {`${tier.category} Pass`}
                                     </span>
                                     <h3 className="font-heading text-lg sm:text-xl font-bold mt-1.5 text-[#164a08] leading-snug">
                                         {tier.name}

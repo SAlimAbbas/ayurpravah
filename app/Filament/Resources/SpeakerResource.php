@@ -35,7 +35,7 @@ class SpeakerResource extends Resource
                         Forms\Components\Select::make('category')
                             ->options([
                                 'Guest of Honour' => 'Guest of Honour',
-                                'Evidence Based Ayurveda' => 'Evidence Based Ayurveda',
+                                'Evidence-Based Ayurveda Track' => 'Evidence-Based Ayurveda Track',
                                 'Decoding Samhita' => 'Decoding Samhita',
                                 'Beyond BAMS' => 'Beyond BAMS',
                                 'Jyotish & Ayurveda' => 'Jyotish & Ayurveda',
@@ -49,7 +49,7 @@ class SpeakerResource extends Resource
                                 'International' => 'International Dignitary',
                             ])
                             ->searchable()
-                            ->default('Evidence Based Ayurveda')
+                            ->default('Evidence-Based Ayurveda Track')
                             ->required(),
                         Forms\Components\TextInput::make('talk_topic')
                             ->label('Talk / Session Topic')

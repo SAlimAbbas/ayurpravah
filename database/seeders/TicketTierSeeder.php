@@ -20,7 +20,7 @@ class TicketTierSeeder extends Seeder
             'Three Days Breakfast & Lunch',
             'Official Delegate Kit & Certificate of Participation',
             'Entry to all Workshops, 13 Conclaves & Exhibition Stalls',
-            'Complimentary Ayurwings Online Certificate Course Access (Worth ₹4,500)',
+            'Complimentary AyurWings Online Certificate Course Access (Worth ₹4,500)',
         ];
 
         $tiers = [

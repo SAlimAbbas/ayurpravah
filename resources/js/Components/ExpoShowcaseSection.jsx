@@ -18,9 +18,9 @@ export default function ExpoShowcaseSection() {
                     </h2>
                     <div className="mt-4 w-20 h-1 bg-[#164a08] mx-auto rounded-full"></div>
                     <p className="mt-4 text-base font-sans text-[#503323]/90 leading-relaxed">
-                        A high-visibility global showcase uniting 100+ premier
+                        A high-visibility global showcase uniting 150+ premier
                         brands, manufacturers, botanical cultivators, health
-                        tech startups, and over 50,000 visitors.
+                        tech startups, and over 35,000 visitors.
                     </p>
                 </div>
 
@@ -56,7 +56,7 @@ export default function ExpoShowcaseSection() {
                 <div className="bg-[#164a08] rounded-3xl p-6 sm:p-12 text-white border border-black/10 flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8 shadow-xl">
                     <div className="space-y-3 max-w-xl text-center md:text-left">
                         <h3 className="font-heading text-2xl sm:text-3xl font-bold text-white">
-                            Showcase Your Brand Before 50,000+ Decision Makers
+                            Showcase Your Brand Before 35,000+ Decision Makers
                         </h3>
                         <p className="text-sm sm:text-base font-sans text-[#ECE7D6]/85 leading-relaxed">
                             Custom bare spaces, 9 sqm / 18 sqm shell scheme

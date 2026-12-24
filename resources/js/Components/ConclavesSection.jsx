@@ -89,7 +89,14 @@ export default function ConclavesSection({ conclaves = [] }) {
                                                 <span>Flagship Assembly</span>
                                             </div>
                                             <span className="font-mono text-sm text-[#DFC479] font-bold">
-                                                01 / 13
+                                                {String(
+                                                    conclave.sort_order ??
+                                                        idx + 1,
+                                                ).padStart(2, "0")}{" "}
+                                                /{" "}
+                                                {String(
+                                                    conclaves.length || 13,
+                                                ).padStart(2, "0")}
                                             </span>
                                         </div>
 

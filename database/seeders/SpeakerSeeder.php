@@ -71,7 +71,7 @@ class SpeakerSeeder extends Seeder
                     'country' => $item['country'] ?? 'India',
                     'bio' => $item['bio'] ?? null,
                     'talk_topic' => $item['talk_topic'] ?? null,
-                    'category' => $item['category'] ?? 'Evidence Based Ayurveda',
+                    'category' => $item['category'] ?? 'Evidence-Based Ayurveda Track',
                     'photo' => $photoRel,
                     'is_featured' => $isGuestOfHonour || ($item['sort_order'] ?? 99) <= 8,
                     'sort_order' => $item['sort_order'] ?? 0,
@@ -80,5 +80,9 @@ class SpeakerSeeder extends Seeder
                 ]
             );
         }
+
+        // Rename any remaining rows using the legacy category label
+        Speaker::where('category', 'Evidence Based Ayurveda')
+            ->update(['category' => 'Evidence-Based Ayurveda Track']);
     }
 }

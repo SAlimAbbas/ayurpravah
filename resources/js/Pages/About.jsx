@@ -39,7 +39,7 @@ export default function About({ team = [] }) {
                             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-stone-100 pb-6">
                                 <div className="space-y-2">
                                     <span className="text-sm font-sans font-bold tracking-widest text-[#3e7405] uppercase">
-                                        Host Institution & Academic Partner
+                                        Joint Organizer IIT Delhi India
                                     </span>
                                     <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#164a08]">
                                         Indian Institute of Technology Delhi
@@ -92,13 +92,13 @@ export default function About({ team = [] }) {
                             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-stone-100 pb-8">
                                 <div className="space-y-2">
                                     <span className="text-sm font-sans font-bold tracking-widest text-[#3e7405] uppercase">
-                                        Organising Trust
+                                        Organizer Foundation
                                     </span>
                                     <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#164a08]">
                                         Yasharth Veda Foundation
                                     </h2>
                                     <p className="text-base font-sans text-[#3e7405] font-semibold italic">
-                                        "Builds the ecosystem."
+                                        "Mission Pure Life."
                                     </p>
                                     <div className="text-sm font-heading font-bold text-[#503323]">
                                         Founder & Chairman:{" "}
@@ -197,7 +197,7 @@ export default function About({ team = [] }) {
                             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-white/10 pb-8">
                                 <div className="space-y-2">
                                     <span className="text-sm font-sans font-bold tracking-widest text-[#DFC479] uppercase">
-                                        In Association With
+                                        Associate Partner AyurWings
                                     </span>
                                     <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-white">
                                         AyurWings HealthTech

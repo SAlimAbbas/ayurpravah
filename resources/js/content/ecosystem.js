@@ -2,21 +2,21 @@
 export const brandChain = [
     {
         title: "IIT DELHI",
-        role: "Host Institution & Academic Partner",
+        role: "Joint Organizer IIT Delhi India",
         desc: "Founded in 1961, one of India's premier institutions for science, engineering and technology, providing a rigorous academic setting connecting Ayurveda with contemporary science.",
-        badge: "Host Institution",
+        badge: "Joint Organizer",
     },
     {
         title: "YASHARTH VEDA FOUNDATION",
-        role: "Builds the ecosystem.",
+        role: "Mission Pure Life.",
         desc: "Ecosystem-building non-profit working across traditional knowledge, clinical excellence, education, scientific research, technology, community health and global collaboration.",
-        badge: "Organising Trust",
+        badge: "Organizer Foundation",
     },
     {
         title: "AYURWINGS HEALTHTECH",
-        role: "Empowers Ayurveda digitally.",
+        role: "Empowering Ayurveda Digitally.",
         desc: "Digital platform empowering Ayurveda professionals through courses, digital marketing, clinical solutions, scientific writing, research support and global connectivity.",
-        badge: "Digital Backbone",
+        badge: "Associate Partner",
     },
 ];
 

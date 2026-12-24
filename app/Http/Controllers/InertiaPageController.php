@@ -177,7 +177,7 @@ class InertiaPageController extends Controller
             ->get();
 
         $preferredOrder = [
-            'Evidence Based Ayurveda',
+            'Evidence-Based Ayurveda Track',
             'Decoding Samhita',
             'Beyond BAMS',
             'Jyotish & Ayurveda',

@@ -102,7 +102,7 @@ export default function Footer() {
                         {/* Joint Organisers */}
                         <div className="pt-4">
                             <div className="text-xs font-sans font-semibold tracking-wider text-[#DFC479] uppercase mb-2">
-                                Joint Conclave Stewardship
+                                Organized by AyurPravah
                             </div>
                             <div className="flex flex-col space-y-1.5 text-sm text-white">
                                 <span className="font-heading font-medium tracking-wide">
@@ -112,7 +112,8 @@ export default function Footer() {
                                     • Yasharth Veda Foundation
                                 </span>
                                 <span className="font-heading font-medium tracking-wide text-[#ECE7D6]/85">
-                                    • In association with AyurWings HealthTech
+                                    • Associate Partner AyurWings HealthTech
+                                    India
                                 </span>
                             </div>
                         </div>
@@ -169,7 +170,7 @@ export default function Footer() {
                                     href="/our-team"
                                     className="hover:text-white transition font-medium text-[#DFC479]"
                                 >
-                                    Our Organizing Team
+                                    Our Organising Team
                                 </Link>
                             </li>
                             <li>
@@ -286,8 +287,7 @@ export default function Footer() {
                 {/* Bottom Bar: Copyright, Compliance, Policies */}
                 <div className="pt-8 pb-24 sm:pb-8 flex flex-col md:flex-row items-center justify-between text-sm font-sans text-[#ECE7D6]/75 space-y-4 md:space-y-0">
                     <div className="text-center md:text-left">
-                        © {new Date().getFullYear()} {eventName} (आयुर प्रवाह).
-                        All rights reserved.
+                        © 2027 {eventName} (आयुर प्रवाह). Rights reserved.
                         <span className="block text-xs text-[#DFC479] mt-1 italic font-serif">
                             From Knowledge to Innovation. From Innovation to
                             Impact. From Bharat to the World.

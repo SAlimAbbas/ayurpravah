@@ -132,7 +132,7 @@ export default function Hero({
                 {/* Organizers Credit Strip */}
                 <div className="mt-10 sm:mt-14 pt-6 sm:pt-8 border-t border-white/15 text-xs sm:text-sm font-sans text-[#ECE7D6] flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-6 gap-y-2">
                     <span className="font-semibold uppercase tracking-wider text-[11px] sm:text-xs text-[#DFC479]">
-                        Jointly Organized By:
+                        Joint Organizer IIT:
                     </span>
                     <span className="font-heading font-semibold text-white">
                         Indian Institute of Technology Delhi
@@ -143,7 +143,7 @@ export default function Hero({
                     </span>
                     <span className="text-white/40">•</span>
                     <span className="font-heading font-semibold text-white">
-                        In Association with AyurWings HealthTech
+                        Associate Partner AyurWings HealthTech National Academy
                     </span>
                 </div>
             </div>
